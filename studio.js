@@ -13,6 +13,7 @@
   };
 
   var COOKIE_KEY = "loneronin_cookie_v1";
+  var UTM_KEY = "loneronin_utm_v1";
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   function scrollBehavior() { return motionQuery.matches ? "auto" : "smooth"; }
   function animateUpdate(el) {
@@ -20,190 +21,120 @@
     el.animate([{opacity:.45,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:240,easing:"cubic-bezier(0.23,1,0.32,1)"});
   }
 
+  function captureUtmTag() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var src = sp.get("utm_source") || "";
+      var camp = sp.get("utm_campaign") || "";
+      var content = sp.get("utm_content") || "";
+      if (src || camp || content) {
+        var joined = [src, camp, content].filter(Boolean).join("/");
+        sessionStorage.setItem(UTM_KEY, joined);
+        return joined;
+      }
+      return sessionStorage.getItem(UTM_KEY) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  var utmTag = captureUtmTag();
+
   var SERVICES = [
     {
-      id: "landing", num: "01", cat: "sites", catLabel: "САЙТЫ И 3D",
-      title: "Лендинг или сайт компании под ключ",
-      price: 65000, priceLabel: "от 65 000 ₽", daysMin: 7, daysMax: 12, daysLabel: "7–12 р.д.", recurring: false,
+      id: "upgrade", cat: "sites", catLabel: "САЙТЫ И РЕДИЗАЙН",
+      title: "Редизайн, мобильный апгрейд и 152-ФЗ",
+      price: 55000, priceLabel: "55 000 ₽", daysMin: 5, daysMax: 7, daysLabel: "5–7 р.д.", recurring: false,
       bullets: [
-        "Индивидуальная архитектура без шаблонов и конструкторов",
-        "Локальные шрифты, 152-ФЗ, скорость загрузки и адаптив",
-        "Деплой на РФ-хостинг и проверка в Playwright"
+        "Полная очистка кода и шрифтов от зарубежных CDN под 152-ФЗ",
+        "Пересборка ключевых экранов под смартфоны (390px) и скорость LCP",
+        "Формы с чекбоксом согласия и сохранение URL для позиций в Яндексе"
+      ],
+      keywords: "редизайн адаптив мобильный апгрейд переделка сайта 152-фз"
+    },
+    {
+      id: "landing", cat: "sites", catLabel: "САЙТЫ И РЕДИЗАЙН",
+      title: "Корпоративный сайт под ключ (152-ФЗ + РФ-хостинг)",
+      price: 85000, priceLabel: "от 85 000 ₽", daysMin: 7, daysMax: 12, daysLabel: "7–12 р.д.", recurring: false,
+      bullets: [
+        "Индивидуальная архитектура под B2B-продажи без тяжёлых шаблонов",
+        "Локальные шрифты, 0 внешних трекеров, политика ПДн и оферта",
+        "Развёртывание на российском хостинге и прогон в Playwright QA"
       ],
       keywords: "лендинг корпоративный сайт разработка под ключ html css js"
     },
     {
-      id: "upgrade", num: "02", cat: "sites", catLabel: "САЙТЫ И 3D",
-      title: "Редизайн и мобильный апгрейд сайта",
-      price: 45000, priceLabel: "45 000 ₽", daysMin: 5, daysMax: 7, daysLabel: "5–7 р.д.", recurring: false,
+      id: "spa", cat: "sites", catLabel: "САЙТЫ И РЕДИЗАЙН",
+      title: "Многостраничный сайт / SPA клиники с записью и Аа",
+      price: 110000, priceLabel: "от 110 000 ₽", daysMin: 10, daysMax: 14, daysLabel: "10–14 р.д.", recurring: false,
       bullets: [
-        "Пакет техфикса 152-ФЗ и отключение зарубежных CDN",
-        "Мобильная адаптация ключевых экранов и обновление прайса",
-        "Удаление устаревшего кода с сохранением URL для Яндекса"
+        "Каталог услуг, карточки врачей, прайс, поиск Ctrl+K и онлайн-запись",
+        "Встроенная версия для слабовидящих по Приказу Минздрава 956н",
+        "Подготовка под локальный хостинг в РФ без сторонних скриптов"
       ],
-      keywords: "редизайн адаптив мобильный апгрейд переделка сайта"
+      keywords: "spa клиника стоматология медицина 956н слабовидящих каталог запись"
     },
     {
-      id: "spa", num: "03", cat: "sites", catLabel: "САЙТЫ И 3D",
-      title: "Многостраничное SPA с калькулятором / записью",
-      price: 85000, priceLabel: "от 85 000 ₽", daysMin: 10, daysMax: 14, daysLabel: "10–14 р.д.", recurring: false,
+      id: "booking_bot", cat: "bots", catLabel: "ИИ-БОТЫ И КП",
+      title: "Бот записи и приёма заявок (сайт + ВКонтакте)",
+      price: 35000, priceLabel: "35 000 ₽", daysMin: 3, daysMax: 5, daysLabel: "3–5 р.д.", recurring: false,
       bullets: [
-        "Каталог услуг, карточки специалистов, прайс и онлайн-запись",
-        "Быстрая клиентская навигация, поиск Ctrl+K и .ics-напоминания",
-        "Версия для слабовидящих (956н / ПП 736) при необходимости"
-      ],
-      keywords: "spa приложение калькулятор запись каталог фильтрация"
-    },
-    {
-      id: "threejs", num: "04", cat: "sites", catLabel: "САЙТЫ И 3D",
-      title: "Интерактивная 3D-сцена на Three.js / WebGL",
-      price: 55000, priceLabel: "от 55 000 ₽", daysMin: 5, daysMax: 10, daysLabel: "5–10 р.д.", recurring: false,
-      bullets: [
-        "Физически корректный свет, PBR-материалы и скролл-сценарий",
-        "Локальный бандл Three.js без запросов на внешние CDN",
-        "Профилирование до стабильных 60 fps на десктопе и мобильных"
-      ],
-      keywords: "3d threejs webgl шейдеры glsl интерактив презентация"
-    },
-    {
-      id: "booking_bot", num: "05", cat: "bots", catLabel: "ИИ И БОТЫ",
-      title: "Бот записи и приёма заявок (сайт + ВК)",
-      price: 25000, priceLabel: "25 000 ₽", daysMin: 3, daysMax: 5, daysLabel: "3–5 р.д.", recurring: false,
-      bullets: [
-        "Круглосуточный приём заявок на сайте и в сообществе ВК",
-        "Сбор согласия по 152-ФЗ, выбор услуги и свободного слота",
-        "Мгновенная карточка администратору и напоминание за 24 часа"
+        "Круглосуточный приём заявок на сайте и в сообществе ВКонтакте",
+        "Сбор согласия по 152-ФЗ, выбор услуги и удобного окна визита",
+        "Мгновенная карточка заявки администратору и напоминание за 24 часа"
       ],
       keywords: "бот записи вк вконтакте виджет заявок 24/7"
     },
     {
-      id: "ai_seller", num: "06", cat: "bots", catLabel: "ИИ И БОТЫ",
-      title: "ИИ-консультант 24/7 в ВКонтакте / Авито / на сайт",
-      price: 30000, priceLabel: "от 30 000 ₽", daysMin: 4, daysMax: 7, daysLabel: "4–7 р.д.", recurring: false,
+      id: "ai_seller", cat: "bots", catLabel: "ИИ-БОТЫ И КП",
+      title: "ИИ-консультант 24/7 по прайсу (ВК / сайт / Авито)",
+      price: 45000, priceLabel: "от 45 000 ₽", daysMin: 4, daysMax: 7, daysLabel: "4–7 р.д.", recurring: false,
       bullets: [
-        "Отвечает за 15 секунд по вашему прайсу и регламентам компании",
-        "Собирает контакты, повод обращения и передаёт горячий лид",
-        "Работает на российском VPS без VPN и жёсткой привязки к платформе"
+        "Отвечает за 15 секунд строго по вашему прайс-листу и регламенту",
+        "Квалифицирует заявку и передаёт горячий контакт менеджеру",
+        "Развёртывание на российском сервере без VPN и лишних подписок"
       ],
-      keywords: "ии продавец менеджер чат-бот авито вк llm"
+      keywords: "ии продавец консультант менеджер чат-бот авито вк llm"
     },
     {
-      id: "voice_calc", num: "07", cat: "bots", catLabel: "ИИ И БОТЫ",
-      title: "Голосовой ИИ-калькулятор смет и КП (PDF + Excel)",
-      price: 35000, priceLabel: "от 35 000 ₽", daysMin: 4, daysMax: 7, daysLabel: "4–7 р.д.", recurring: false,
+      id: "voice_calc", cat: "bots", catLabel: "ИИ-БОТЫ И КП",
+      title: "Кастомный голосовой ИИ-сметчик и КП под бренд",
+      price: 55000, priceLabel: "от 55 000 ₽", daysMin: 5, daysMax: 8, daysLabel: "5–8 р.д.", recurring: false,
       bullets: [
-        "Голосовое описание объекта преобразуется в позиции вашего прайса",
-        "Всю математику считает строгий код: брендированный PDF + XLSX + счёт",
-        "Внедрение под ваш бренд (на базе архитектуры «СметаГолосом»)"
+        "Голосовое описание замера/объекта → готовые позиции вашего прайса",
+        "Математику считает строгий код: брендированный PDF + XLSX + счёт",
+        "Внедрение под ваш бренд и CRM на базе движка «СметаГолосом»"
       ],
       keywords: "сметы кп голос pdf excel сметаголосом калькулятор"
     },
     {
-      id: "fix152", num: "08", cat: "audit", catLabel: "АУДИТЫ И УСКОРЕНИЕ",
-      title: "Техфикс сайта и соответствие 152-ФЗ / 956н",
-      price: 14000, priceLabel: "14 000 ₽", daysMin: 1, daysMax: 2, daysLabel: "1–2 р.д.", recurring: false,
+      id: "fix152", cat: "audit", catLabel: "152-ФЗ И ПОДДЕРЖКА",
+      title: "Техническая локализация сайта под 152-ФЗ / 956н",
+      price: 19000, priceLabel: "от 19 000 ₽", daysMin: 1, daysMax: 3, daysLabel: "1–3 р.д.", recurring: false,
       bullets: [
-        "Локализация Google Fonts, карт, reCAPTCHA и внешних скриптов",
-        "Cookie-баннер, отдельное согласие на ПДн в формах и Политика",
-        "Версия для слабовидящих и базовая проверка адаптивности"
+        "Отключение или перенос на РФ-сервер Google Fonts, GTM, reCAPTCHA",
+        "Cookie-уведомление, раздельные чекбоксы согласия в формах и версия Аа",
+        "Технический отчёт «До и После» (без юридического представительства в РКН)"
       ],
-      keywords: "152-фз роскомнадзор ркн шрифты google fonts куки политика фикс"
+      keywords: "152-фз роскомнадзор ркн шрифты google fonts куки техфикс 956н"
     },
     {
-      id: "seo_audit", num: "09", cat: "audit", catLabel: "АУДИТЫ И УСКОРЕНИЕ",
-      title: "Технический SEO-аудит и правки мета-тегов",
-      price: 19000, priceLabel: "19 000 ₽", daysMin: 2, daysMax: 3, daysLabel: "2–3 р.д.", recurring: false,
+      id: "care_reviews", cat: "audit", catLabel: "152-ФЗ И ПОДДЕРЖКА",
+      title: "Сопровождение сайта, 152-ФЗ и отзывы на карты",
+      price: 15000, priceLabel: "15 000 ₽/мес", daysMin: 1, daysMax: 1, daysLabel: "ежемесячно", recurring: true,
       bullets: [
-        "Полный технический прогон: битые ссылки, редиректы, canonical, schema.org",
-        "Оптимизация заголовков, Open Graph и карты сайта под Яндекс",
-        "Отчёт «До и После» плюс внедрение согласованных правок"
+        "Регулярное обновление прайса, акций, документов и контроль доступности/SSL",
+        "Мониторинг кода на появление сторонних скриптов и нарушений 152-ФЗ",
+        "Механика пост-визитного сбора отзывов на Яндекс.Карты и 2ГИС"
       ],
-      keywords: "seo аудит яндекс метатеги schema sitemap проверка"
-    },
-    {
-      id: "perf_opt", num: "10", cat: "audit", catLabel: "АУДИТЫ И УСКОРЕНИЕ",
-      title: "Ускорение Core Web Vitals, шрифтов и бэкенда",
-      price: 22000, priceLabel: "от 22 000 ₽", daysMin: 2, daysMax: 4, daysLabel: "2–4 р.д.", recurring: false,
-      bullets: [
-        "Оптимизация LCP/CLS/INP, WebP-изображений и критического CSS",
-        "Профилирование узких мест Python/Node.js и перенос горячих циклов",
-        "Сравнительные замеры скорости загрузки до и после оптимизации"
-      ],
-      keywords: "ускорение lcp core web vitals оптимизация производительность rust python"
-    },
-    {
-      id: "visual_renders", num: "11", cat: "media", catLabel: "ВИЗУАЛ И ВИДЕО",
-      title: "Фотореалистичные рендеры и key visuals для сайта",
-      price: 12000, priceLabel: "12 000 ₽", daysMin: 1, daysMax: 2, daysLabel: "1–2 р.д.", recurring: false,
-      bullets: [
-        "Архитектурные и продуктовые сцены в единой палитре сайта",
-        "Пакет адаптивных WebP/AVIF под ретину (1x/2x) и соцсети (OG)",
-        "Полное отсутствие клипартов и заезженных стоков"
-      ],
-      keywords: "рендер визуал картинки webp обложка дизайн фотореализм"
-    },
-    {
-      id: "promo_video", num: "12", cat: "media", catLabel: "ВИЗУАЛ И ВИДЕО",
-      title: "Промо-ролик / презентация продукта с кодом в движке",
-      price: 25000, priceLabel: "от 25 000 ₽", daysMin: 3, daysMax: 5, daysLabel: "3–5 р.д.", recurring: false,
-      bullets: [
-        "Покадровая 3D/2D-анимация и камера под 60 fps в Full HD / 4K",
-        "Идеально для запуска продукта, обложки в ВК или рекламных креативов",
-        "Передача готового MP4 и исходников сцен"
-      ],
-      keywords: "видео ролик промо презентация анимация mp4"
-    },
-    {
-      id: "crm_sync", num: "13", cat: "soft", catLabel: "ИНТЕГРАЦИИ И СОФТ",
-      title: "Интеграция CRM, Google Таблиц и Telegram/VK",
-      price: 18000, priceLabel: "от 18 000 ₽", daysMin: 2, daysMax: 4, daysLabel: "2–4 р.д.", recurring: false,
-      bullets: [
-        "Автовыгрузка заявок и смет в Google Таблицы, Битрикс24 / amoCRM",
-        "Вебхуки уведомлений о новых лидах, оплатах ЮKassa и статусах",
-        "Настройка резервного логирования без потери обращений"
-      ],
-      keywords: "интеграция crm google таблицы вебхук юkassa уведомления"
-    },
-    {
-      id: "custom_soft", num: "14", cat: "soft", catLabel: "ИНТЕГРАЦИИ И СОФТ",
-      title: "Парсер прайсов, личный кабинет или мини-сервис",
-      price: 40000, priceLabel: "от 40 000 ₽", daysMin: 5, daysMax: 10, daysLabel: "5–10 р.д.", recurring: false,
-      bullets: [
-        "Разбор Excel/PDF/Word и таблиц поставщиков в единый каталог",
-        "Веб-кабинет с фильтрами, генерацией счетов/договоров и экспортом",
-        "Развёртывание под ключ на вашем VPS в РФ"
-      ],
-      keywords: "парсер софт кабинет сервис автоматизация xlsx pdf скрипт"
-    },
-    {
-      id: "care_base", num: "15", cat: "care", catLabel: "ПОДДЕРЖКА",
-      title: "Ежемесячное сопровождение сайта и 152-ФЗ",
-      price: 6000, priceLabel: "6 000 ₽/мес", daysMin: 1, daysMax: 1, daysLabel: "ежемесячно", recurring: true,
-      bullets: [
-        "До 5 оперативных обновлений прайса, текста, акций и документов",
-        "Мониторинг доступности, SSL-сертификата и резервных копий",
-        "Поддержание актуальности требований 152-ФЗ без подписочной кабалы"
-      ],
-      keywords: "поддержка сопровождение обслуживание прайс обновления ssl"
-    },
-    {
-      id: "care_reviews", num: "16", cat: "care", catLabel: "ПОДДЕРЖКА",
-      title: "Сопровождение + сбор пост-визитных отзывов на карты",
-      price: 12000, priceLabel: "12 000 ₽/мес", daysMin: 1, daysMax: 1, daysLabel: "ежемесячно", recurring: true,
-      bullets: [
-        "Полное техническое сопровождение сайта и обновление контента",
-        "Механика бережного вывода отзывов на Яндекс.Карты и 2ГИС",
-        "Перехват негатива и передача замечаний руководителю до публикации"
-      ],
-      keywords: "отзывы яндекс карты 2гис рейтинг репутация поддержка"
+      keywords: "поддержка сопровождение отзывы яндекс карты 2гис рейтинг ssl 152-фз"
     }
   ];
 
   var PRESETS = {
-    "152fz": ["fix152", "seo_audit"],
-    "clinic": ["spa", "booking_bot", "fix152"],
-    "ai": ["ai_seller", "voice_calc", "crm_sync"],
-    "visual3d": ["landing", "threejs", "visual_renders"]
+    "152fz": ["fix152", "care_reviews"],
+    "clinic": ["spa", "booking_bot"],
+    "ai": ["ai_seller", "voice_calc"],
+    "upgrade": ["upgrade", "booking_bot"]
   };
 
   var NICHES = {
@@ -284,7 +215,6 @@
           '<span class="corner-notch" aria-hidden="true"></span>' +
           '<div>' +
             '<div class="svc-top">' +
-              
               '<span class="svc-cat">' + esc(s.catLabel) + '</span>' +
             '</div>' +
             '<h3 class="svc-title">' + esc(s.title) + '</h3>' +
@@ -327,7 +257,7 @@
     if (listEl) {
       listEl.innerHTML = chosen.length ? chosen.map(function (svc) {
         return '<li><span>' + esc(svc.title) + '</span><strong>' + esc(svc.priceLabel) + '</strong></li>';
-      }).join('') : '<li><span>Выберите сценарий или нужные услуги выше</span><strong>0 ₽</strong></li>';
+      }).join('') : '<li><span>Выберите сценарий или нужные пакеты выше</span><strong>0 ₽</strong></li>';
     }
     var oneTimeSum = 0, monthlySum = 0, minDays = 0, maxDays = 0;
     chosen.forEach(function (svc) {
@@ -335,9 +265,51 @@
       else { oneTimeSum += svc.price; minDays += svc.daysMin; maxDays += svc.daysMax; }
     });
     var totalText = !chosen.length ? "0 ₽" : oneTimeSum && monthlySum ? "от " + money(oneTimeSum) + " ₽ + " + money(monthlySum) + " ₽/мес" : monthlySum ? money(monthlySum) + " ₽/мес" : "от " + money(oneTimeSum) + " ₽";
-    var daysText = !chosen.length ? "Выберите услуги" : !maxDays ? "Ежемесячное сопровождение" : Math.max(1, Math.round(minDays * 0.8)) + "–" + Math.max(2, Math.round(maxDays * 0.85)) + " р.д.";
+    var daysText = !chosen.length ? "Выберите пакет" : !maxDays ? "Ежемесячное сопровождение" : Math.max(1, Math.round(minDays * 0.85)) + "–" + Math.max(2, Math.round(maxDays * 0.9)) + " р.д.";
     if (totalEl && totalEl.textContent !== totalText) { totalEl.textContent = totalText; animateUpdate(totalEl); }
     if (daysEl && daysEl.textContent !== daysText) { daysEl.textContent = daysText; animateUpdate(daysEl); }
+  }
+
+  function buildScopeRequestText() {
+    var consent = $("#scopeConsent");
+    var row = $("#scopeConsentRow");
+    if (consent && !consent.checked) {
+      if (row) row.classList.add("is-invalid");
+      toast("Отметьте согласие на обработку ПДн (152-ФЗ)", "error");
+      return null;
+    }
+    if (row) row.classList.remove("is-invalid");
+
+    var chosen = SERVICES.filter(function (s) { return !!selectedIds[s.id]; });
+    var siteVal = ($("#scopeSite") ? $("#scopeSite").value : "").trim();
+    var contactVal = ($("#scopeContact") ? $("#scopeContact").value : "").trim();
+    var note = ($("#scopeNote") ? $("#scopeNote").value : "").trim();
+
+    if (!chosen.length && !siteVal) {
+      toast("Выберите пакет или укажите ссылку на сайт", "error");
+      return null;
+    }
+
+    var total = $("#scopeTotal") ? $("#scopeTotal").textContent : "";
+    var days = $("#scopeDays") ? $("#scopeDays").textContent : "";
+    var lines = ["Заявка в студию lone.ronin:"];
+    if (chosen.length) {
+      lines.push(chosen.map(function (s, idx) { return (idx + 1) + ". " + s.title + " — " + s.priceLabel + " (" + s.daysLabel + ")"; }).join("\n"));
+      lines.push("Ориентировочный бюджет: " + total + " · Срок: " + days);
+    }
+    if (siteVal) lines.push("Сайт для разбора / PDF-аудита: " + siteVal);
+    if (contactVal) lines.push("Контакт для ответа: " + contactVal);
+    if (note) lines.push("Задача / комментарий: " + note);
+    if (utmTag) lines.push("[Источник: " + utmTag + "]");
+    return lines.join("\n");
+  }
+
+  function copyTextSilent(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { cb(false); });
+    } else {
+      cb(false);
+    }
   }
 
   function toggleService(id, notify) {
@@ -422,8 +394,7 @@
         }
       };
     }).concat([
-      
-      { title: "Витрина услуг и 152-ФЗ (/sites/)", sub: "Прайс и описание аудитов 152-ФЗ и ботов", tag: "Раздел", kw: "витрина 152-фз сайты прайс", href: "/sites/" },
+      { title: "Витрина 152-ФЗ и запрос PDF-аудита (/sites/)", sub: "Прайс, границы ответственности и заказ разбора", tag: "Раздел", kw: "витрина 152-фз сайты прайс аудит pdf", href: "/sites/" },
       { title: "Тест «СметаГолосом» во ВКонтакте", sub: "3 бесплатные сметы PDF + Excel без VPN", tag: "Продукт", kw: "сметаголосом вк бот голос кп", target: "#smetagolosom" },
       { title: "Публичная оферта и ЮKassa", sub: "Официальные условия оплаты 422-ФЗ", tag: "Документ", kw: "оферта юkassa возврат чек", href: "/offer.html" }
     ]);
@@ -526,7 +497,7 @@
     });
   }
 
-  /* ================= CLOCK, SCROLL, FAQ, DRAWER, COOKIE, COPY ================= */
+  /* ================= CLOCK, SCROLL, FAQ, DRAWER, COOKIE, CAPTURE ================= */
   function updateClock() {
     try {
       var parts = new Intl.DateTimeFormat("ru-RU", {timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
@@ -565,18 +536,18 @@
         syncSegIndicator(tabs);
         renderCatalog();
       });
+      tabs.addEventListener("keydown", function (e) {
+        var buttons = $$(".seg-btn", tabs), index = buttons.indexOf(document.activeElement);
+        if (index < 0) return;
+        var next = index;
+        if (e.key === "ArrowRight") next = (index + 1) % buttons.length;
+        else if (e.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = buttons.length - 1;
+        else return;
+        e.preventDefault(); buttons[next].focus({preventScroll:true}); buttons[next].click();
+      });
     }
-    tabs.addEventListener("keydown", function (e) {
-      var buttons = $$(".seg-btn", tabs), index = buttons.indexOf(document.activeElement);
-      if (index < 0) return;
-      var next = index;
-      if (e.key === "ArrowRight") next = (index + 1) % buttons.length;
-      else if (e.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = buttons.length - 1;
-      else return;
-      e.preventDefault(); buttons[next].focus({preventScroll:true}); buttons[next].click();
-    });
     var searchInp = $("#serviceSearch");
     if (searchInp) {
       searchInp.addEventListener("input", function () {
@@ -621,33 +592,35 @@
       });
     }
 
+    if ($("#sendTgBtn")) {
+      $("#sendTgBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = buildScopeRequestText();
+        if (!text) return;
+        var tgHref = "https://t.me/mynameronin?text=" + encodeURIComponent(text);
+        e.currentTarget.setAttribute("href", tgHref);
+        copyTextSilent(text, function () {});
+        window.open(tgHref, "_blank", "noopener");
+        toast("Заявка сформирована и передана в Telegram", "success");
+      });
+    }
+
+    if ($("#sendMailBtn")) {
+      $("#sendMailBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = buildScopeRequestText();
+        if (!text) return;
+        var subj = "Заявка B2B в студию lone.ronin" + (utmTag ? " (" + utmTag + ")" : "");
+        var mailHref = "mailto:lone.ronin@vk.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text);
+        e.currentTarget.setAttribute("href", mailHref);
+        window.location.href = mailHref;
+      });
+    }
+
     if ($("#copyScopeBtn")) {
       $("#copyScopeBtn").addEventListener("click", function () {
-        var consent = $("#scopeConsent");
-        var row = $("#scopeConsentRow");
-        if (consent && !consent.checked) {
-          if (row) row.classList.add("is-invalid");
-          toast("Отметьте согласие на обработку ПДн (152-ФЗ)", "error");
-          return;
-        }
-        if (row) row.classList.remove("is-invalid");
-
-        var chosen = SERVICES.filter(function (s) { return !!selectedIds[s.id]; });
-        if (!chosen.length) {
-          toast("Добавьте хотя бы 1 услугу в смету", "error");
-          return;
-        }
-
-        var note = ($("#scopeNote") ? $("#scopeNote").value : "").trim();
-        var total = $("#scopeTotal") ? $("#scopeTotal").textContent : "";
-        var days = $("#scopeDays") ? $("#scopeDays").textContent : "";
-        var text = [
-          "Заявка в студию lone.ronin:",
-          chosen.map(function (s, idx) { return (idx + 1) + ". " + s.title + " — " + s.priceLabel + " (" + s.daysLabel + ")"; }).join("\n"),
-          "Ориентировочный бюджет: " + total,
-          "Срок: " + days,
-          note ? "Комментарий / сайт: " + note : ""
-        ].filter(Boolean).join("\n");
+        var text = buildScopeRequestText();
+        if (!text) return;
 
         function fallbackCopy() {
           var field = document.createElement("textarea");
@@ -657,7 +630,7 @@
           var copied = false;
           try { copied = document.execCommand("copy"); } catch (e) {}
           field.remove(); $("#copyScopeBtn").focus({preventScroll:true});
-          if (copied) toast("ТЗ и смета скопированы — вставьте в чат ВК или Telegram", "success");
+          if (copied) toast("ТЗ и расчёт скопированы — отправьте в мессенджер", "success");
           else {
             $("#copyFallbackText").value = text;
             $("#copyFallbackDialog").showModal();
@@ -665,11 +638,10 @@
             $("#copyFallbackText").focus(); $("#copyFallbackText").select();
           }
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            toast("ТЗ и смета скопированы — вставьте в чат ВК или Telegram", "success");
-          }).catch(fallbackCopy);
-        } else fallbackCopy();
+        copyTextSilent(text, function (ok) {
+          if (ok) toast("ТЗ и расчёт скопированы — отправьте в мессенджер", "success");
+          else fallbackCopy();
+        });
       });
     }
 

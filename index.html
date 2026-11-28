@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(location.search.indexOf('stoma=')!==-1){var _s=new URLSearchParams(location.search).get('stoma');if(_s)location.replace('/stoma.html?c='+encodeURIComponent(_s));}</script>
   <meta name="theme-color" content="#090B0C">
-  <title>lone.ronin — Сайты, 3D, ИИ-боты, аудиты 152-ФЗ и автоматизация под ключ</title>
-  <meta name="description" content="Цифровая студия и агентная разработка lone.ronin: быстрые сайты без зарубежных CDN, 3D-сцены Three.js, ИИ-боты и калькуляторы КП, приведение к 152-ФЗ и технический SEO-аудит. Оплата через ЮKassa и по счёту с чеком ФНС.">
+  <title>lone.ronin — B2B-сайты, локализация 152-ФЗ и ИИ-боты для бизнеса</title>
+  <meta name="description" content="Цифровая студия lone.ronin: быстрые B2B-сайты без зарубежных CDN, техническая локализация под 152-ФЗ и 956н, ИИ-боты записи и кастомные голосовые ИИ-сметчики. Бесплатный PDF-аудит до старта.">
   <link rel="canonical" href="https://smetagolosom.ru/">
   <link rel="icon" type="image/png" href="/favicon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="lone.ronin">
-  <meta property="og:title" content="lone.ronin — Сайты, 3D, ИИ-боты, аудиты 152-ФЗ и автоматизация">
-  <meta property="og:description" content="16 прикладных услуг в 6 направлениях: рабочий прототип до финальной оплаты, локальные шрифты и скрипты, проверка Playwright и официальный чек самозанятого.">
+  <meta property="og:title" content="lone.ronin — B2B-сайты, локализация 152-ФЗ и ИИ-боты">
+  <meta property="og:description" content="8 прикладных B2B-пакетов в 3 направлениях: бесплатный 1-страничный PDF-аудит до старта, локальные шрифты, проверка Playwright и официальный чек ФНС.">
   <meta property="og:url" content="https://smetagolosom.ru/">
   <meta property="og:image" content="https://smetagolosom.ru/og-preview.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="lone.ronin — Сайты, ИИ-боты, аудиты 152-ФЗ и 3D">
-  <meta name="twitter:description" content="Разработка, редизайн, Three.js, ИИ-боты и автоматизация. Оплата в РФ, официальный чек НПД.">
+  <meta name="twitter:title" content="lone.ronin — B2B-сайты, ИИ-боты и локализация 152-ФЗ">
+  <meta name="twitter:description" content="Редизайн, сайты под ключ, ИИ-сметчики и очистка от зарубежных трекеров. Оплата в РФ, официальный чек НПД.">
   <meta name="twitter:image" content="https://smetagolosom.ru/og-preview.jpg">
 
   <link rel="stylesheet" href="/fonts/onest.css">
@@ -64,9 +64,9 @@
 
       <nav class="nav-cell" aria-label="Основная навигация">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#services">Услуги</a></li>
+          <li><a class="nav-link" href="#services">Пакеты</a></li>
           <li><a class="nav-link" href="#builder">Смета проекта</a></li>
-          <li><a class="nav-link" href="#cases">Кейсы</a></li>
+          <li><a class="nav-link" href="#cases">Работы и стандарты</a></li>
           <li><a class="nav-link" href="#smetagolosom">СметаГолосом</a></li>
           <li><a class="nav-link" href="#process">Процесс</a></li>
           <li><a class="nav-link" href="#payment">Оплата</a></li>
@@ -75,7 +75,7 @@
       </nav>
 
       <div class="meta-cell">
-        <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Поиск услуг и быстрых действий (Ctrl+K)">
+        <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Поиск пакетов и быстрых действий (Ctrl+K)">
           <svg class="ic sm"><use href="#i-search"/></svg>
           <span>Поиск</span>
           <kbd class="kbd">Ctrl+K</kbd>
@@ -88,7 +88,7 @@
 
       <div class="action-cell">
         <a class="phone-link" href="tel:+79277725245">+7 (927) 772-52-45</a>
-        <a class="header-cta" href="#builder">Обсудить задачу ↗</a>
+        <a class="header-cta" href="#builder">Получить разбор ↗</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Меню <span class="menu-lines" aria-hidden="true"></span></button>
       </div>
     </div>
@@ -96,18 +96,18 @@
     <div class="scroll-progress" id="navProgress" aria-hidden="true"></div>
 
     <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <button class="cmd-btn mobile-search" id="mobileCmdBtn" type="button"><span>Поиск услуг и действий</span><kbd class="kbd">Ctrl+K</kbd></button>
+      <button class="cmd-btn mobile-search" id="mobileCmdBtn" type="button"><span>Поиск пакетов и действий</span><kbd class="kbd">Ctrl+K</kbd></button>
       <ul class="mobile-nav-list">
-        <li><a href="#services">Каталог 16 услуг <span>↗</span></a></li>
-        <li><a href="#builder">Конструктор сметы <span>↗</span></a></li>
-        <li><a href="#cases">Живые кейсы <span>↗</span></a></li>
+        <li><a href="#services">8 пакетов в 3 направлениях <span>↗</span></a></li>
+        <li><a href="#builder">Конструктор сметы и заявка <span>↗</span></a></li>
+        <li><a href="#cases">Работы и стандарты <span>↗</span></a></li>
         <li><a href="#smetagolosom">СметаГолосом <span>↗</span></a></li>
         <li><a href="#process">Как работаем <span>↗</span></a></li>
         <li><a href="#payment">Оплата и чек ФНС <span>↗</span></a></li>
         <li><a href="#faq">Вопросы и ответы <span>↗</span></a></li>
       </ul>
       <div class="mobile-drawer-foot">
-        <a class="btn btn-accent btn-full" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a>
+        <a class="btn btn-accent btn-full" href="https://t.me/mynameronin" target="_blank" rel="noopener">Написать в Telegram ↗</a>
         <a class="btn btn-ghost-dark btn-full" href="tel:+79277725245">+7 (927) 772-52-45</a>
       </div>
     </div>
@@ -116,18 +116,18 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-shell">
-        <aside class="hero-rail" aria-hidden="true"><span>LONE.RONIN · INDEPENDENT DIGITAL STUDIO</span><span>РЯЗАНЬ · РОССИЯ · 2026</span></aside>
+        <aside class="hero-rail" aria-hidden="true"><span>LONE.RONIN · B2B DIGITAL ENGINEERING</span><span>РЯЗАНЬ · РОССИЯ · 2026</span></aside>
         <div>
           <div class="hero-main-grid">
             <div class="hero-copy-col">
-              <div class="hero-kicker"><span class="bracket-tag">Независимая цифровая студия</span></div>
-              <h1 class="hero-title"><span class="hero-title-line">Цифровые</span><span class="hero-title-line">продукты.</span><span class="hero-title-line hero-accent-inline">Без лишнего.</span></h1>
-              <p class="hero-sub">Сайты, ИИ-боты и автоматизация для бизнеса. От первого экрана до рабочего релиза: <strong>показываем прототип до финальной оплаты</strong>, передаём исходники и официальный чек.</p>
+              <div class="hero-kicker"><span class="bracket-tag">Цифровая разработка для B2B</span></div>
+              <h1 class="hero-title"><span class="hero-title-line">Быстрые сайты.</span><span class="hero-title-line">ИИ-боты и КП.</span><span class="hero-title-line hero-accent-inline">Чистый 152-ФЗ.</span></h1>
+              <p class="hero-sub">Приводим сайты в соответствие 152-ФЗ, собираем быстрые B2B-сайты без зарубежных CDN и внедряем ИИ-ботов записи и расчёта смет. <strong>Перед стартом делаем бесплатный 1-страничный PDF-аудит</strong> и фиксируем точную смету.</p>
               <div class="hero-cta-row">
-                <a class="btn btn-accent" href="#builder">Собрать смету проекта <span aria-hidden="true">↘</span></a>
-                <a class="btn btn-ghost-dark" href="#cases">Смотреть работы <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-accent" href="#builder">Рассчитать смету и отправить ТЗ <span aria-hidden="true">↘</span></a>
+                <a class="btn btn-ghost-dark" href="/sites/">Аудит и пакеты 152-ФЗ <span aria-hidden="true">↗</span></a>
               </div>
-              <div class="hero-price-line"><strong>Разработка от 45 000 ₽</strong><span>Точечные задачи — от 14 000 ₽</span></div>
+              <div class="hero-price-line"><strong>Проекты от 55 000 ₽</strong><span>Техническая локализация 152-ФЗ — от 19 000 ₽</span></div>
             </div>
             <div class="hero-ledger-col">
               <div class="architecture-widget">
@@ -170,81 +170,78 @@
                 </div>
                 <div class="architecture-caption" id="archCaption" role="tabpanel" aria-labelledby="archTabInterface" tabindex="0"><strong id="archCaptionTitle">Не просто красиво. Удобно пользоваться.</strong><p id="archCaptionText">Адаптивная сетка, локальная типографика, понятные сценарии и доступность с клавиатуры.</p></div>
               </div>
-              <div class="hero-live-links"><a class="live-tile" href="/sites/"><span>АУДИТ И ПРАВКИ 152-ФЗ</span><strong>Витрина доработки сайтов ↗</strong></a><a class="live-tile" href="#smetagolosom"><span>ПОПРОБОВАТЬ ПРОДУКТ</span><strong>СметаГолосом ↘</strong></a></div>
+              <div class="hero-live-links"><a class="live-tile" href="/sites/"><span>АУДИТ И ПРАВКИ 152-ФЗ</span><strong>Витрина локализации сайтов ↗</strong></a><a class="live-tile" href="#smetagolosom"><span>ПОПРОБОВАТЬ ПРОДУКТ</span><strong>СметаГолосом ↘</strong></a></div>
             </div>
           </div>
           <div class="hero-telemetry">
-            <div class="telemetry-cell"><div><strong>16 услуг</strong><p>6 направлений. Одна студия.</p></div></div>
-            <div class="telemetry-cell"><div><strong>Локальный стек</strong><p>Шрифты и скрипты на вашем сервере.</p></div></div>
-            <div class="telemetry-cell"><div><strong>До финальной оплаты</strong><p>Рабочий прототип для новых сайтов.</p></div></div>
+            <div class="telemetry-cell"><div><strong>8 пакетов</strong><p>3 профильных B2B-направления.</p></div></div>
+            <div class="telemetry-cell"><div><strong>Локальный стек</strong><p>0 зарубежных шрифтов и CDN.</p></div></div>
+            <div class="telemetry-cell"><div><strong>PDF-аудит до старта</strong><p>Разбор сайта до выставления счёта.</p></div></div>
             <div class="telemetry-cell"><div><strong>422-ФЗ · НПД</strong><p>Счёт для бизнеса. Чек ФНС.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 SERVICES CATALOG -->
+    <!-- SERVICES CATALOG -->
     <section class="section section-light" id="services">
       <div class="container">
         <div class="micro-bar micro-bar-light">
-          <span>МАТРИЦА УСЛУГ</span>
-          <span>LONE_RONIN_16</span>
+          <span>МАТРИЦА ПАКЕТОВ</span>
+          <span>LONE_RONIN_B2B_8</span>
           <a class="micro-link" href="#builder">К конструктору сметы ↘</a>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">От точечной задачи<br>до цифрового продукта</h2>
-          <p class="section-sub">16 услуг в 6 направлениях. Отметьте нужные позиции — состав, ориентировочный бюджет и сроки соберутся в конструкторе ниже.</p>
+          <h2 class="section-title">Только прикладные решения<br>для заявок и защиты сайта</h2>
+          <p class="section-sub">Убрали всё лишнее: оставили 8 сфокусированных пакетов в 3 направлениях. Отметьте нужные — бюджет, срок и готовое ТЗ соберутся справа.</p>
         </div>
 
         <div class="filter-bar">
-          <div class="seg-tabs" id="serviceTabs" role="tablist" aria-label="Категории услуг">
+          <div class="seg-tabs" id="serviceTabs" role="tablist" aria-label="Направления пакетов">
             <span class="seg-indicator" aria-hidden="true"></span>
-            <button class="seg-btn" id="cat-all" role="tab" type="button" data-cat="all" aria-controls="servicesGrid" tabindex="0" aria-selected="true">Все (16)</button>
-            <button class="seg-btn" id="cat-sites" role="tab" type="button" data-cat="sites" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Сайты и 3D</button>
-            <button class="seg-btn" id="cat-bots" role="tab" type="button" data-cat="bots" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">ИИ и боты</button>
-            <button class="seg-btn" id="cat-audit" role="tab" type="button" data-cat="audit" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Аудиты и ускорение</button>
-            <button class="seg-btn" id="cat-media" role="tab" type="button" data-cat="media" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Визуал и видео</button>
-            <button class="seg-btn" id="cat-soft" role="tab" type="button" data-cat="soft" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Интеграции и софт</button>
-            <button class="seg-btn" id="cat-care" role="tab" type="button" data-cat="care" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Поддержка</button>
+            <button class="seg-btn" id="cat-all" role="tab" type="button" data-cat="all" aria-controls="servicesGrid" tabindex="0" aria-selected="true">Все (8)</button>
+            <button class="seg-btn" id="cat-sites" role="tab" type="button" data-cat="sites" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Сайты и редизайн</button>
+            <button class="seg-btn" id="cat-bots" role="tab" type="button" data-cat="bots" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">ИИ-боты и КП</button>
+            <button class="seg-btn" id="cat-audit" role="tab" type="button" data-cat="audit" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">152-ФЗ и поддержка</button>
           </div>
 
           <label class="inline-search">
             <svg class="ic sm"><use href="#i-search"/></svg>
-            <input id="serviceSearch" type="text" placeholder="Поиск: 152-ФЗ, 3D, бот, парсер…" autocomplete="off">
+            <input id="serviceSearch" type="text" placeholder="Поиск: 152-ФЗ, клиника, бот, сметчик…" autocomplete="off">
           </label>
         </div>
 
         <div class="services-grid" id="servicesGrid" role="tabpanel" aria-labelledby="cat-all"></div>
-        <div class="empty-box" id="servicesEmpty" hidden>По этому запросу услуги не найдены. Сбросьте фильтр или откройте поиск <strong>Ctrl+K</strong>.</div>
+        <div class="empty-box" id="servicesEmpty" hidden>По этому запросу пакеты не найдены. Сбросьте фильтр или откройте поиск <strong>Ctrl+K</strong>.</div>
       </div>
     </section>
 
-    <!-- 02 INTERACTIVE QUOTE BUILDER -->
+    <!-- INTERACTIVE QUOTE BUILDER & DIRECT LEAD CAPTURE -->
     <section class="section section-dark" id="builder">
       <div class="container">
         <div class="micro-bar micro-bar-dark">
           <span>СМЕТА ПРОЕКТА</span>
-          <span>БЫСТРЫЙ РАСЧЁТ · КП</span>
+          <span>БЫСТРЫЙ РАСЧЁТ · ПРЯМАЯ ОТПРАВКА</span>
           <a class="micro-link-dark" href="#payment">Условия оплаты ↘</a>
         </div>
 
         <div class="section-head">
           <h2 class="section-title">Ваш проект.<br>Прозрачный состав.</h2>
-          <p class="section-sub">Начните с готового сценария или выберите услуги вручную. Скопируйте спецификацию и отправьте её в удобный мессенджер — без формы и ожидания.</p>
+          <p class="section-sub">Начните с типового сценария или соберите свой пакет. Заявка с выбранным составом и вашим сайтом уходит напрямую в Telegram или на почту в 1 клик.</p>
         </div>
 
         <div class="builder-grid">
           <div>
-            <div class="builder-label"><span>Выберите сценарий</span><span>Можно изменить любой состав</span></div>
-            <div class="presets-row" id="presetsRow" role="group" aria-label="Готовые пакеты">
-              <button class="preset-pill" type="button" data-preset="152fz">152-ФЗ + SEO-аудит</button>
-              <button class="preset-pill" type="button" data-preset="clinic">Сайт + Бот записи</button>
-              <button class="preset-pill" type="button" data-preset="ai">ИИ-продавец + Калькулятор КП</button>
-              <button class="preset-pill" type="button" data-preset="visual3d">Лендинг + 3D + Визуал</button>
+            <div class="builder-label"><span>Типовые B2B-сценарии</span><span>Любой состав редактируется</span></div>
+            <div class="presets-row" id="presetsRow" role="group" aria-label="Готовые сценарии">
+              <button class="preset-pill" type="button" data-preset="152fz">152-ФЗ + Поддержка</button>
+              <button class="preset-pill" type="button" data-preset="clinic">Клиника: SPA + Запись</button>
+              <button class="preset-pill" type="button" data-preset="ai">ИИ-продавец + Сметчик</button>
+              <button class="preset-pill" type="button" data-preset="upgrade">Апгрейд сайта + Бот</button>
             </div>
-            <div class="builder-label"><span>Или соберите свой набор</span><span>16 услуг · 6 направлений</span></div>
-            <div class="scope-picker-list" id="scopePickerList" role="group" aria-label="Выбор услуг по направлениям"></div>
+            <div class="builder-label"><span>Или соберите вручную</span><span>8 пакетов · 3 направления</span></div>
+            <div class="scope-picker-list" id="scopePickerList" role="group" aria-label="Выбор пакетов по направлениям"></div>
           </div>
 
           <aside class="scope-summary-card" aria-label="Спецификация проекта">
@@ -261,13 +258,25 @@
               <span>Ориентировочный бюджет</span>
               <strong class="scope-total-num" id="scopeTotal">0 ₽</strong>
               <span>Оценка срока реализации</span>
-              <strong class="scope-days-val" id="scopeDays">Выберите услуги</strong>
+              <strong class="scope-days-val" id="scopeDays">Выберите пакет</strong>
             </div>
 
-            <p class="scope-estimate-note">Цены указаны как стартовые, где отмечено «от». Срок — ориентир при параллельной работе; точный план и стоимость фиксируем после разбора задачи. Расчёт выполняется локально, данные не отправляются.</p>
+            <p class="scope-estimate-note">Укажите ссылку на текущий сайт — бесплатно пришлём 1-страничный PDF-аудит и зафиксируем смету перед стартом. Данные из формы не хранятся на сторонних серверах.</p>
+
+            <div class="field-input-grid" style="margin-bottom: 12px;">
+              <div>
+                <label class="field-label" for="scopeSite">Ссылка на текущий сайт</label>
+                <input class="field-input" id="scopeSite" type="text" placeholder="https://example.ru">
+              </div>
+              <div>
+                <label class="field-label" for="scopeContact">Телефон или Telegram</label>
+                <input class="field-input" id="scopeContact" type="text" placeholder="+7 900... или @username">
+              </div>
+            </div>
+
             <div class="field-group">
-              <label class="field-label" for="scopeNote">Ниша, ссылка на текущий сайт или комментарий</label>
-              <textarea class="field-textarea" id="scopeNote" placeholder="Например: корпоративный сайт или каталог услуг, нужен чистый 152-ФЗ и бот приёма заявок в ВК"></textarea>
+              <label class="field-label" for="scopeNote">Ниша и суть задачи</label>
+              <textarea class="field-textarea" id="scopeNote" placeholder="Например: стоматология / стройка, нужен аудит 152-ФЗ, ускорение мобильной версии и бот записи"></textarea>
             </div>
 
             <label class="consent-row" id="scopeConsentRow" for="scopeConsent">
@@ -276,32 +285,33 @@
             </label>
 
             <div class="builder-actions">
-              <button class="btn btn-accent btn-full" id="copyScopeBtn" type="button">
-                <svg class="ic sm"><use href="#i-copy"/></svg>
-                <span>Скопировать ТЗ и расчёт</span>
-              </button>
+              <a class="btn btn-accent btn-full" id="sendTgBtn" href="https://t.me/mynameronin" target="_blank" rel="noopener">Отправить заявку в Telegram ↗</a>
               <div class="builder-msg-row">
-                <a class="btn btn-ghost-dark btn-sm" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a>
-                <a class="btn btn-ghost-dark btn-sm" href="https://t.me/mynameronin" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+                <button class="btn btn-ghost-dark btn-sm" id="copyScopeBtn" type="button">
+                  <svg class="ic sm"><use href="#i-copy"/></svg>
+                  <span>Скопировать ТЗ</span>
+                </button>
+                <a class="btn btn-ghost-dark btn-sm" id="sendMailBtn" href="mailto:lone.ronin@vk.com">Написать на почту ↗</a>
               </div>
+              <a class="btn btn-ghost-dark btn-sm btn-full" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">Открыть диалог во ВКонтакте ↗</a>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 03 LIVE CASES & PRODUCT -->
+    <!-- WORK & ENGINEERING STANDARDS -->
     <section class="section section-light" id="cases">
       <div class="container">
         <div class="micro-bar micro-bar-light">
-          <span>ПРОВЕРЕНО В БОЮ</span>
-          <span>ДЕМО И ПРОДУКТЫ</span>
+          <span>ПРОДУКТ И СТАНДАРТЫ</span>
+          <span>ПРОВЕРЯЕМЫЕ МЕТРИКИ</span>
           <a class="micro-link" href="/sites/">Витрина 152-ФЗ ↗</a>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Живые работы и готовые решения</h2>
-          <p class="section-sub">Собственный продукт в продакшене, витрина доработки по 152-ФЗ и интерактивная архитектура под задачи бизнеса.</p>
+          <h2 class="section-title">Живой продукт и инженерные стандарты</h2>
+          <p class="section-sub">Без выдуманных «клиентских логотипов»: собственный ИИ-сервис в продакшене, реальные метрики очистки сайтов и эталонная B2B-архитектура.</p>
         </div>
 
         <div class="cases-grid">
@@ -339,13 +349,13 @@
               <span class="case-preview-label">PDF + XLSX / ПРОДУКТ В ПРОДАКШЕНЕ</span>
             </a>
             <div class="case-copy">
-              <span class="mono-idx">ИИ-ПРОДУКТ · ВК-БОТ</span>
-              <h3>«СметаГолосом» — расчёт смет и КП</h3>
-              <p>Собственный сервис во ВКонтакте: голосовое описание объекта превращается в брендированный PDF с логотипом, Excel с формулами, договор ИП/ООО и счёт с QR. Математику считает строгий код, а не языковая модель.</p>
+              <span class="mono-idx">СОБСТВЕННЫЙ ПРОДУКТ · ПРОДАКШЕН</span>
+              <h3>«СметаГолосом» — расчёт смет и КП за 2 минуты</h3>
+              <p>Работающий сервис в ВКонтакте и Telegram: голосовое описание объекта превращается в брендированный PDF, Excel с формулами, договор ИП/ООО и счёт с QR. На его базе внедряем кастомных сметчиков для строительных и мебельных компаний.</p>
               <div class="case-facts">
                 <div><strong>2 мин</strong><span>ОТ ГОЛОСА ДО PDF</span></div>
                 <div><strong>PDF+XLS</strong><span>ПАКЕТ ДОКУМЕНТОВ</span></div>
-                <div><strong>3 сметы</strong><span>БЕСПЛАТНЫЙ ТЕСТ</span></div>
+                <div><strong>0 ошибок</strong><span>РАСЧЁТ СТРОГИМ КОДОМ</span></div>
               </div>
               <div class="case-links">
                 <a class="text-cta" href="/sample_smeta.pdf" target="_blank" rel="noopener">Пример PDF ↗</a>
@@ -356,38 +366,38 @@
           </article>
 
           <article class="case-card">
-            <a class="case-preview" href="/sites/" aria-label="Открыть витрину доработки сайтов и 152-ФЗ">
+            <a class="case-preview" href="/sites/" aria-label="Открыть витрину локализации 152-ФЗ">
               <svg viewBox="0 0 540 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <rect width="540" height="220" fill="#0A0E11"/>
                 <g transform="translate(44 26)">
                   <rect width="452" height="171" fill="#12181C" stroke="#283239"/>
                   <path d="M0 24h452" stroke="#222B31"/><circle cx="12" cy="12" r="2" fill="#46535C"/><circle cx="21" cy="12" r="2" fill="#46535C"/>
-                  <text x="166" y="15" font-family="monospace" font-size="5.5" fill="#848E8A">LONE.RONIN / SITE UPGRADE</text>
+                  <text x="148" y="15" font-family="monospace" font-size="5.5" fill="#848E8A">BEFORE / AFTER · 152-ФЗ AUDIT</text>
                   <rect x="17" y="41" width="181" height="112" fill="#0C1013" stroke="#20292F"/>
-                  <text x="30" y="61" font-family="monospace" font-size="6" fill="#F5A623">ТЕХНИЧЕСКИЙ СЛОЙ</text>
-                  <text x="30" y="88" font-family="Cormorant Garamond,Georgia,serif" font-size="20" font-weight="500" fill="#F4F3EF">Чистый код.</text>
-                  <text x="30" y="109" font-family="Cormorant Garamond,Georgia,serif" font-size="18" font-weight="500" fill="#F4F3EF">Без внешнего CDN.</text>
-                  <rect x="30" y="126" width="69" height="15" fill="#F5A623"/>
+                  <text x="30" y="61" font-family="monospace" font-size="6" fill="#F5A623">РЕЗУЛЬТАТ ОЧИСТКИ</text>
+                  <text x="30" y="88" font-family="Cormorant Garamond,Georgia,serif" font-size="20" font-weight="500" fill="#F4F3EF">7 → 0 внешних</text>
+                  <text x="30" y="109" font-family="Cormorant Garamond,Georgia,serif" font-size="18" font-weight="500" fill="#F4F3EF">CDN и трекеров</text>
+                  <rect x="30" y="126" width="84" height="15" fill="#F5A623"/>
                   <path d="M219 48h211M219 78h211M219 108h211M219 138h211" stroke="#222B31"/>
                   <g fill="none" stroke="#2CC497" stroke-width="1.4"><path d="M223 61l3 3 5-6M223 91l3 3 5-6M223 121l3 3 5-6M223 151l3 3 5-6"/></g>
-                  <g font-family="monospace" font-size="7" fill="#B5BEBA"><text x="242" y="64">LOCAL FONTS + ASSETS</text><text x="242" y="94">CONSENT + PRIVACY</text><text x="242" y="124">MOBILE / 390 PX</text><text x="242" y="154">SEO + PERFORMANCE</text></g>
+                  <g font-family="monospace" font-size="7" fill="#B5BEBA"><text x="242" y="64">FONTS + JS ON RU SERVER</text><text x="242" y="94">CONSENT + COOKIE + 956Н</text><text x="242" y="124">0 OVERFLOW AT 390 PX</text><text x="242" y="154">PDF REPORT BEFORE / AFTER</text></g>
                 </g>
               </svg>
-              <span class="case-preview-label">152-ФЗ / СХЕМА ТЕХНИЧЕСКОГО ПАКЕТА</span>
+              <span class="case-preview-label">ИНЖЕНЕРНЫЙ СТАНДАРТ · 152-ФЗ</span>
             </a>
             <div class="case-copy">
-              <span class="mono-idx">АУДИТ И 152-ФЗ · B2B</span>
-              <h3>Витрина доработки сайтов</h3>
-              <p>Техфикс, удаление зарубежных трекеров, мобильная адаптация и сопровождение для бизнеса. Прозрачные тарифы от 14 000 ₽, оплата по счёту или через ЮKassa.</p>
+              <span class="mono-idx">АУДИТ И ЛОКАЛИЗАЦИЯ · 1–3 ДНЯ</span>
+              <h3>Очистка сайтов от зарубежных скриптов и 152-ФЗ</h3>
+              <p>Типовой сайт на старте делает 4–7 запросов к Google Fonts, GTM, reCAPTCHA и зарубежным CDN. После техфикса: 0 внешних запросов, локальные шрифты, раздельные согласия в формах и версия Аа.</p>
               <div class="case-links">
-                <a class="text-cta" href="/sites/">Перейти на витрину ↗</a>
-                <a class="text-cta" href="/offer.html">Оферта ↗</a>
+                <a class="text-cta" href="/sites/">Заказать PDF-аудит ↗</a>
+                <a class="text-cta" href="/offer.html">Границы ответственности ↗</a>
               </div>
             </div>
           </article>
 
           <article class="case-card">
-            <a class="case-preview" href="#builder" aria-label="Открыть конструктор сметы и WebGL">
+            <a class="case-preview" href="#builder" aria-label="Собрать архитектуру B2B-сайта">
               <svg viewBox="0 0 540 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <rect width="540" height="220" fill="#0A0E11"/>
                 <g transform="translate(44 26)">
@@ -396,21 +406,21 @@
                   <circle cx="150" cy="84" r="34" fill="none" stroke="#2CC497" stroke-width="1.2" stroke-dasharray="3 3"/>
                   <polygon points="150,52 184,72 184,110 150,130 116,110 116,72" fill="rgba(245,166,35,0.08)" stroke="#F5A623" stroke-width="1.5"/>
                   <path d="M150 52v36l34 22M150 88l-34 22" stroke="#F5A623" stroke-width="1"/>
-                  <text x="218" y="60" font-family="monospace" font-size="6.5" fill="#2CC497">SPA + THREE.JS / WEBGL</text>
+                  <text x="218" y="60" font-family="monospace" font-size="6.5" fill="#2CC497">REFERENCE B2B ARCHITECTURE</text>
                   <path d="M218 76h194m-194 14h156m-156 14h172" stroke="#4D5A63" stroke-width="2.5"/>
                   <rect x="218" y="122" width="118" height="22" fill="#F5A623"/>
-                  <text x="234" y="136" font-family="monospace" font-size="7" font-weight="600" fill="#090B0C">СОБРАТЬ КОНФИГУРАЦИЮ</text>
+                  <text x="234" y="136" font-family="monospace" font-size="7" font-weight="600" fill="#090B0C">PLAYWRIGHT VERIFIED</text>
                 </g>
               </svg>
-              <span class="case-preview-label">3D WEBGL + КОНФИГУРАТОРЫ</span>
+              <span class="case-preview-label">ЭТАЛОННАЯ СБОРКА · B2B</span>
             </a>
             <div class="case-copy">
-              <span class="mono-idx">САЙТЫ · 3D · КОНФИГУРАТОРЫ</span>
-              <h3>Интерактивные SPA и Three.js</h3>
-              <p>Собираем быстрые калькуляторы услуг, каталоги, палитры Ctrl+K и физически корректные 3D-сцены на локальном бандле Three.js со стабильными 60 fps.</p>
+              <span class="mono-idx">ЭТАЛОННАЯ СБОРКА · PLAYWRIGHT QA</span>
+              <h3>Архитектура сайта клиники или B2B-каталога</h3>
+              <p>Быстрый SPA/многостраничник с калькулятором услуг, поиском Ctrl+K, записью в 2 клика и версией для слабовидящих (956н). Проверяется автопрогоном на `1440px` и `390px` без единой ошибки консоли.</p>
               <div class="case-links">
-                <a class="text-cta" href="#builder">Собрать пакет ↗</a>
-                <a class="text-cta" href="#services">Все 16 услуг ↘</a>
+                <a class="text-cta" href="#builder">Рассчитать под ваш проект ↗</a>
+                <a class="text-cta" href="#services">Смотреть пакеты ↘</a>
               </div>
             </div>
           </article>
@@ -419,9 +429,9 @@
         <!-- Embedded Live Product Simulator: СметаГолосом -->
         <div class="sg-demo-box" id="smetagolosom">
           <div>
-            <span class="bracket-tag">Собственный продукт · от 2 900 ₽/мес</span>
+            <span class="bracket-tag">Собственный SaaS · кастом под бренд от 55 000 ₽ · подписка от 2 900 ₽/мес</span>
             <h3 class="sg-demo-title">Попробуйте «СметаГолосом» в действии</h3>
-            <p class="sg-demo-lead">Выберите нишу и измените условия расчёта. Ниже — интерактивная демонстрация логики продукта на тестовых данных; реальные сметы считаются по вашему прайсу во ВКонтакте.</p>
+            <p class="sg-demo-lead">Выберите нишу и условия расчёта. Это рабочий продукт, на архитектуре которого мы также внедряем выделенных ИИ-сметчиков с интеграцией в CRM строительных, ремонтных и мебельных компаний.</p>
             <span class="sg-control-label">Ниша</span>
             <div class="sg-niche-tabs" id="sgNicheTabs" role="group" aria-label="Ниша демонстрационной сметы">
               <button class="sg-tab" type="button" data-niche="remont" aria-pressed="true">Ремонт / стройка</button>
@@ -456,46 +466,42 @@
       </div>
     </section>
 
-    <!-- 04 PROCESS -->
+    <!-- PROCESS -->
     <section class="section section-dark" id="process">
       <div class="container">
         <div class="micro-bar micro-bar-dark">
           <span>ПРОЦЕСС РАБОТЫ</span>
-          <span>ОТ БРИФА ДО ПРОДАКШЕНА</span>
+          <span>ОТ PDF-АУДИТА ДО РЕЛИЗА</span>
           <span>1–14 РАБОЧИХ ДНЕЙ</span>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Прозрачный цикл без сюрпризов</h2>
-          <p class="section-sub">Согласуем состав, стоимость и критерии приёмки до старта. Показываем промежуточный результат и передаём проект вместе с исходниками.</p>
+          <h2 class="section-title">Прозрачный цикл без рисков для обеих сторон</h2>
+          <p class="section-sub">Начинаем с бесплатного 1-страничного аудита и точной фиксации сметы. Крупную разработку запускаем по предоплате 50% с промежуточной демонстрацией на тестовом адресе.</p>
         </div>
 
         <div class="process-grid">
           <article class="process-cell">
-            
-            <h3>Разбор задачи или аудит</h3>
-            <p>Смотрим текущий сайт, прайсы, точки потери заявок и нарушения по 152-ФЗ. Фиксируем чёткий список работ, срок и точную стоимость.</p>
+            <h3>1-страничный PDF-аудит до старта</h3>
+            <p>Проверяем сайт в браузере Playwright: внешние CDN, 152-ФЗ, формы, скорость и мобильную вёрстку 390px. Фиксируем чёткий объём, срок и цену работ.</p>
           </article>
           <article class="process-cell">
-            
-            <h3>Живой прототип до оплаты</h3>
-            <p>Для новых сайтов, SPA и 3D показываем работающий макет в браузере, чтобы клиент видел итоговую вёрстку и логику до финального платежа.</p>
+            <h3>Предоплата 50% и показ первого этапа</h3>
+            <p>После согласования ТЗ и предоплаты 50% собираем ключевые экраны или логику бота на тестовом адресе — вы принимаете визуал и сценарий до финального платежа.</p>
           </article>
           <article class="process-cell">
-            
             <h3>Чистая сборка и Playwright QA</h3>
-            <p>Локальные шрифты (Onest / JetBrains Mono), 0 внешних трекеров, прогон на 1440px и 390px с визуальным контролем и проверкой форм.</p>
+            <p>Локальные шрифты (Onest / JetBrains Mono), 0 зарубежных трекеров, прогон на 1440px и 390px без ошибок консоли и с проверкой всех форм согласия.</p>
           </article>
           <article class="process-cell">
-            
-            <h3>Передача, чек ФНС и рост</h3>
-            <p>Выкатываем на РФ-хостинг (Timeweb / VPS), выдаём официальный чек «Мой налог» и подключаем поддержку при необходимости.</p>
+            <h3>Передача, акт/чек ФНС и поддержка</h3>
+            <p>Выкатываем на ваш РФ-хостинг, передаём все исходники, формируем чек «Мой налог» с ИНН компании и при необходимости ведём дальнейшее развитие.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 05 PAYMENT & REQUISITES -->
+    <!-- PAYMENT & REQUISITES -->
     <section class="section section-light" id="payment">
       <div class="container">
         <div class="micro-bar micro-bar-light">
@@ -506,9 +512,9 @@
 
         <div class="payment-grid">
           <article class="legal-card">
-            <h3>Удобная официальная оплата в РФ</h3>
-            <p>Студия <strong>lone.ronin</strong> работает легально в статусе самозанятого (плательщик НПД, 422-ФЗ, без НДС). Для ИП и ООО формируем счёт-договор и закрывающий электронный чек ФНС России из «Мой налог» с указанием ИНН заказчика — бухгалтерия принимает его в расходы без актов на бумаге.</p>
-            <p>Физлица и самозанятые оплачивают по защищённой ссылке <strong>ЮKassa</strong>: карты МИР, Visa, Mastercard, СБП, SberPay, T-Pay и ЮMoney.</p>
+            <h3>Официальная работа с ООО, ИП и физлицами</h3>
+            <p>Студия <strong>lone.ronin</strong> работает официально в статусе плательщика НПД (422-ФЗ, без НДС). Для ООО и ИП выставляем счёт по договору-оферте (при необходимости с актом сдачи-приёмки по этапам) и формируем закрывающий чек ФНС с ИНН вашей компании — расходы принимаются в налоговый учёт в полном объёме.</p>
+            <p>Оплата для физлиц и ИП — по защищённой ссылке <strong>ЮKassa</strong>: карты МИР, Visa, Mastercard, СБП, SberPay, T-Pay и ЮMoney.</p>
             <div class="case-links">
               <a class="text-cta" href="/offer.html">Читать публичную оферту ↗</a>
               <a class="text-cta" href="/privacy.html">Политика ПДн (152-ФЗ) ↗</a>
@@ -525,21 +531,21 @@
               <div class="req-line"><span>Почта</span><strong><a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a></strong></div>
             </div>
             <div class="hero-cta-row" style="margin: 8px 0 0;">
-              <a class="btn btn-dark btn-sm" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">ВКонтакте ↗</a>
-              <a class="btn btn-outline-light btn-sm" href="https://t.me/mynameronin" target="_blank" rel="noopener">Telegram ↗</a>
+              <a class="btn btn-dark btn-sm" href="https://t.me/mynameronin" target="_blank" rel="noopener">Telegram ↗</a>
+              <a class="btn btn-outline-light btn-sm" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">ВКонтакте ↗</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 06 FAQ -->
+    <!-- FAQ -->
     <section class="section section-dark" id="faq">
       <div class="container">
         <div class="micro-bar micro-bar-dark">
           <span>ВОПРОСЫ И ОТВЕТЫ</span>
           <span>FAQ</span>
-          <span>ОТВЕЧАЕМ КОРОТКО</span>
+          <span>КОРОТКО ПО ДЕЛУ</span>
         </div>
 
         <h2 class="section-title" style="margin-bottom: 28px;">Частые вопросы перед запуском</h2>
@@ -547,38 +553,38 @@
         <div class="faq-list" id="faqList">
           <article class="faq-item is-open">
             <button class="faq-trigger" type="button" aria-expanded="true">
-              <span class="faq-left"><span class="faq-q">Можно ли увидеть результат до полной оплаты?</span></span>
+              <span class="faq-left"><span class="faq-q">Что я получу бесплатно до оплаты, а как устроена оплата разработки?</span></span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel"><p>Да. Для разработки новых сайтов, SPA и 3D-витрин собираем и показываем работающий прототип на тестовом адресе или в локальном превью до финального расчёта — заказчик принимает визуал и функционал глазами.</p></div>
+            <div class="faq-panel"><p>До оплаты вы получаете бесплатный 1-страничный PDF-аудит вашего сайта или точную архитектуру сметы. Разработку новых сайтов и ботов запускаем по предоплате 50% (с показом готового интерфейса/логики на тестовом адресе перед финальным расчётом).</p></div>
           </article>
           <article class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span class="faq-left"><span class="faq-q">Что именно входит в «Техфикс 152-ФЗ» за 14 000 ₽?</span></span>
+              <span class="faq-left"><span class="faq-q">Что именно входит в «Техническую локализацию 152-ФЗ» (от 19 000 ₽)?</span></span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" hidden><p>Удаление или локализация всех зарубежных шрифтов, скриптов и карт (Google Fonts, GTM, reCAPTCHA, зарубежные CDN), установка чекбокса отдельного согласия в каждую форму, Политика обработки ПДн, cookie-уведомление и, для клиник, версия для слабовидящих.</p></div>
+            <div class="faq-panel" hidden><p>Мы выполняем техническую сторону вопроса: отключаем или переносим на РФ-сервер зарубежные шрифты, скрипты и карты (Google Fonts, GTM, reCAPTCHA, иностранные CDN), добавляем раздельные чекбоксы согласия в формы, cookie-уведомление, тексты Политики на сайт и версию для слабовидящих (956н). Подача уведомления в реестр РКН и внутренние регламенты компании — зона ответственности юриста/оператора ПДн заказчика.</p></div>
           </article>
           <article class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span class="faq-left"><span class="faq-q">Как принимается оплата от ООО и ИП?</span></span>
+              <span class="faq-left"><span class="faq-q">Как принимается оплата от ООО и ИП и закрываются документы?</span></span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" hidden><p>Выставляем счёт по реквизитам Исполнителя (самозанятый, ИНН 560915812401, без НДС). После поступления оплаты формируется официальный фискальный чек ФНС с ИНН вашей компании — он полностью закрывает бухгалтерскую отчётность по 422-ФЗ.</p></div>
+            <div class="faq-panel" hidden><p>Выставляем счёт по реквизитам Исполнителя (плательщик НПД, ИНН 560915812401, без НДС). После поступления оплаты формируется официальный фискальный чек ФНС с ИНН вашей компании (по запросу оформляем поэтапный акт), что полностью закрывает бухгалтерскую отчётность по 422-ФЗ.</p></div>
           </article>
           <article class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span class="faq-left"><span class="faq-q">Остаются ли все исходники и код у заказчика?</span></span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" hidden><p>Да, передаём чистый HTML/CSS/JS, ассеты и инструкции по развёртыванию без привязки к закрытым конструкторам или проприетарным подпискам (за исключением выделенных серверных ботов, которые разворачиваются на сервере заказчика или нашем VPS в РФ).</p></div>
+            <div class="faq-panel" hidden><p>Да, передаём чистый HTML/CSS/JS, ассеты и инструкции по развёртыванию без привязки к закрытым конструкторам или проприетарным подпискам (серверные боты разворачиваются на сервере заказчика или нашем VPS в РФ).</p></div>
           </article>
           <article class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span class="faq-left"><span class="faq-q">Подойдёт ли «СметаГолосом» не для стройки, а для другой ниши?</span></span>
+              <span class="faq-left"><span class="faq-q">Когда выгоднее кастомный ИИ-сметчик за 55 000 ₽ вместо подписки «СметаГолосом»?</span></span>
               <span class="faq-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" hidden><p>Да. Вы загружаете собственный прайс (Excel, PDF, фото, текст или ссылку на Google Таблицу), и бот считает строго по вашим позициям и марже: подходит для детейлинга, мебели, ремонта, клининга, ивентов, инженерии и любых услуг на замер.</p></div>
+            <div class="faq-panel" hidden><p>Если у вас 1–3 мастера, проще начать с подписки от 2 900 ₽/мес в боте. Если же у компании свой регламент, несколько менеджеров, интеграция с amoCRM/Битрикс24 и собственный бланк КП с печатью — окупается выделенный ИИ-сметчик под ваш бренд без ограничений по тарифам.</p></div>
           </article>
         </div>
       </div>
@@ -589,18 +595,18 @@
     <div class="container">
       <div class="footer-top">
         <p class="footer-wordmark">lone<span class="brand-dot">.</span>ronin</p>
-        <a class="btn btn-accent" href="#builder">Собрать смету проекта ↗</a>
+        <a class="btn btn-accent" href="#builder">Получить PDF-аудит / смету ↗</a>
       </div>
 
       <div class="footer-grid">
         <div>
           <span class="footer-micro">СТУДИЯ И ОПЕРАТОР ПДН</span>
-          <p class="footer-text">Самозанятый (НПД, 422-ФЗ) Евдокимов Вадим · ИНН 560915812401 · г. Рязань. Разработка сайтов, SPA, 3D WebGL, ИИ-ботов и аудит по 152-ФЗ.</p>
+          <p class="footer-text">Самозанятый (НПД, 422-ФЗ) Евдокимов Вадим · ИНН 560915812401 · г. Рязань. B2B-сайты, локализация 152-ФЗ, ИИ-боты записи и сметчики.</p>
         </div>
         <div>
           <span class="footer-micro">НАВИГАЦИЯ</span>
           <div class="footer-links">
-            <a class="footer-link" href="#services">Каталог 16 услуг</a>
+            <a class="footer-link" href="#services">8 пакетов в 3 направлениях</a>
             <a class="footer-link" href="#builder">Конструктор сметы</a>
             <a class="footer-link" href="#smetagolosom">Продукт «СметаГолосом»</a>
             <a class="footer-link" href="/sites/">Витрина 152-ФЗ</a>
@@ -619,8 +625,8 @@
           <div class="footer-links">
             <a class="footer-link" href="tel:+79277725245">+7 (927) 772-52-45</a>
             <a class="footer-link" href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a>
-            <a class="footer-link" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">ВКонтакте ↗</a>
             <a class="footer-link" href="https://t.me/mynameronin" target="_blank" rel="noopener">Telegram ↗</a>
+            <a class="footer-link" href="https://vk.ru/lone.ronin" target="_blank" rel="noopener">ВКонтакте ↗</a>
           </div>
         </div>
       </div>
@@ -646,7 +652,7 @@
 
   <!-- Cookie banner -->
   <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie" hidden>
-    <p class="cookie-text">Сайт сохраняет ваш выбор в локальном хранилище браузера. Зарубежных трекеров и счётчиков нет. Это техническое хранение, а не рекламные cookie.</p>
+    <p class="cookie-text">Сайт сохраняет ваш выбор только локально в браузере (включая UTM-источник обращения в текущей сессии). Зарубежных трекеров нет.</p>
     <div class="cookie-actions">
       <button class="btn btn-accent btn-sm" type="button" data-cookie-choice="accepted">Принять</button>
       <button class="btn btn-ghost-dark btn-sm" type="button" data-cookie-choice="essential">Закрыть</button>
@@ -655,10 +661,10 @@
 
   <!-- Command Palette (Ctrl+K) -->
   <div class="cmd-overlay" id="cmdOverlay" hidden>
-    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Быстрый поиск по услугам lone.ronin">
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Быстрый поиск по пакетам lone.ronin">
       <div class="cmd-input-row">
         <svg class="ic sm"><use href="#i-search"/></svg>
-        <input id="cmdInput" type="text" placeholder="Поиск: 152-ФЗ, Three.js, бот, прайс, СметаГолосом…" autocomplete="off">
+        <input id="cmdInput" type="text" placeholder="Поиск: 152-ФЗ, клиника, бот, сметчик…" autocomplete="off">
         <kbd class="kbd">ESC</kbd>
       </div>
       <div class="cmd-results" id="cmdResults" role="listbox"></div>
@@ -677,8 +683,8 @@
       <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <p><strong>Исполнитель:</strong> Самозанятый (плательщик НПД, 422-ФЗ) Евдокимов Вадим.</p>
-    <p><strong>ИНН:</strong> 560915812401 · <strong>Регион:</strong> г. Рязань.</p>
-    <p><strong>Связь:</strong> +7 (927) 772-52-45 · lone.ronin@vk.com · ЮKassa и счета для ООО/ИП с чеком ФНС «Мой налог».</p>
+    <p><strong>ИНН:</strong> <span class="mono">560915812401</span> · <strong>Регион:</strong> г. Рязань.</p>
+    <p><strong>Связь:</strong> +7 (927) 772-52-45 · lone.ronin@vk.com · @mynameronin · ЮKassa и счета для ООО/ИП с чеком ФНС «Мой налог».</p>
   </dialog>
 
   <dialog class="legal-dialog" id="copyFallbackDialog" aria-labelledby="copyFallbackTitle">

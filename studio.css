@@ -421,3 +421,22 @@ dialog.legal-dialog p { color: var(--ink-light-body); }
 @media (max-width: 680px) { .faq-panel { padding: 0 0 22px 0; } }
 .section-light :focus-visible { outline-color: var(--amber); }
 
+.field-input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field-input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline-dark-strong);
+  border-radius: 2px;
+  background: #090C0E;
+  color: var(--ink-light);
+  font-size: 0.75rem;
+}
+.field-input::placeholder { color: var(--ink-light-muted); }
+.field-input:focus { border-color: var(--amber); outline: none; }
+@media (max-width: 680px) { .field-input-grid { grid-template-columns: 1fr; } }
+
