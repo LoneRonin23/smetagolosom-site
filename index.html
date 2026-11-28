@@ -1,2111 +1,691 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>if(location.search.indexOf('stoma=')!==-1){var _s=new URLSearchParams(location.search).get('stoma');if(_s)location.replace('/stoma.html?c='+encodeURIComponent(_s));}</script>
-  <title>СметаГолосом — Профессиональные сметы и КП в PDF из голосового за 2 минуты</title>
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://smetagolosom.ru/" />
-  <meta property="og:title" content="СметаГолосом — Смета и КП в PDF за 2 минуты из голосового" />
-  <meta property="og:description" content="Надиктуйте заказ голосом во ВКонтакте — система посчитает по вашему прайсу и выдаст брендированный PDF с логотипом и Excel с формулами. 3 сметы бесплатно." />
-  <meta property="og:image" content="https://smetagolosom.ru/og-preview.jpg" />
-  <meta name="description" content="Универсальный сервис автоматизации смет и коммерческих предложений во ВКонтакте для ремонта, строительства, детейлинга, мебели, клининга, ивентов и любых услуг." />
-  <link rel="preload" href="/fonts/inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/manrope-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/fonts/fonts.css" />
-  <style>
-    :root {
-      --bg-0: #060911;
-      --bg-1: #0B101D;
-      --bg-2: #111827;
-      --bg-elev: rgba(17, 24, 39, 0.72);
-      --surface-light: #F7F8FA;
-      --surface-white: #FFFFFF;
-      --gold: #F59E0B;
-      --gold-bright: #FBBF24;
-      --gold-deep: #D97706;
-      --gold-soft: rgba(245, 158, 11, 0.12);
-      --gold-ring: rgba(245, 158, 11, 0.34);
-      --emerald: #10B981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --blue-vk: #3B82F6;
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-tertiary: #64748B;
-      --ink-dark: #0B1120;
-      --ink-muted: #475569;
-      --line-dark: rgba(255, 255, 255, 0.08);
-      --line-dark-strong: rgba(255, 255, 255, 0.14);
-      --line-light: #E2E8F0;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --radius-xl: 28px;
-      --shadow-card: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
-      --shadow-soft: 0 14px 40px -12px rgba(11, 17, 32, 0.08);
-      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
+  <meta name="theme-color" content="#090B0C">
+  <title>lone.ronin — Сайты, 3D, ИИ-боты, аудиты 152-ФЗ и автоматизация под ключ</title>
+  <meta name="description" content="Цифровая студия и агентная разработка lone.ronin: быстрые сайты без зарубежных CDN, 3D-сцены Three.js, ИИ-боты и калькуляторы КП, приведение к 152-ФЗ и технический SEO-аудит. Оплата через ЮKassa и по счёту с чеком ФНС.">
+  <link rel="canonical" href="https://smetagolosom.ru/">
+  <link rel="icon" type="image/png" href="/favicon.png">
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg-0);
-      color: var(--text-primary);
-      line-height: 1.58;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="lone.ronin">
+  <meta property="og:title" content="lone.ronin — Сайты, 3D, ИИ-боты, аудиты 152-ФЗ и автоматизация">
+  <meta property="og:description" content="16 прикладных услуг в 6 направлениях: рабочий прототип до финальной оплаты, локальные шрифты и скрипты, проверка Playwright и официальный чек самозанятого.">
+  <meta property="og:url" content="https://smetagolosom.ru/">
+  <meta property="og:image" content="https://smetagolosom.ru/og-preview.jpg">
 
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .num { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="lone.ronin — Сайты, ИИ-боты, аудиты 152-ФЗ и 3D">
+  <meta name="twitter:description" content="Разработка, редизайн, Three.js, ИИ-боты и автоматизация. Оплата в РФ, официальный чек НПД.">
+  <meta name="twitter:image" content="https://smetagolosom.ru/og-preview.jpg">
 
-    /* Subtle noise sheen for premium dark surfaces */
-    .noise-bg {
-      position: relative;
-    }
-    .noise-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.03;
-      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
-      background-size: 16px 16px;
-    }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* NAVIGATION */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(6, 9, 17, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-      gap: 20px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.025em;
-    }
-    .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
-      display: block;
-    }
-    .brand-accent { color: var(--gold); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-    .nav-links a {
-      transition: color 0.18s ease;
-    }
-    .nav-links a:hover { color: var(--text-primary); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    /* BUTTONS */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-    .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
-      color: #070B14;
-      font-weight: 700;
-      box-shadow: 0 10px 30px -6px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1.5px);
-      box-shadow: 0 16px 38px -6px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      border-color: var(--line-dark-strong);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
-    }
-    .btn-outline-light {
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      border-color: var(--line-light);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-    .btn-outline-light:hover {
-      border-color: #CBD5E1;
-      background: #F8FAFC;
-    }
-    .btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 13px; }
-    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 10px; }
-
-    /* Mobile nav button */
-    .burger {
-      display: none;
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--line-dark-strong);
-      background: rgba(255,255,255,0.04);
-      color: #fff;
-      align-items: center; justify-content: center;
-      cursor: pointer;
-    }
-    .mobile-drawer {
-      display: none;
-      background: rgba(11, 16, 29, 0.98);
-      border-bottom: 1px solid var(--line-dark);
-      padding: 16px 24px 22px;
-    }
-    .mobile-drawer.open { display: grid; gap: 12px; }
-    .mobile-drawer a { padding: 8px 0; font-size: 15px; color: #CBD5E1; font-weight: 500; }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      padding: 76px 0 80px;
-      background:
-        radial-gradient(ellipse 68% 54% at 72% 8%, rgba(245, 158, 11, 0.14), transparent 64%),
-        radial-gradient(ellipse 46% 40% at 15% 85%, rgba(16, 185, 129, 0.08), transparent 65%),
-        linear-gradient(180deg, #060911 0%, #0A101E 100%);
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 90%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 90%);
-    }
-    .hero-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px 6px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      color: #FDE68A;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      margin-bottom: 22px;
-    }
-    .live-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
-      animation: livePulse 2.4s infinite;
-    }
-    @keyframes livePulse {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
-      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.06); }
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(34px, 4.3vw, 54px);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.035em;
-      margin-bottom: 22px;
-      color: #FFFFFF;
-    }
-    h1 .grad-gold {
-      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 60%, #EA580C 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: 17px;
-      line-height: 1.62;
-      color: #B6C2D4;
-      max-width: 540px;
-      margin-bottom: 30px;
-    }
-    .hero-sub strong { color: #F8FAFC; font-weight: 600; }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .hero-proof {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line-dark);
-      max-width: 540px;
-    }
-    .proof-item { display: flex; flex-direction: column; gap: 2px; }
-    .proof-val {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 19px;
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
-    }
-    .proof-lbl { font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
-
-    /* INTERACTIVE SIMULATOR CONSOLE (HERO RIGHT) */
-    .console-wrap {
-      position: relative;
-    }
-    .console-glow {
-      position: absolute;
-      inset: -18px;
-      background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.16), transparent 68%);
-      filter: blur(24px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .console {
-      position: relative;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 16, 29, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .console-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .bot-id { display: flex; align-items: center; gap: 10px; }
-    .bot-id img {
-      width: 36px; height: 36px; border-radius: 10px;
-    }
-    .bot-id-name { font-weight: 700; font-size: 14px; color: #fff; }
-    .bot-id-sub { font-size: 11.5px; color: var(--emerald); display: flex; align-items: center; gap: 5px; }
-    .bot-id-sub::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
-    }
-    .channel-badges {
-      display: flex; gap: 6px;
-    }
-    .ch-pill {
-      font-size: 11px; font-weight: 600;
-      padding: 4px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line-dark);
-      color: var(--text-secondary);
-    }
-
-    /* Niche switcher tabs inside simulator */
-    .niche-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: rgba(6, 9, 17, 0.72);
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-    .niche-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .niche-tab:hover { color: #fff; }
-    .niche-tab.active {
-      background: rgba(245, 158, 11, 0.16);
-      color: #FDE68A;
-      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.38);
-    }
-
-    .voice-bubble {
-      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      border-radius: 16px 16px 4px 16px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      margin-left: 22px;
-      box-shadow: 0 10px 24px -8px rgba(29, 78, 216, 0.45);
-    }
-    .voice-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .play-circle {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: #FFFFFF; color: #1D4ED8;
-      display: grid; place-items: center;
-      flex-shrink: 0;
-    }
-    .wave {
-      display: flex; align-items: center; gap: 3px; height: 20px; flex: 1;
-    }
-    .wave i {
-      display: block; width: 3px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.88);
-      animation: waveBeat 1.8s ease-in-out infinite;
-    }
-    .wave i:nth-child(odd) { animation-delay: 0.25s; }
-    .wave i:nth-child(3n) { animation-delay: 0.55s; }
-    @keyframes waveBeat {
-      0%, 100% { opacity: 0.48; transform: scaleY(0.82); }
-      50% { opacity: 1; transform: scaleY(1.06); }
-    }
-    .voice-dur { font-size: 11px; color: rgba(255, 255, 255, 0.85); }
-    .voice-quote {
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: rgba(255, 255, 255, 0.94);
-    }
-
-    .bot-reply {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px 16px 16px 4px;
-      padding: 15px;
-    }
-    .reply-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .reply-id { font-weight: 700; font-size: 13.5px; color: #FFFFFF; }
-    .reply-speed {
-      font-size: 11px; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--emerald-soft);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-    .reply-rows {
-      display: grid;
-      gap: 5px;
-      font-size: 12.5px;
-      color: #CBD5E1;
-      margin-bottom: 12px;
-    }
-    .reply-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .reply-row strong { color: #F8FAFC; font-weight: 600; }
-    .reply-row.disc strong, .reply-row.disc span { color: #34D399; }
-
-    .reply-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: rgba(6, 9, 17, 0.85);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      margin-bottom: 12px;
-    }
-    .reply-total-lbl { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.03em; text-transform: uppercase; }
-    .reply-total-val { font-size: 18px; font-weight: 700; color: var(--gold-bright); }
-
-    .reply-files {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .file-pill {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line-dark);
-      font-size: 12px; font-weight: 600; color: #E2E8F0;
-      transition: border-color 0.18s, background 0.18s;
-    }
-    .file-pill:hover {
-      border-color: var(--gold-ring);
-      background: rgba(245, 158, 11, 0.08);
-      color: #FDE68A;
-    }
-    .file-tag {
-      font-size: 10px; font-weight: 700;
-      padding: 2px 5px; border-radius: 5px;
-      letter-spacing: 0.04em;
-    }
-    .tag-pdf { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; }
-    .tag-xls { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
-
-    .sim-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .sim-btn {
-      padding: 8px 6px;
-      border-radius: 9px;
-      border: 1px solid var(--line-dark-strong);
-      background: rgba(255, 255, 255, 0.03);
-      color: #CBD5E1;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .sim-btn:hover { border-color: rgba(245, 158, 11, 0.45); color: #fff; }
-    .sim-btn.active {
-      background: var(--gold);
-      color: #070B14;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-    .console-caption {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-tertiary);
-      margin-top: 10px;
-    }
-
-    /* TRUST STRIP */
-    .trust-strip {
-      background: #080D18;
-      border-bottom: 1px solid var(--line-dark);
-      padding: 26px 0;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .trust-cell {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    .trust-ic {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line-dark);
-      color: var(--gold);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-    }
-    .trust-ic svg { width: 19px; height: 19px; }
-    .trust-t { font-weight: 700; font-size: 14px; color: #F1F5F9; line-height: 1.25; }
-    .trust-s { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
-
-    /* SECTIONS COMMON */
-    section { padding: 92px 0; }
-    .sec-light { background: var(--surface-light); color: var(--ink-dark); }
-    .sec-white { background: var(--surface-white); color: var(--ink-dark); }
-    .sec-dark { background: var(--bg-0); color: var(--text-primary); }
-    .sec-dark-alt { background: var(--bg-1); color: var(--text-primary); }
-
-    .sec-head {
-      max-width: 700px;
-      margin: 0 auto 56px;
-      text-align: center;
-    }
-    .kicker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold-deep);
-      margin-bottom: 12px;
-    }
-    .sec-dark .kicker, .sec-dark-alt .kicker { color: var(--gold); }
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.4vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.13;
-      margin-bottom: 14px;
-    }
-    .sec-sub {
-      font-size: 16.5px;
-      line-height: 1.6;
-      color: var(--ink-muted);
-    }
-    .sec-dark .sec-sub, .sec-dark-alt .sec-sub { color: var(--text-secondary); }
-
-    /* 3-STEP WORKFLOW */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .step-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line-light);
-      border-radius: var(--radius-lg);
-      padding: 30px 28px;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--gold-deep);
-      background: #FEF3C7;
-      border: 1px solid #FDE68A;
-      width: fit-content;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .step-card h3 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
-    }
-    .step-card p { font-size: 14.5px; color: var(--ink-muted); line-height: 1.6; }
-
-    /* DOCUMENT SHOWCASE SECTION */
-    .doc-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .doc-points { display: grid; gap: 16px; margin: 26px 0 30px; }
-    .doc-point {
-      display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-dark);
-    }
-    .doc-point-ic {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-    }
-    .doc-point-ic svg { width: 17px; height: 17px; }
-    .doc-point h4 { font-size: 15px; font-weight: 700; color: #F8FAFC; margin-bottom: 3px; }
-    .doc-point p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
-
-    /* Realistic Crisp A4 Paper Mockup */
-    .paper-stage {
-      position: relative;
-      padding: 10px;
-    }
-    .paper-sheet {
-      background: #FFFFFF;
-      color: #0F172A;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.14);
-    }
-    .paper-top {
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 3px solid var(--gold);
-    }
-    .paper-brand { display: flex; align-items: center; gap: 12px; }
-    .paper-brand img { width: 38px; height: 38px; border-radius: 9px; }
-    .paper-brand-title { font-family: var(--font-display); font-weight: 800; font-size: 15px; }
-    .paper-brand-sub { font-size: 11.5px; color: #94A3B8; }
-    .paper-doc-meta { text-align: right; }
-    .paper-doc-type { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-bright); }
-    .paper-doc-num { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
-    .paper-body { padding: 20px 24px 22px; }
-    .paper-obj {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 12.5px;
-      margin-bottom: 14px;
-    }
-    .paper-obj strong { color: #0F172A; }
-    .paper-obj span { color: #64748B; display: block; margin-top: 2px; font-size: 11.5px; }
-    .paper-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-bottom: 14px;
-    }
-    .paper-table th {
-      background: #1E293B;
-      color: #FFFFFF;
-      font-weight: 600;
-      padding: 8px 10px;
-      text-align: left;
-      font-size: 11px;
-    }
-    .paper-table th.r, .paper-table td.r { text-align: right; }
-    .paper-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #E2E8F0;
-      color: #1E293B;
-    }
-    .paper-table tr.sec td {
-      background: #F1F5F9;
-      font-weight: 700;
-      color: #334155;
-      font-size: 11.5px;
-      padding: 6px 10px;
-    }
-    .paper-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-    }
-    .paper-xls-note {
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      color: #065F46;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-    .paper-sum {
-      text-align: right;
-    }
-    .paper-sum small { display: block; font-size: 11px; color: #64748B; }
-    .paper-sum strong {
-      font-family: var(--font-mono);
-      font-size: 21px;
-      font-weight: 700;
-      color: #B45309;
-    }
-
-    /* BEFORE / AFTER */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .cmp-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line-light);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-soft);
-    }
-    .cmp-card.after {
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 42%);
-      box-shadow: 0 22px 50px -18px rgba(217, 119, 6, 0.22);
-    }
-    .cmp-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    .cmp-tag.bad { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-    .cmp-tag.good { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-    .cmp-card h3 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-      color: var(--ink-dark);
-    }
-    .cmp-list { list-style: none; display: grid; gap: 14px; }
-    .cmp-list li {
-      display: flex; gap: 12px; align-items: flex-start;
-      font-size: 14.5px; color: #334155; line-height: 1.55;
-    }
-    .cmp-dot {
-      width: 20px; height: 20px; border-radius: 50%;
-      display: grid; place-items: center;
-      flex-shrink: 0; margin-top: 2px;
-      font-size: 11px; font-weight: 800;
-    }
-    .cmp-dot.bad { background: #FEE2E2; color: #B91C1C; }
-    .cmp-dot.good { background: #D1FAE5; color: #047857; }
-
-    /* BENTO FEATURES */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 18px;
-    }
-    .bento-card {
-      grid-column: span 2;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.84) 0%, rgba(11, 16, 29, 0.92) 100%);
-      border: 1px solid var(--line-dark);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 0.22s ease, transform 0.22s ease;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .bento-card.wide { grid-column: span 3; }
-    .bento-card:hover {
-      border-color: rgba(245, 158, 11, 0.38);
-      transform: translateY(-2px);
-    }
-    .bento-ic {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      color: var(--gold-bright);
-      display: grid; place-items: center;
-      margin-bottom: 16px;
-    }
-    .bento-ic svg { width: 21px; height: 21px; }
-    .bento-card h3 {
-      font-family: var(--font-display);
-      font-size: 18.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-      color: #FFFFFF;
-    }
-    .bento-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
-    .bento-meta {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-dark);
-    }
-    .meta-chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line-dark);
-      color: #CBD5E1;
-    }
-
-    /* NICHES GRID */
-    .niches-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .niche-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line-light);
-      border-radius: var(--radius-md);
-      padding: 24px 22px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .niche-card:hover {
-      transform: translateY(-2px);
-      border-color: #CBD5E1;
-    }
-    .niche-card-ic {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: #0F172A;
-      color: var(--gold-bright);
-      display: grid; place-items: center;
-      margin-bottom: 14px;
-    }
-    .niche-card-ic svg { width: 19px; height: 19px; }
-    .niche-card h3 {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      margin-bottom: 7px;
-    }
-    .niche-card p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
-
-    /* ROI CALCULATOR */
-    .calc-shell {
-      background: #FFFFFF;
-      border: 1px solid var(--line-light);
-      border-radius: 24px;
-      padding: 38px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 40px;
-      align-items: center;
-      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.1);
-    }
-    .calc-presets {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
-    }
-    .preset-btn {
-      padding: 7px 13px; border-radius: 999px;
-      border: 1px solid var(--line-light);
-      background: #F8FAFC; color: #334155;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .preset-btn:hover { border-color: #94A3B8; }
-    .preset-btn.active {
-      background: #0F172A; color: #FFFFFF; border-color: #0F172A;
-    }
-    .slider-block { margin-bottom: 24px; }
-    .slider-top {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 10px;
-    }
-    .slider-top span:first-child { font-weight: 600; font-size: 14.5px; color: var(--ink-dark); }
-    .slider-val { font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--gold-deep); }
-    input[type="range"] {
-      width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      height: 6px;
-      border-radius: 99px;
-      background: #E2E8F0;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: #0F172A;
-      border: 3px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
-      cursor: pointer;
-    }
-    .calc-note { font-size: 13px; color: var(--ink-muted); line-height: 1.55; }
-
-    .calc-panel {
-      background: linear-gradient(160deg, #0B1120 0%, #111827 100%);
-      color: #FFFFFF;
-      border-radius: 20px;
-      padding: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid;
-      gap: 20px;
-    }
-    .calc-row-lbl { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 4px; }
-    .calc-row-val {
-      font-family: var(--font-mono);
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--gold-bright);
-    }
-    .calc-row-val.green { color: #34D399; }
-    .calc-foot {
-      padding-top: 18px;
-      border-top: 1px solid var(--line-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .roi-badge {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: #6EE7B7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 10px;
-      border-radius: 8px;
-    }
-
-    /* PRICING */
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      align-items: stretch;
-    }
-    .price-card {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.84) 0%, rgba(11, 16, 29, 0.94) 100%);
-      border: 1px solid var(--line-dark);
-      border-radius: 22px;
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .price-card.featured {
-      border-color: rgba(245, 158, 11, 0.65);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.11) 0%, rgba(11, 16, 29, 0.96) 38%);
-      box-shadow: 0 28px 64px -18px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(251, 191, 36, 0.28);
-    }
-    .pop-pill {
-      position: absolute;
-      top: -12px;
-      right: 24px;
-      background: linear-gradient(135deg, #FBBF24, #D97706);
-      color: #070B14;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .price-tier {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-    }
-    .price-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      min-height: 42px;
-      margin-bottom: 20px;
-    }
-    .price-num {
-      font-family: var(--font-mono);
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .price-num small {
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .price-features {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-      flex: 1;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: #CBD5E1;
-    }
-    .price-features li {
-      display: flex; gap: 10px; align-items: flex-start;
-    }
-    .price-features svg {
-      width: 17px; height: 17px; color: var(--emerald); flex-shrink: 0; margin-top: 2px;
-    }
-    .price-card .btn { width: 100%; }
-
-    /* FAQ */
-    .faq-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-    details {
-      background: #FFFFFF;
-      border: 1px solid var(--line-light);
-      border-radius: 15px;
-      padding: 20px 24px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    details[open] {
-      border-color: #CBD5E1;
-      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
-    }
-    summary {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 16.5px;
-      color: var(--ink-dark);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-family: var(--font-mono);
-      font-size: 20px;
-      color: var(--gold-deep);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    details[open] summary::after { content: "−"; }
-    details p {
-      margin-top: 12px;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-
-    /* FINAL CTA */
-    .cta-box {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 70% 80% at 50% 0%, rgba(245, 158, 11, 0.16), transparent 65%),
-        linear-gradient(180deg, #111827 0%, #090E1A 100%);
-      border: 1px solid rgba(245, 158, 11, 0.34);
-      border-radius: 28px;
-      padding: 60px 36px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-    .cta-box h2 { max-width: 680px; margin: 0 auto 14px; }
-    .cta-box p { max-width: 560px; margin: 0 auto 30px; color: var(--text-secondary); font-size: 16px; }
-    .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-    /* FOOTER */
-    footer {
-      background: #050810;
-      border-top: 1px solid var(--line-dark);
-      padding: 40px 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
-    .footer-links a:hover { color: #FFFFFF; }
-    .pricing-legal-note {
-      margin-top: 26px;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-dark);
-      background: rgba(255, 255, 255, 0.025);
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      text-align: center;
-      line-height: 1.6;
-    }
-    .price-cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .price-vk-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #93C5FD;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      background: rgba(59, 130, 246, 0.08);
-      transition: background 0.18s, border-color 0.18s, color 0.18s;
-    }
-    .price-vk-link:hover {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(96, 165, 250, 0.5);
-      color: #DBEAFE;
-    }
-    .pricing-legal-note a {
-      color: var(--gold-bright);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .footer-legal {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      font-size: 12.5px;
-      color: var(--text-tertiary);
-    }
-    .footer-legal a { color: var(--text-secondary); }
-    .footer-legal a:hover { color: #FFFFFF; }
-    .policy-consent-note {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      margin-top: 10px;
-    }
-    .policy-consent-note a {
-      color: #CBD5E1;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .policy-consent-note a:hover { color: #FFFFFF; }
-    .price-cta-stack .policy-consent-note {
-      font-size: 11.5px;
-      text-align: center;
-      margin-top: 2px;
-    }
-    .hero-cta + .policy-consent-note {
-      margin-top: -18px;
-      margin-bottom: 22px;
-    }
-    .cta-box .policy-consent-note {
-      margin: 12px auto 0;
-      font-size: 12.5px;
-      max-width: 560px;
-    }
-    .mobile-drawer .policy-consent-note {
-      font-size: 11.5px;
-      margin-top: 6px;
-      color: var(--text-secondary);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 1020px) {
-      .hero-grid, .doc-grid, .calc-shell { grid-template-columns: 1fr; }
-      .hero-grid > * { min-width: 0; }
-      .bento-card, .bento-card.wide { grid-column: span 3; }
-      .niches-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
-      .price-grid, .steps-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .nav-links, .nav-actions .btn-glass { display: none; }
-      .burger { display: inline-flex; }
-      .hero { padding: 48px 0 60px; }
-      section { padding: 66px 0; }
-      .compare-grid, .bento-grid, .niches-grid, .trust-grid { grid-template-columns: 1fr; }
-      .bento-card, .bento-card.wide { grid-column: span 1; }
-      .hero-proof { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .proof-val { font-size: 16px; }
-      .niche-tabs { grid-template-columns: repeat(2, 1fr); }
-      .calc-shell { padding: 24px; }
-      .cta-box { padding: 42px 22px; }
-      .voice-bubble { margin-left: 0; }
-      .paper-top { flex-direction: column; align-items: flex-start; }
-      .paper-doc-meta { text-align: left; }
-    }
-  </style>
+  <link rel="stylesheet" href="/fonts/onest.css">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/fonts/luxury.css">
+  <link rel="stylesheet" href="./studio.css">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "lone.ronin",
+    "url": "https://smetagolosom.ru/",
+    "image": "https://smetagolosom.ru/og-preview.jpg",
+    "telephone": "+7 (927) 772-52-45",
+    "email": "lone.ronin@vk.com",
+    "areaServed": "RU",
+    "priceRange": "₽₽"
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
 
-  <!-- NAVBAR -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="/favicon.png" alt="СметаГолосом" />
-        <span>Смета<span class="brand-accent">Голосом</span></span>
+  <svg width="0" height="0" class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-grid">
+      <a class="brand-cell" href="#top">
+        <span>lone<span class="brand-dot">.</span>ronin</span>
+        <span class="brand-sub">STUDIO</span>
       </a>
 
-      <nav class="nav-links" aria-label="Основная навигация">
-        <a href="#workflow">Как работает</a>
-        <a href="#document">Пример КП</a>
-        <a href="#features">Возможности</a>
-        <a href="#calculator">Окупаемость</a>
-        <a href="#pricing">Тарифы</a>
-        <a href="#faq">Вопросы</a>
-        <a href="/sites/">Сайты и 152-ФЗ</a>
+      <nav class="nav-cell" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#services">Услуги</a></li>
+          <li><a class="nav-link" href="#builder">Смета проекта</a></li>
+          <li><a class="nav-link" href="#cases">Кейсы</a></li>
+          <li><a class="nav-link" href="#smetagolosom">СметаГолосом</a></li>
+          <li><a class="nav-link" href="#process">Процесс</a></li>
+          <li><a class="nav-link" href="#payment">Оплата</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-glass btn-sm" href="/sample_smeta.pdf" target="_blank" rel="noopener">
-          Пример PDF
-        </a>
-        <a class="btn btn-primary btn-sm" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">
-          3 сметы бесплатно
-        </a>
-        <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('mobile-nav').classList.toggle('open')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="meta-cell">
+        <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Поиск услуг и быстрых действий (Ctrl+K)">
+          <svg class="ic sm"><use href="#i-search"/></svg>
+          <span>Поиск</span>
+          <kbd class="kbd">Ctrl+K</kbd>
         </button>
+        <span class="live-clock" id="headerClock">
+          <span class="live-dot live-dot-on" aria-hidden="true"></span>
+          <span id="headerClockText">MSK · НА СВЯЗИ</span>
+        </span>
+      </div>
+
+      <div class="action-cell">
+        <a class="phone-link" href="tel:+79277725245">+7 (927) 772-52-45</a>
+        <a class="header-cta" href="#builder">Обсудить задачу ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Меню <span class="menu-lines" aria-hidden="true"></span></button>
       </div>
     </div>
-    <div class="mobile-drawer" id="mobile-nav">
-      <a href="#workflow" onclick="this.parentElement.classList.remove('open')">Как работает</a>
-      <a href="#document" onclick="this.parentElement.classList.remove('open')">Пример PDF и Excel</a>
-      <a href="#features" onclick="this.parentElement.classList.remove('open')">Возможности</a>
-      <a href="#calculator" onclick="this.parentElement.classList.remove('open')">Калькулятор окупаемости</a>
-      <a href="#pricing" onclick="this.parentElement.classList.remove('open')">Тарифы</a>
-      <a href="#faq" onclick="this.parentElement.classList.remove('open')">Частые вопросы</a>
-      <a class="btn btn-glass" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Открыть во ВКонтакте (без VPN)</a>
-      <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
+
+    <div class="scroll-progress" id="navProgress" aria-hidden="true"></div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <button class="cmd-btn mobile-search" id="mobileCmdBtn" type="button"><span>Поиск услуг и действий</span><kbd class="kbd">Ctrl+K</kbd></button>
+      <ul class="mobile-nav-list">
+        <li><a href="#services">Каталог 16 услуг <span>↗</span></a></li>
+        <li><a href="#builder">Конструктор сметы <span>↗</span></a></li>
+        <li><a href="#cases">Живые кейсы <span>↗</span></a></li>
+        <li><a href="#smetagolosom">СметаГолосом <span>↗</span></a></li>
+        <li><a href="#process">Как работаем <span>↗</span></a></li>
+        <li><a href="#payment">Оплата и чек ФНС <span>↗</span></a></li>
+        <li><a href="#faq">Вопросы и ответы <span>↗</span></a></li>
+      </ul>
+      <div class="mobile-drawer-foot">
+        <a class="btn btn-accent btn-full" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a>
+        <a class="btn btn-ghost-dark btn-full" href="tel:+79277725245">+7 (927) 772-52-45</a>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero noise-bg">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">
-          <span class="live-dot"></span>
-          <span>ВКонтакте · Без VPN в РФ · Работает 24/7</span>
-        </div>
-        <h1>Надиктовали заказ голосом — отправили <span class="grad-gold">PDF-смету</span> за 2 минуты</h1>
-        <p class="hero-sub">
-          Универсальная система расчёта смет и КП для <strong>ремонта, электрики, потолков, детейлинга, мебели, кровли, клининга и ивентов</strong>. Надиктуйте заказ голосом или скиньте фото замеров от руки — бот соберёт по вашему Excel-прайсу фирменный PDF с логотипом, живой Excel и <strong>Договор подряда + Акт в Word в 1 клик</strong>.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Запустить во ВКонтакте
-          </a>
-          <a class="btn btn-glass btn-lg" href="/sample_smeta.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            Пример PDF
-          </a>
-        </div>
-        <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-
-        <div class="hero-proof">
-          <div class="proof-item">
-            <span class="proof-val num">~30 сек</span>
-            <span class="proof-lbl">от голосового до готового PDF</span>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-shell">
+        <aside class="hero-rail" aria-hidden="true"><span>LONE.RONIN · INDEPENDENT DIGITAL STUDIO</span><span>РЯЗАНЬ · РОССИЯ · 2026</span></aside>
+        <div>
+          <div class="hero-main-grid">
+            <div class="hero-copy-col">
+              <div class="hero-kicker"><span class="bracket-tag">Независимая цифровая студия</span></div>
+              <h1 class="hero-title"><span class="hero-title-line">Цифровые</span><span class="hero-title-line">продукты.</span><span class="hero-title-line hero-accent-inline">Без лишнего.</span></h1>
+              <p class="hero-sub">Сайты, ИИ-боты и автоматизация для бизнеса. От первого экрана до рабочего релиза: <strong>показываем прототип до финальной оплаты</strong>, передаём исходники и официальный чек.</p>
+              <div class="hero-cta-row">
+                <a class="btn btn-accent" href="#builder">Собрать смету проекта <span aria-hidden="true">↘</span></a>
+                <a class="btn btn-ghost-dark" href="#cases">Смотреть работы <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="hero-price-line"><strong>Разработка от 45 000 ₽</strong><span>Точечные задачи — от 14 000 ₽</span></div>
+            </div>
+            <div class="hero-ledger-col">
+              <div class="architecture-widget">
+                <div class="architecture-head"><span class="mono-idx">АРХИТЕКТУРА ПРОЕКТА</span><span class="architecture-status">ИНТЕРАКТИВНАЯ СХЕМА</span></div>
+                <div class="architecture-stage">
+                  <svg class="architecture-svg" viewBox="0 0 560 345" role="img" aria-labelledby="archSvgTitle archSvgDesc">
+                    <title id="archSvgTitle">Три слоя цифрового продукта</title><desc id="archSvgDesc">Интерактивная аксонометрическая схема: интерфейс, логика и локальная инфраструктура. Выберите слой кнопками под схемой.</desc>
+                    <g fill="none" stroke="#59615D" stroke-width=".7" opacity=".65"><path d="M40 282L280 154 520 282M40 247L280 119 520 247M40 212L280 84 520 212"/><path d="M80 303V65M480 303V65" stroke-dasharray="3 6"/><path d="M65 302h30M80 287v30M465 302h30M480 287v30"/></g>
+                    <g class="arch-layer" data-arch-layer="infra">
+                      <path class="layer-outline" d="M80 235L280 135 480 235 280 335Z" fill="#101315" stroke-width="1"/>
+                      <path d="M80 235v9l200 100 200-100v-9M280 335v9" fill="#101315" stroke="#59615D" stroke-width=".8"/>
+                      <g class="layer-detail" fill="none" stroke-width="1"><path d="M151 235l77-39 64 32-77 39ZM268 267l77-39 64 32-77 39Z"/><path d="M215 267l53 26 77-39M228 196v17l52 26 12-6M345 228v17l52 26 12-6"/><path d="M177 235l25-12m-12 18 25-12m80 38 25-12m-12 18 25-12"/></g>
+                      <text x="95" y="283" class="arch-callout">LOCAL</text>
+                    </g>
+                    <g class="arch-layer" data-arch-layer="logic">
+                      <path class="layer-outline" d="M80 160L280 60 480 160 280 260Z" fill="#101315" stroke-width="1"/>
+                      <path d="M80 160v7l200 100 200-100v-7M280 260v7" fill="#101315" stroke="#59615D" stroke-width=".8"/>
+                      <g class="layer-detail" fill="none" stroke-width="1"><path d="M153 160l55-28 55 28-55 28ZM297 160l55-28 55 28-55 28Z"/><path d="M263 160h34M208 188v15l72 36 72-36v-15M280 239v-32"/><circle cx="280" cy="160" r="5" fill="#101315"/><path d="M190 160h36m-18-9v18M334 160h36m-18-9v18"/></g>
+                      <text x="95" y="208" class="arch-callout">LOGIC</text>
+                    </g>
+                    <g class="arch-layer is-active" data-arch-layer="interface">
+                      <path class="layer-outline" d="M80 85L280 0 480 85 280 185Z" fill="#15191B" stroke-width="1"/>
+                      <path d="M80 85v7l200 100 200-100v-7M280 185v7" fill="#101315" stroke="#59615D" stroke-width=".8"/>
+                      <g transform="matrix(.8,.4,-.8,.4,280,18)" stroke="#A8B1AC" fill="none" stroke-width="1">
+                        <rect width="220" height="180" fill="#101315"/><path d="M0 23h220M13 12h5m5 0h5m5 0h5"/>
+                        <path d="M15 43h78v9H15zM15 61h112v9H15zM15 80h62v6H15z" fill="#F5A623" stroke="none"/>
+                        <path d="M15 102h48v17H15z" fill="#F5A623" stroke="none"/><path d="M72 102h49v17H72z"/>
+                        <path d="M15 140h190M15 151h57v17H15zM82 151h57v17H82zM149 151h56v17h-56z"/>
+                        <path d="M151 43h54v44h-54zM158 78l12-17 10 9 10-17 9 25"/>
+                      </g>
+                      <text x="95" y="133" class="arch-callout">INTERFACE</text>
+                    </g>
+                    <g fill="#929C98" font-family="monospace" font-size="7" letter-spacing="1"><text x="40" y="328">X 560</text><text x="466" y="328">Y 345</text></g>
+                  </svg>
+                </div>
+                <div class="architecture-controls" id="archTabs" role="tablist" aria-label="Слои цифрового продукта">
+                  <button class="arch-tab" id="archTabInterface" type="button" role="tab" data-layer="interface" aria-selected="true" aria-controls="archCaption" tabindex="0">Интерфейс</button>
+                  <button class="arch-tab" id="archTabLogic" type="button" role="tab" data-layer="logic" aria-selected="false" aria-controls="archCaption" tabindex="-1">Логика</button>
+                  <button class="arch-tab" id="archTabInfra" type="button" role="tab" data-layer="infra" aria-selected="false" aria-controls="archCaption" tabindex="-1">Инфраструктура</button>
+                </div>
+                <div class="architecture-caption" id="archCaption" role="tabpanel" aria-labelledby="archTabInterface" tabindex="0"><strong id="archCaptionTitle">Не просто красиво. Удобно пользоваться.</strong><p id="archCaptionText">Адаптивная сетка, локальная типографика, понятные сценарии и доступность с клавиатуры.</p></div>
+              </div>
+              <div class="hero-live-links"><a class="live-tile" href="/sites/"><span>АУДИТ И ПРАВКИ 152-ФЗ</span><strong>Витрина доработки сайтов ↗</strong></a><a class="live-tile" href="#smetagolosom"><span>ПОПРОБОВАТЬ ПРОДУКТ</span><strong>СметаГолосом ↘</strong></a></div>
+            </div>
           </div>
-          <div class="proof-item">
-            <span class="proof-val">Расчёт кодом</span>
-            <span class="proof-lbl">арифметику считает код, а не генерация</span>
-          </div>
-          <div class="proof-item">
-            <span class="proof-val num">3 сметы</span>
-            <span class="proof-lbl">бесплатно на реальных заказах</span>
+          <div class="hero-telemetry">
+            <div class="telemetry-cell"><div><strong>16 услуг</strong><p>6 направлений. Одна студия.</p></div></div>
+            <div class="telemetry-cell"><div><strong>Локальный стек</strong><p>Шрифты и скрипты на вашем сервере.</p></div></div>
+            <div class="telemetry-cell"><div><strong>До финальной оплаты</strong><p>Рабочий прототип для новых сайтов.</p></div></div>
+            <div class="telemetry-cell"><div><strong>422-ФЗ · НПД</strong><p>Счёт для бизнеса. Чек ФНС.</p></div></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- INTERACTIVE MULTI-NICHE SIMULATOR -->
-      <div class="console-wrap">
-        <div class="console-glow"></div>
-        <div class="console">
-          <div class="console-bar">
-            <div class="bot-id">
-              <img src="/favicon.png" alt="СметаГолосом" />
-              <div>
-                <div class="bot-id-name">СметаГолосом</div>
-                <div class="bot-id-sub">онлайн 24/7</div>
+    <!-- 01 SERVICES CATALOG -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        <div class="micro-bar micro-bar-light">
+          <span>МАТРИЦА УСЛУГ</span>
+          <span>LONE_RONIN_16</span>
+          <a class="micro-link" href="#builder">К конструктору сметы ↘</a>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">От точечной задачи<br>до цифрового продукта</h2>
+          <p class="section-sub">16 услуг в 6 направлениях. Отметьте нужные позиции — состав, ориентировочный бюджет и сроки соберутся в конструкторе ниже.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="seg-tabs" id="serviceTabs" role="tablist" aria-label="Категории услуг">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button class="seg-btn" id="cat-all" role="tab" type="button" data-cat="all" aria-controls="servicesGrid" tabindex="0" aria-selected="true">Все (16)</button>
+            <button class="seg-btn" id="cat-sites" role="tab" type="button" data-cat="sites" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Сайты и 3D</button>
+            <button class="seg-btn" id="cat-bots" role="tab" type="button" data-cat="bots" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">ИИ и боты</button>
+            <button class="seg-btn" id="cat-audit" role="tab" type="button" data-cat="audit" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Аудиты и ускорение</button>
+            <button class="seg-btn" id="cat-media" role="tab" type="button" data-cat="media" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Визуал и видео</button>
+            <button class="seg-btn" id="cat-soft" role="tab" type="button" data-cat="soft" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Интеграции и софт</button>
+            <button class="seg-btn" id="cat-care" role="tab" type="button" data-cat="care" aria-controls="servicesGrid" tabindex="-1" aria-selected="false">Поддержка</button>
+          </div>
+
+          <label class="inline-search">
+            <svg class="ic sm"><use href="#i-search"/></svg>
+            <input id="serviceSearch" type="text" placeholder="Поиск: 152-ФЗ, 3D, бот, парсер…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="services-grid" id="servicesGrid" role="tabpanel" aria-labelledby="cat-all"></div>
+        <div class="empty-box" id="servicesEmpty" hidden>По этому запросу услуги не найдены. Сбросьте фильтр или откройте поиск <strong>Ctrl+K</strong>.</div>
+      </div>
+    </section>
+
+    <!-- 02 INTERACTIVE QUOTE BUILDER -->
+    <section class="section section-dark" id="builder">
+      <div class="container">
+        <div class="micro-bar micro-bar-dark">
+          <span>СМЕТА ПРОЕКТА</span>
+          <span>БЫСТРЫЙ РАСЧЁТ · КП</span>
+          <a class="micro-link-dark" href="#payment">Условия оплаты ↘</a>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Ваш проект.<br>Прозрачный состав.</h2>
+          <p class="section-sub">Начните с готового сценария или выберите услуги вручную. Скопируйте спецификацию и отправьте её в удобный мессенджер — без формы и ожидания.</p>
+        </div>
+
+        <div class="builder-grid">
+          <div>
+            <div class="builder-label"><span>Выберите сценарий</span><span>Можно изменить любой состав</span></div>
+            <div class="presets-row" id="presetsRow" role="group" aria-label="Готовые пакеты">
+              <button class="preset-pill" type="button" data-preset="152fz">152-ФЗ + SEO-аудит</button>
+              <button class="preset-pill" type="button" data-preset="clinic">Сайт + Бот записи</button>
+              <button class="preset-pill" type="button" data-preset="ai">ИИ-продавец + Калькулятор КП</button>
+              <button class="preset-pill" type="button" data-preset="visual3d">Лендинг + 3D + Визуал</button>
+            </div>
+            <div class="builder-label"><span>Или соберите свой набор</span><span>16 услуг · 6 направлений</span></div>
+            <div class="scope-picker-list" id="scopePickerList" role="group" aria-label="Выбор услуг по направлениям"></div>
+          </div>
+
+          <aside class="scope-summary-card" aria-label="Спецификация проекта">
+            <span class="corner-notch" aria-hidden="true"></span>
+            <div class="spec-document-head"><span class="mono-idx">LR / СПЕЦИФИКАЦИЯ</span><span>ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</span></div>
+            <div class="scope-summary-head">
+              <h3>Состав вашего проекта (<span id="scopeCount">0</span>)</h3>
+              <button class="clear-btn" id="scopeClearBtn" type="button">Очистить</button>
+            </div>
+
+            <ul class="scope-selected-list" id="scopeList"></ul>
+
+            <div class="scope-totals">
+              <span>Ориентировочный бюджет</span>
+              <strong class="scope-total-num" id="scopeTotal">0 ₽</strong>
+              <span>Оценка срока реализации</span>
+              <strong class="scope-days-val" id="scopeDays">Выберите услуги</strong>
+            </div>
+
+            <p class="scope-estimate-note">Цены указаны как стартовые, где отмечено «от». Срок — ориентир при параллельной работе; точный план и стоимость фиксируем после разбора задачи. Расчёт выполняется локально, данные не отправляются.</p>
+            <div class="field-group">
+              <label class="field-label" for="scopeNote">Ниша, ссылка на текущий сайт или комментарий</label>
+              <textarea class="field-textarea" id="scopeNote" placeholder="Например: корпоративный сайт или каталог услуг, нужен чистый 152-ФЗ и бот приёма заявок в ВК"></textarea>
+            </div>
+
+            <label class="consent-row" id="scopeConsentRow" for="scopeConsent">
+              <input id="scopeConsent" type="checkbox" aria-describedby="scopeConsentHint">
+              <span id="scopeConsentHint">Я ознакомлен с <a href="/privacy.html">Политикой обработки ПДн</a> и <a href="/offer.html">Публичной офертой</a>. Согласен на обработку данных, которые добровольно укажу при обращении.</span>
+            </label>
+
+            <div class="builder-actions">
+              <button class="btn btn-accent btn-full" id="copyScopeBtn" type="button">
+                <svg class="ic sm"><use href="#i-copy"/></svg>
+                <span>Скопировать ТЗ и расчёт</span>
+              </button>
+              <div class="builder-msg-row">
+                <a class="btn btn-ghost-dark btn-sm" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a>
+                <a class="btn btn-ghost-dark btn-sm" href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">Написать в Telegram ↗</a>
               </div>
             </div>
-            <div class="channel-badges">
-              <span class="ch-pill">Интерактивное демо</span>
-            </div>
-          </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-          <div class="niche-tabs" role="tablist" aria-label="Выберите нишу">
-            <button class="niche-tab active" type="button" onclick="selectNiche('remont', this)">Ремонт</button>
-            <button class="niche-tab" type="button" onclick="selectNiche('detailing', this)">Детейлинг</button>
-            <button class="niche-tab" type="button" onclick="selectNiche('furniture', this)">Мебель</button>
-            <button class="niche-tab" type="button" onclick="selectNiche('events', this)">Ивенты</button>
-          </div>
+    <!-- 03 LIVE CASES & PRODUCT -->
+    <section class="section section-light" id="cases">
+      <div class="container">
+        <div class="micro-bar micro-bar-light">
+          <span>ПРОВЕРЕНО В БОЮ</span>
+          <span>ДЕМО И ПРОДУКТЫ</span>
+          <a class="micro-link" href="/sites/">Витрина 152-ФЗ ↗</a>
+        </div>
 
-          <div class="voice-bubble">
-            <div class="voice-head">
-              <div class="play-circle">
-                <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 1l8 5-8 5V1z"/></svg>
+        <div class="section-head">
+          <h2 class="section-title">Живые работы и готовые решения</h2>
+          <p class="section-sub">Собственный продукт в продакшене, витрина доработки по 152-ФЗ и интерактивная архитектура под задачи бизнеса.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <a class="case-preview" href="#smetagolosom" aria-label="Открыть интерактивное демо «СметаГолосом»">
+              <svg viewBox="0 0 620 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect width="620" height="340" fill="#0A0E11"/>
+                <g transform="translate(330 42) rotate(6 95 110)">
+                  <rect width="196" height="236" fill="#12181C" stroke="#2B363E"/>
+                  <path d="M0 28h196M32 0v236M76 0v236M132 0v236M164 0v236" stroke="#1F282E"/>
+                  <path d="M0 58h196M0 88h196M0 118h196M0 148h196M0 178h196M0 208h196" stroke="#1F282E"/>
+                  <path d="M84 68h40m-40 30h40m-40 30h40m-40 30h40m-40 30h40" stroke="#53616B" stroke-width="3"/>
+                </g>
+                <g transform="translate(92 30) rotate(-4 110 130)">
+                  <rect x="6" y="8" width="224" height="270" fill="#000" opacity=".45"/>
+                  <rect width="224" height="270" fill="#141A1F" stroke="#303C44"/>
+                  <text x="22" y="34" font-family="Onest,sans-serif" font-weight="700" font-size="14" fill="#F4F3EF">lone<tspan fill="#F5A623">.</tspan>ronin</text>
+                  <text x="22" y="64" font-family="monospace" font-size="7" fill="#848E8A">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</text>
+                  <text x="22" y="90" font-family="Cormorant Garamond,Georgia,serif" font-size="19" font-weight="500" fill="#F4F3EF">Ремонт квартиры</text>
+                  <path d="M22 108h180M22 134h180M22 154h180M22 174h180" stroke="#263037"/>
+                  <path d="M22 122h94m-94 20h76m-76 20h88" stroke="#6B7780" stroke-width="2.5"/>
+                  <path d="M156 122h46m-46 20h46m-46 20h46" stroke="#B5BEBA" stroke-width="2.5"/>
+                  <rect x="22" y="196" width="180" height="32" fill="#F5A623"/>
+                  <text x="34" y="216" font-family="monospace" font-size="8" font-weight="600" fill="#090B0C">ИТОГО К ОПЛАТЕ</text>
+                  <text x="138" y="216" font-family="monospace" font-size="10" font-weight="700" fill="#090B0C">389 664 ₽</text>
+                  <path d="M22 246h88m-88 8h120" stroke="#36424A"/>
+                </g>
+                <g transform="translate(474 114)">
+                  <rect width="74" height="90" fill="#161D22" stroke="#2B363E"/>
+                  <path d="M52 0v18h22" fill="#232D34"/>
+                  <text x="16" y="48" font-family="monospace" font-size="17" fill="#F5A623">PDF</text>
+                  <path d="M16 64h40m-40 10h28" stroke="#53616B"/>
+                </g>
+              </svg>
+              <span class="case-preview-label">PDF + XLSX / ПРОДУКТ В ПРОДАКШЕНЕ</span>
+            </a>
+            <div class="case-copy">
+              <span class="mono-idx">ИИ-ПРОДУКТ · ВК-БОТ</span>
+              <h3>«СметаГолосом» — расчёт смет и КП</h3>
+              <p>Собственный сервис во ВКонтакте: голосовое описание объекта превращается в брендированный PDF с логотипом, Excel с формулами, договор ИП/ООО и счёт с QR. Математику считает строгий код, а не языковая модель.</p>
+              <div class="case-facts">
+                <div><strong>2 мин</strong><span>ОТ ГОЛОСА ДО PDF</span></div>
+                <div><strong>PDF+XLS</strong><span>ПАКЕТ ДОКУМЕНТОВ</span></div>
+                <div><strong>3 сметы</strong><span>БЕСПЛАТНЫЙ ТЕСТ</span></div>
               </div>
-              <div class="wave" aria-hidden="true">
-                <i style="height:8px"></i><i style="height:15px"></i><i style="height:11px"></i>
-                <i style="height:19px"></i><i style="height:13px"></i><i style="height:17px"></i>
-                <i style="height:9px"></i><i style="height:18px"></i><i style="height:12px"></i>
-                <i style="height:16px"></i><i style="height:10px"></i><i style="height:15px"></i>
-                <i style="height:19px"></i><i style="height:13px"></i><i style="height:16px"></i>
-                <i style="height:9px"></i><i style="height:14px"></i><i style="height:10px"></i>
-              </div>
-              <span class="voice-dur mono" id="sim-dur">0:34</span>
-            </div>
-            <div class="voice-quote" id="sim-quote"></div>
-          </div>
-
-          <div class="bot-reply">
-            <div class="reply-head">
-              <span class="reply-id mono" id="sim-title"></span>
-              <span class="reply-speed mono" id="sim-speed">22 сек</span>
-            </div>
-            <div class="reply-rows" id="sim-rows"></div>
-            <div class="reply-total">
-              <span class="reply-total-lbl">Итого по КП</span>
-              <span class="reply-total-val mono" id="sim-total"></span>
-            </div>
-            <div class="reply-files">
-              <a class="file-pill" href="/sample_smeta.pdf" target="_blank" rel="noopener">
-                <span class="file-tag tag-pdf">PDF</span>
-                <span>Смета_КП.pdf</span>
-              </a>
-              <a class="file-pill" href="/sample_smeta.xlsx" download>
-                <span class="file-tag tag-xls">XLSX</span>
-                <span>Смета_КП.xlsx</span>
-              </a>
-            </div>
-            <div class="sim-controls">
-              <button class="sim-btn active" type="button" onclick="setModifier(0, true, this)">Базовый прайс</button>
-              <button class="sim-btn" type="button" onclick="setModifier(5, true, this)">Скидка −5%</button>
-              <button class="sim-btn" type="button" onclick="setModifier(0, false, this)">Только услуги</button>
-            </div>
-          </div>
-          <div class="console-caption">Переключайте сферы и кнопки выше — так же быстро бот пересчитывает PDF и Excel</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRUST STRIP -->
-  <div class="trust-strip">
-    <div class="container trust-grid">
-      <div class="trust-cell">
-        <div class="trust-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-        </div>
-        <div>
-          <div class="trust-t">Понимает живую речь</div>
-          <div class="trust-s">Даже в шумной машине или на объекте</div>
-        </div>
-      </div>
-      <div class="trust-cell">
-        <div class="trust-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        </div>
-        <div>
-          <div class="trust-t">Ваши цены и поставщики</div>
-          <div class="trust-s">Загрузите прайс в любом формате</div>
-        </div>
-      </div>
-      <div class="trust-cell">
-        <div class="trust-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <div>
-          <div class="trust-t">Детерминированный расчёт</div>
-          <div class="trust-s">Код и формулы Excel без галлюцинаций</div>
-        </div>
-      </div>
-      <div class="trust-cell">
-        <div class="trust-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <div>
-          <div class="trust-t">Без VPN по всей РФ</div>
-          <div class="trust-s">Работает напрямую во ВКонтакте 24/7</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3-STEP WORKFLOW -->
-  <section id="workflow" class="sec-light">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Процесс за 2 минуты</div>
-        <h2>Никаких CRM и обучения персонала — всё в привычном мессенджере</h2>
-        <p class="sec-sub">Подключение занимает 3 минуты. Работает на телефоне прямо на встрече с заказчиком.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card reveal">
-          <span class="step-num">01 / ОДИН РАЗ</span>
-          <h3>Загрузите свой прайс и логотип</h3>
-          <p>Отправьте в чат свой файл цен (услуги + материалы с учётом скидок ваших поставщиков и вашей маржи) и картинку логотипа. Бот сохранит их в вашем профиле — или посчитает по рыночным ценам, если прайса пока нет.</p>
-        </div>
-        <div class="step-card reveal">
-          <span class="step-num">02 / 30 СЕКУНД</span>
-          <h3>Надиктуйте заказ голосом</h3>
-          <p>Не нужно заполнять формы и таблицы. Просто зажмите микрофон и проговорите параметры так, как объяснили бы коллеге: объёмы, пожелания клиента, сроки, скидку или наценку.</p>
-        </div>
-        <div class="step-card reveal">
-          <span class="step-num">03 / ГОТОВО</span>
-          <h3>Отправьте PDF-КП и правьте в 1 клик</h3>
-          <p>Через 20–40 секунд бот присылает брендированный PDF для заказчика и Excel с формулами для вас. Попросили скидку или убрать позицию? Нажмите кнопку под сметой или додиктуйте правку голосом.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOCUMENT SHOWCASE -->
-  <section id="document" class="sec-dark noise-bg">
-    <div class="container doc-grid">
-      <div class="reveal">
-        <div class="kicker">Подача уровня крупной студии</div>
-        <h2>Документ, после которого клиенты не торгуются</h2>
-        <p class="sec-sub">
-          Когда конкуренты присылают в мессенджер «прикидку текстом» через 2 дня, вы отправляете структурированное коммерческое предложение в PDF ещё до того, как вышли со встречи.
-        </p>
-
-        <div class="doc-points">
-          <div class="doc-point">
-            <div class="doc-point-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            </div>
-            <div>
-              <h4>Фирменная шапка с вашим логотипом</h4>
-              <p>Название компании, телефон, мессенджер, гарантия и условия оплаты — клиент видит серьёзного подрядчика.</p>
-            </div>
-          </div>
-          <div class="doc-point">
-            <div class="doc-point-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <div>
-              <h4>Ваши поставщики и маржа внутри расчёта</h4>
-              <p>Закладывайте реальные отпускные цены с учётом агентских или дилерских скидок — бот считает строго по вашему прайсу.</p>
-            </div>
-          </div>
-          <div class="doc-point">
-            <div class="doc-point-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2l2 4 2-4h2"/></svg>
-            </div>
-            <div>
-              <h4>Живой Excel-файл в комплекте</h4>
-              <p>Внутри стоят формулы умножения и суммирования: поменяли количество или цену вручную — итог пересчитался сам.</p>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="/sample_smeta.pdf" target="_blank" rel="noopener">Открыть реальный PDF</a>
-          <a class="btn btn-glass" href="/sample_smeta.xlsx" download>Скачать реальный Excel</a>
-        </div>
-      </div>
-
-      <div class="paper-stage reveal">
-        <div class="paper-sheet">
-          <div class="paper-top">
-            <div class="paper-brand">
-              <img src="/favicon.png" alt="Логотип" />
-              <div>
-                <div class="paper-brand-title">Ваша компания</div>
-                <div class="paper-brand-sub">+7 (999) 000-00-00 · ваш логотип и реквизиты</div>
+              <div class="case-links">
+                <a class="text-cta" href="/sample_smeta.pdf" target="_blank" rel="noopener">Пример PDF ↗</a>
+                <a class="text-cta" href="/sample_smeta.xlsx" target="_blank" rel="noopener">Пример Excel ↗</a>
+                <a class="text-cta" href="#smetagolosom">Симулятор ниже ↘</a>
               </div>
             </div>
-            <div class="paper-doc-meta">
-              <div class="paper-doc-type">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</div>
-              <div class="paper-doc-num mono">№ КП-20261121-01 от 21.11.2026</div>
-            </div>
-          </div>
-          <div class="paper-body">
-            <div class="paper-obj">
-              <strong>Объект: Ванная комната 5 м² (под ключ)</strong>
-              <span>Срок выполнения: 10 рабочих дней · Гарантия по договору: 12 месяцев</span>
-            </div>
-            <table class="paper-table">
-              <thead>
-                <tr>
-                  <th>Наименование работ и закупок</th>
-                  <th class="r">Кол-во</th>
-                  <th class="r">Цена</th>
-                  <th class="r">Сумма</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="sec"><td colspan="4">1. Основные работы</td></tr>
-                <tr><td>Демонтаж старой плитки и сантехники</td><td class="r mono">24 м²</td><td class="r mono">750 ₽</td><td class="r mono"><b>18 000 ₽</b></td></tr>
-                <tr><td>Разводка труб ГВС/ХВС и канализации</td><td class="r mono">1 компл</td><td class="r mono">26 000 ₽</td><td class="r mono"><b>26 000 ₽</b></td></tr>
-                <tr><td>Укладка керамогранита (стены и пол)</td><td class="r mono">24 м²</td><td class="r mono">2 400 ₽</td><td class="r mono"><b>57 600 ₽</b></td></tr>
-                <tr><td>Монтаж тёплого пола и терморегулятора</td><td class="r mono">4 м²</td><td class="r mono">1 800 ₽</td><td class="r mono"><b>7 200 ₽</b></td></tr>
-                <tr><td>Установка инсталляции, ванны, смесителей</td><td class="r mono">1 компл</td><td class="r mono">19 500 ₽</td><td class="r mono"><b>19 500 ₽</b></td></tr>
-                <tr class="sec"><td colspan="4">2. Материалы, закупки и логистика</td></tr>
-                <tr><td>Клей, гидроизоляция, затирка, расходники</td><td class="r mono">1 компл</td><td class="r mono">28 400 ₽</td><td class="r mono"><b>28 400 ₽</b></td></tr>
-              </tbody>
-            </table>
-            <div class="paper-foot">
-              <div class="paper-xls-note">+ Excel с живыми формулами в комплекте</div>
-              <div class="paper-sum">
-                <small>Работы 128 300 ₽ + закупки 28 400 ₽</small>
-                <strong>156 700 ₽</strong>
+          </article>
+
+          <article class="case-card">
+            <a class="case-preview" href="/sites/" aria-label="Открыть витрину доработки сайтов и 152-ФЗ">
+              <svg viewBox="0 0 540 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect width="540" height="220" fill="#0A0E11"/>
+                <g transform="translate(44 26)">
+                  <rect width="452" height="171" fill="#12181C" stroke="#283239"/>
+                  <path d="M0 24h452" stroke="#222B31"/><circle cx="12" cy="12" r="2" fill="#46535C"/><circle cx="21" cy="12" r="2" fill="#46535C"/>
+                  <text x="166" y="15" font-family="monospace" font-size="5.5" fill="#848E8A">LONE.RONIN / SITE UPGRADE</text>
+                  <rect x="17" y="41" width="181" height="112" fill="#0C1013" stroke="#20292F"/>
+                  <text x="30" y="61" font-family="monospace" font-size="6" fill="#F5A623">ТЕХНИЧЕСКИЙ СЛОЙ</text>
+                  <text x="30" y="88" font-family="Cormorant Garamond,Georgia,serif" font-size="20" font-weight="500" fill="#F4F3EF">Чистый код.</text>
+                  <text x="30" y="109" font-family="Cormorant Garamond,Georgia,serif" font-size="18" font-weight="500" fill="#F4F3EF">Без внешнего CDN.</text>
+                  <rect x="30" y="126" width="69" height="15" fill="#F5A623"/>
+                  <path d="M219 48h211M219 78h211M219 108h211M219 138h211" stroke="#222B31"/>
+                  <g fill="none" stroke="#2CC497" stroke-width="1.4"><path d="M223 61l3 3 5-6M223 91l3 3 5-6M223 121l3 3 5-6M223 151l3 3 5-6"/></g>
+                  <g font-family="monospace" font-size="7" fill="#B5BEBA"><text x="242" y="64">LOCAL FONTS + ASSETS</text><text x="242" y="94">CONSENT + PRIVACY</text><text x="242" y="124">MOBILE / 390 PX</text><text x="242" y="154">SEO + PERFORMANCE</text></g>
+                </g>
+              </svg>
+              <span class="case-preview-label">152-ФЗ / СХЕМА ТЕХНИЧЕСКОГО ПАКЕТА</span>
+            </a>
+            <div class="case-copy">
+              <span class="mono-idx">АУДИТ И 152-ФЗ · B2B</span>
+              <h3>Витрина доработки сайтов</h3>
+              <p>Техфикс, удаление зарубежных трекеров, мобильная адаптация и сопровождение для бизнеса. Прозрачные тарифы от 14 000 ₽, оплата по счёту или через ЮKassa.</p>
+              <div class="case-links">
+                <a class="text-cta" href="/sites/">Перейти на витрину ↗</a>
+                <a class="text-cta" href="/offer.html">Оферта ↗</a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          </article>
 
-  <!-- BEFORE / AFTER -->
-  <section id="compare" class="sec-white">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Главная причина потери заявок</div>
-        <h2>Клиент почти всегда платит тому, кто прислал понятный расчёт первым</h2>
-        <p class="sec-sub">Вы уже потратили время на консультацию или выезд. Обиднее всего упустить сделку только потому, что КП «доехало» через два дня.</p>
-      </div>
-      <div class="compare-grid">
-        <div class="cmp-card reveal">
-          <span class="cmp-tag bad">Без автоматизации</span>
-          <h3>Расчёты вручную в 23:00</h3>
-          <ul class="cmp-list">
-            <li><span class="cmp-dot bad">×</span><span>После рабочего дня нет сил садиться за Excel — смета откладывается на 1–3 дня.</span></li>
-            <li><span class="cmp-dot bad">×</span><span>Пока вы считаете, клиент уже получил КП от конкурента и внёс предоплату.</span></li>
-            <li><span class="cmp-dot bad">×</span><span>«Прикидка» текстом в WhatsApp выглядит несолидно — заказчик начинает жёстко сбивать цену.</span></li>
-            <li><span class="cmp-dot bad">×</span><span>Любая правка («уберите две позиции, дайте скидку 5%») снова отнимает полчаса.</span></li>
-          </ul>
+          <article class="case-card">
+            <a class="case-preview" href="#builder" aria-label="Открыть конструктор сметы и WebGL">
+              <svg viewBox="0 0 540 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect width="540" height="220" fill="#0A0E11"/>
+                <g transform="translate(44 26)">
+                  <rect width="452" height="171" fill="#12181C" stroke="#283239"/>
+                  <path d="M0 42h452M0 84h452M0 126h452M150 0v171M300 0v171" stroke="#1D262C"/>
+                  <circle cx="150" cy="84" r="34" fill="none" stroke="#2CC497" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <polygon points="150,52 184,72 184,110 150,130 116,110 116,72" fill="rgba(245,166,35,0.08)" stroke="#F5A623" stroke-width="1.5"/>
+                  <path d="M150 52v36l34 22M150 88l-34 22" stroke="#F5A623" stroke-width="1"/>
+                  <text x="218" y="60" font-family="monospace" font-size="6.5" fill="#2CC497">SPA + THREE.JS / WEBGL</text>
+                  <path d="M218 76h194m-194 14h156m-156 14h172" stroke="#4D5A63" stroke-width="2.5"/>
+                  <rect x="218" y="122" width="118" height="22" fill="#F5A623"/>
+                  <text x="234" y="136" font-family="monospace" font-size="7" font-weight="600" fill="#090B0C">СОБРАТЬ КОНФИГУРАЦИЮ</text>
+                </g>
+              </svg>
+              <span class="case-preview-label">3D WEBGL + КОНФИГУРАТОРЫ</span>
+            </a>
+            <div class="case-copy">
+              <span class="mono-idx">САЙТЫ · 3D · КОНФИГУРАТОРЫ</span>
+              <h3>Интерактивные SPA и Three.js</h3>
+              <p>Собираем быстрые калькуляторы услуг, каталоги, палитры Ctrl+K и физически корректные 3D-сцены на локальном бандле Three.js со стабильными 60 fps.</p>
+              <div class="case-links">
+                <a class="text-cta" href="#builder">Собрать пакет ↗</a>
+                <a class="text-cta" href="#services">Все 16 услуг ↘</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="cmp-card after reveal">
-          <span class="cmp-tag good">Со СметаГолосом</span>
-          <h3>Фирменный PDF за 2 минуты</h3>
-          <ul class="cmp-list">
-            <li><span class="cmp-dot good">✓</span><span>Сразу после разговора надиктовали заказ голосом — через минуту готовый PDF уже у клиента.</span></li>
-            <li><span class="cmp-dot good">✓</span><span>В документе — ваш логотип, контакты, сроки, гарантия и прозрачная разбивка по пунктам.</span></li>
-            <li><span class="cmp-dot good">✓</span><span>Вместе с PDF приходит редактируемый Excel с формулами и реестр всех ваших расчётов.</span></li>
-            <li><span class="cmp-dot good">✓</span><span>Скидка, наценка или замена позиций — одной кнопкой или коротким голосовым за 15 секунд.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- NICHES -->
-  <section class="sec-light" style="border-top:1px solid var(--line-light);">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Универсальное ядро</div>
-        <h2>Адаптируется под любую сферу услуг и комплексные заказы</h2>
-        <p class="sec-sub">Никаких лишних строительных терминов в чужой нише — строгая изоляция контекста и работа по вашему каталогу.</p>
-      </div>
-      <div class="niches-grid">
-        <div class="niche-card reveal">
-          <div class="niche-card-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <h3>Ремонт и стройка</h3>
-          <p>Отделка квартир, санузлы, электрика, сантехника, отопление, окна, кровля, ландшафт. Учитывает черновые материалы и цены ваших поставщиков.</p>
-        </div>
-        <div class="niche-card reveal">
-          <div class="niche-card-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          </div>
-          <h3>Автодетейлинг и СТО</h3>
-          <p>Полировка, керамика, оклейка зон риска, шумоизоляция, химчистка и слесарные работы. Клиент получает солидное КП вместо суммы в чате.</p>
-        </div>
-        <div class="niche-card reveal">
-          <div class="niche-card-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
-          </div>
-          <h3>Мебель и кухни на заказ</h3>
-          <p>Кухни, шкафы-купе, гардеробные, столешницы, фурнитура, доставка и монтаж. Просчёт комплектации сразу после замера.</p>
-        </div>
-        <div class="niche-card reveal">
-          <div class="niche-card-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"/></svg>
-          </div>
-          <h3>Клининг, ивенты и сервис</h3>
-          <p>Уборка после ремонта, банкеты и кейтеринг, декор, звук/свет, монтаж видеонаблюдения, кондиционеров и любая сфера с расчётом по позициям.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENTO FEATURES -->
-  <section id="features" class="sec-dark-alt noise-bg">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Технология внутри</div>
-        <h2>Точность финансового софта, простота голосового сообщения</h2>
-        <p class="sec-sub">Спроектировано так, чтобы вы могли доверять каждой цифре перед отправкой клиенту.</p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card wide reveal">
+        <!-- Embedded Live Product Simulator: СметаГолосом -->
+        <div class="sg-demo-box" id="smetagolosom">
           <div>
-            <div class="bento-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            <span class="bracket-tag">Собственный продукт · от 2 900 ₽/мес</span>
+            <h3 class="sg-demo-title">Попробуйте «СметаГолосом» в действии</h3>
+            <p class="sg-demo-lead">Выберите нишу и измените условия расчёта. Ниже — интерактивная демонстрация логики продукта на тестовых данных; реальные сметы считаются по вашему прайсу во ВКонтакте.</p>
+            <span class="sg-control-label">Ниша</span>
+            <div class="sg-niche-tabs" id="sgNicheTabs" role="group" aria-label="Ниша демонстрационной сметы">
+              <button class="sg-tab" type="button" data-niche="remont" aria-pressed="true">Ремонт / стройка</button>
+              <button class="sg-tab" type="button" data-niche="detailing" aria-pressed="false">Детейлинг / СТО</button>
+              <button class="sg-tab" type="button" data-niche="furniture" aria-pressed="false">Мебель / кухни</button>
+              <button class="sg-tab" type="button" data-niche="events" aria-pressed="false">Ивенты / кейтеринг</button>
             </div>
-            <h3>Арифметику считает код, а не генерация</h3>
-            <p>Нейросеть отвечает только за понимание живой речи и подбор нужных строк из прайса. Все умножения, подитоги, скидки, наценки и итоговые суммы считает детерминированный Python-код и живые формулы Excel.</p>
+            <span class="sg-control-label">Условия расчёта</span>
+            <div class="sg-mod-tabs" id="sgModTabs" role="group" aria-label="Модификаторы демонстрационной сметы">
+              <button class="sg-tab" type="button" data-disc="0" data-mat="1" aria-pressed="true">Полная смета</button>
+              <button class="sg-tab" type="button" data-disc="10" data-mat="1" aria-pressed="false">Скидка −10% на работы</button>
+              <button class="sg-tab" type="button" data-disc="0" data-mat="0" aria-pressed="false">Без материалов</button>
+            </div>
+            <p class="sg-demo-note">ДЕМО · ТЕСТОВЫЕ ЦЕНЫ, НЕ ПУБЛИЧНАЯ ОФЕРТА.<br>3 пробные сметы доступны в боте во ВКонтакте.</p>
           </div>
-          <div class="bento-meta">
-            <span class="meta-chip">qty × unit_price</span>
-            <span class="meta-chip">Excel =SUM()</span>
-            <span class="meta-chip">Блок допущений в PDF</span>
-          </div>
-        </div>
 
-        <div class="bento-card wide reveal">
-          <div>
-            <div class="bento-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <div class="sg-reply-card">
+            <span class="corner-notch" aria-hidden="true"></span>
+            <div class="sg-reply-top">
+              <span id="simTitle">КП · Ремонт квартиры</span>
+              <span id="simMeta">ГОЛОС 0:34 → PDF ЗА 24 СЕК</span>
             </div>
-            <h3>Прайс в ЛЮБОМ формате, 7 шаблонов ниш и фото замеров</h3>
-            <p>Просто скиньте свой прайс как есть — Excel (.xlsx / .xls), Word (.docx), PDF (даже скан), фото/скриншот, ссылку на Google Таблицу, текст или голосовое 🎤. Бот сам соберёт аккуратную таблицу цен. А замеры можно надиктовать или сфотографировать от руки.</p>
-          </div>
-          <div class="bento-meta">
-            <span class="meta-chip">Excel / Word / PDF / Фото / Голос</span>
-            <span class="meta-chip">7 шаблонов ниш</span>
-            <span class="meta-chip">Google Таблица</span>
-          </div>
-        </div>
-
-        <div class="bento-card reveal">
-          <div>
-            <div class="bento-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <blockquote class="sg-quote" id="simQuote"></blockquote>
+            <div class="sg-rows" id="simRows"></div>
+            <div class="sg-total-line" aria-live="polite" aria-atomic="true">
+              <span>Итого к оплате клиенту</span>
+              <strong id="simTotal">389 664 ₽</strong>
             </div>
-            <h3>Договор + Акт и Счёт с QR в 1 клик</h3>
-            <p>Под каждой сметой — готовый Word-договор с автоподстановкой ваших реквизитов ИП/ООО (сумма прописью + Спецификация + Акт) и <strong>Счёт на предоплату PDF с банковским QR-кодом (ГОСТ)</strong> для оплаты за 5 секунд в приложении любого банка РФ.</p>
-          </div>
-        </div>
-
-        <div class="bento-card reveal">
-          <div>
-            <div class="bento-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <h3>3 варианта КП, маржа и текст клиенту</h3>
-            <p>В 1 клик собирайте сравнительное КП <strong>Эконом / Стандарт / Премиум</strong>, получайте готовый текст для отправки клиенту в WhatsApp/Авито и проверяйте свою <strong>чистую прибыль и маржу</strong> в закрытом внутреннем Excel (скрыто от клиента).</p>
-          </div>
-        </div>
-
-        <div class="bento-card reveal">
-          <div>
-            <div class="bento-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </div>
-            <h3>Прямая работа во ВКонтакте</h3>
-            <p>Вся работа — в привычном чате ВКонтакте прямо с телефона на объекте. Открывается в РФ напрямую без VPN.</p>
+            <a class="btn btn-accent btn-full" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Попробовать 3 сметы во ВКонтакте ↗</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ROI CALCULATOR -->
-  <section id="calculator" class="sec-light">
+    <!-- 04 PROCESS -->
+    <section class="section section-dark" id="process">
+      <div class="container">
+        <div class="micro-bar micro-bar-dark">
+          <span>ПРОЦЕСС РАБОТЫ</span>
+          <span>ОТ БРИФА ДО ПРОДАКШЕНА</span>
+          <span>1–14 РАБОЧИХ ДНЕЙ</span>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Прозрачный цикл без сюрпризов</h2>
+          <p class="section-sub">Согласуем состав, стоимость и критерии приёмки до старта. Показываем промежуточный результат и передаём проект вместе с исходниками.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-cell">
+            
+            <h3>Разбор задачи или аудит</h3>
+            <p>Смотрим текущий сайт, прайсы, точки потери заявок и нарушения по 152-ФЗ. Фиксируем чёткий список работ, срок и точную стоимость.</p>
+          </article>
+          <article class="process-cell">
+            
+            <h3>Живой прототип до оплаты</h3>
+            <p>Для новых сайтов, SPA и 3D показываем работающий макет в браузере, чтобы клиент видел итоговую вёрстку и логику до финального платежа.</p>
+          </article>
+          <article class="process-cell">
+            
+            <h3>Чистая сборка и Playwright QA</h3>
+            <p>Локальные шрифты (Onest / JetBrains Mono), 0 внешних трекеров, прогон на 1440px и 390px с визуальным контролем и проверкой форм.</p>
+          </article>
+          <article class="process-cell">
+            
+            <h3>Передача, чек ФНС и рост</h3>
+            <p>Выкатываем на РФ-хостинг (Timeweb / VPS), выдаём официальный чек «Мой налог» и подключаем поддержку при необходимости.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PAYMENT & REQUISITES -->
+    <section class="section section-light" id="payment">
+      <div class="container">
+        <div class="micro-bar micro-bar-light">
+          <span>ОПЛАТА И ДОКУМЕНТЫ</span>
+          <span>422-ФЗ · ЮKASSA · НПД</span>
+          <a class="micro-link" href="/offer.html">Публичная оферта ↗</a>
+        </div>
+
+        <div class="payment-grid">
+          <article class="legal-card">
+            <h3>Удобная официальная оплата в РФ</h3>
+            <p>Студия <strong>lone.ronin</strong> работает легально в статусе самозанятого (плательщик НПД, 422-ФЗ, без НДС). Для ИП и ООО формируем счёт-договор и закрывающий электронный чек ФНС России из «Мой налог» с указанием ИНН заказчика — бухгалтерия принимает его в расходы без актов на бумаге.</p>
+            <p>Физлица и самозанятые оплачивают по защищённой ссылке <strong>ЮKassa</strong>: карты МИР, Visa, Mastercard, СБП, SberPay, T-Pay и ЮMoney.</p>
+            <div class="case-links">
+              <a class="text-cta" href="/offer.html">Читать публичную оферту ↗</a>
+              <a class="text-cta" href="/privacy.html">Политика ПДн (152-ФЗ) ↗</a>
+            </div>
+          </article>
+
+          <article class="legal-card">
+            <h3>Реквизиты исполнителя и прямая связь</h3>
+            <div class="req-lines">
+              <div class="req-line"><span>Исполнитель</span><strong>Евдокимов Вадим (НПД)</strong></div>
+              <div class="req-line"><span>ИНН</span><strong>560915812401</strong></div>
+              <div class="req-line"><span>Локация</span><strong>г. Рязань · работаем по всей РФ</strong></div>
+              <div class="req-line"><span>Телефон</span><strong><a href="tel:+79277725245">+7 (927) 772-52-45</a></strong></div>
+              <div class="req-line"><span>Почта</span><strong><a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a></strong></div>
+            </div>
+            <div class="hero-cta-row" style="margin: 8px 0 0;">
+              <a class="btn btn-dark btn-sm" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">ВКонтакте ↗</a>
+              <a class="btn btn-outline-light btn-sm" href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">Telegram ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 FAQ -->
+    <section class="section section-dark" id="faq">
+      <div class="container">
+        <div class="micro-bar micro-bar-dark">
+          <span>ВОПРОСЫ И ОТВЕТЫ</span>
+          <span>FAQ</span>
+          <span>ОТВЕЧАЕМ КОРОТКО</span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom: 28px;">Частые вопросы перед запуском</h2>
+
+        <div class="faq-list" id="faqList">
+          <article class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span class="faq-left"><span class="faq-q">Можно ли увидеть результат до полной оплаты?</span></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel"><p>Да. Для разработки новых сайтов, SPA и 3D-витрин собираем и показываем работающий прототип на тестовом адресе или в локальном превью до финального расчёта — заказчик принимает визуал и функционал глазами.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-left"><span class="faq-q">Что именно входит в «Техфикс 152-ФЗ» за 14 000 ₽?</span></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden><p>Удаление или локализация всех зарубежных шрифтов, скриптов и карт (Google Fonts, GTM, reCAPTCHA, зарубежные CDN), установка чекбокса отдельного согласия в каждую форму, Политика обработки ПДн, cookie-уведомление и, для клиник, версия для слабовидящих.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-left"><span class="faq-q">Как принимается оплата от ООО и ИП?</span></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden><p>Выставляем счёт по реквизитам Исполнителя (самозанятый, ИНН 560915812401, без НДС). После поступления оплаты формируется официальный фискальный чек ФНС с ИНН вашей компании — он полностью закрывает бухгалтерскую отчётность по 422-ФЗ.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-left"><span class="faq-q">Остаются ли все исходники и код у заказчика?</span></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden><p>Да, передаём чистый HTML/CSS/JS, ассеты и инструкции по развёртыванию без привязки к закрытым конструкторам или проприетарным подпискам (за исключением выделенных серверных ботов, которые разворачиваются на сервере заказчика или нашем VPS в РФ).</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-left"><span class="faq-q">Подойдёт ли «СметаГолосом» не для стройки, а для другой ниши?</span></span>
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden><p>Да. Вы загружаете собственный прайс (Excel, PDF, фото, текст или ссылку на Google Таблицу), и бот считает строго по вашим позициям и марже: подходит для детейлинга, мебели, ремонта, клининга, ивентов, инженерии и любых услуг на замер.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Экономика внедрения</div>
-        <h2>Окупается в десятки раз с первой же непотерянной сделки</h2>
+      <div class="footer-top">
+        <p class="footer-wordmark">lone<span class="brand-dot">.</span>ronin</p>
+        <a class="btn btn-accent" href="#builder">Собрать смету проекта ↗</a>
       </div>
 
-      <div class="calc-shell reveal">
-        <div>
-          <div class="calc-presets">
-            <button class="preset-btn active" type="button" onclick="applyPreset(15, 150000, this)">Ремонт / стройка</button>
-            <button class="preset-btn" type="button" onclick="applyPreset(25, 45000, this)">Детейлинг / СТО</button>
-            <button class="preset-btn" type="button" onclick="applyPreset(18, 90000, this)">Мебель и кухни</button>
-            <button class="preset-btn" type="button" onclick="applyPreset(35, 20000, this)">Клининг / ивенты</button>
-          </div>
-
-          <div class="slider-block">
-            <div class="slider-top">
-              <span>Расчётов и КП в месяц</span>
-              <span class="slider-val" id="out-jobs">15 смет</span>
-            </div>
-            <input type="range" id="in-jobs" min="5" max="80" value="15" oninput="updateCalc()" />
-          </div>
-
-          <div class="slider-block">
-            <div class="slider-top">
-              <span>Средняя чистая прибыль с 1 заказа</span>
-              <span class="slider-val" id="out-margin">150 000 ₽</span>
-            </div>
-            <input type="range" id="in-margin" min="15000" max="400000" step="5000" value="150000" oninput="updateCalc()" />
-          </div>
-
-          <p class="calc-note">
-            Вручную в Excel на сборку и правки одного КП уходит в среднем 1,2–1,5 часа. Отправка брендированного PDF за 2 минуты вместо 1–2 дней в среднем спасает минимум 1 дополнительный заказ из каждых 12–15 обращений.
-          </p>
-        </div>
-
-        <div class="calc-panel">
-          <div>
-            <div class="calc-row-lbl">Экономия личного времени в месяц</div>
-            <div class="calc-row-val" id="res-hours">22 ч / мес</div>
-          </div>
-          <div>
-            <div class="calc-row-lbl">Дополнительная прибыль за счёт скорости ответа</div>
-            <div class="calc-row-val green" id="res-money">+150 000 ₽ / мес</div>
-          </div>
-          <div class="calc-foot">
-            <div>
-              <div style="font-size:12.5px; color:#94A3B8; margin-bottom:4px;">Подписка от 2 900 ₽/мес</div>
-              <span class="roi-badge" id="res-roi">ROI ×51</span>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a class="btn btn-primary" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Проверить во ВКонтакте</a>
-            </div>
-            <p class="policy-consent-note" style="flex-basis:100%; margin-top:2px;">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing" class="sec-dark noise-bg">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Прозрачные тарифы</div>
-        <h2>Сначала 3 реальные сметы бесплатно — оплата только если зайдёт</h2>
-        <p class="sec-sub">Никаких зарубежных карт и настроек API. Подключение за 1 минуту, оплата по РФ.</p>
-      </div>
-
-      <div class="price-grid">
-        <div class="price-card reveal">
-          <div class="price-tier">Старт</div>
-          <div class="price-desc">Для частного мастера, замерщика или небольшого бизнеса</div>
-          <div class="price-num">2 900 ₽ <small>/ мес</small></div>
-          <ul class="price-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>До 50 смет и голосовых правок в месяц (чистый PDF без водяных знаков)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>PDF с логотипом + Excel + Договор с реквизитами ИП/ООО + Счёт с QR (ГОСТ)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Загрузка прайса в любом формате (Excel, Word, PDF, фото, голос, Google Таблица) + 7 шаблонов</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>3 варианта КП (Эконом/Стандарт/Премиум), текст клиенту и реестр смет</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>3 реальные сметы бесплатно без карты</span></li>
-          </ul>
-          <div class="price-cta-stack">
-            <a class="btn btn-glass" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Начать во ВКонтакте (без VPN)</a>
-            <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-          </div>
-        </div>
-
-        <div class="price-card featured reveal">
-          <span class="pop-pill">Выбор команд</span>
-          <div class="price-tier">Профи</div>
-          <div class="price-desc">Для студий, бригад и менеджеров с ежедневным потоком заявок</div>
-          <div class="price-num">4 900 ₽ <small>/ мес</small></div>
-          <ul class="price-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>До 150 смет и голосовых правок в месяц + расчёт маржи и чистой прибыли</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Перенесём ваш прайс, логотип и реквизиты ИП/ООО под ключ за вас</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Автовыгрузка всех КП в вашу Google Таблицу</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Прямой доступ во ВКонтакте без VPN для всей команды</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Приоритетная поддержка от разработчика</span></li>
-          </ul>
-          <div class="price-cta-stack">
-            <a class="btn btn-primary" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Подключить Профи во ВКонтакте</a>
-            <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-          </div>
-        </div>
-
-        <div class="price-card reveal">
-          <div class="price-tier">ИИ-менеджер + Сайт под ключ</div>
-          <div class="price-desc">Личный ИИ-продавец в чат ВК/Авито + фирменный сайт-калькулятор под ваш бренд</div>
-          <div class="price-num">от 25 000 ₽ <small>внедрение</small></div>
-          <ul class="price-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>ИИ-менеджер 24/7 в сообщениях группы ВК / Авито — отвечает за 15 сек и шлёт PDF</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Продающий сайт с онлайн-калькулятором в 3 вариантах (покажем демо до оплаты!)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Личный фирменный бот до 15 сотрудников + кастомный PDF и интеграция с CRM</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Несколько прайс-листов (Эконом / Стандарт / Премиум) + контроль маржи</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Запуск под ключ за 3–5 рабочих дней</span></li>
-          </ul>
-          <div class="price-cta-stack">
-            <a class="btn btn-glass" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Написать во ВКонтакте (без VPN)</a>
-            <a class="price-vk-link" href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">Обсудить с менеджером</a>
-            <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pricing-legal-note reveal">
-        Оплата по РФ: банковские карты (МИР, Visa, Mastercard), СБП и ЮKassa · Разовая оплата за 30 дней без скрытых автосписаний · Официальный чек самозанятого (НПД).<br />
-        Оплачивая тариф, вы соглашаетесь с <a href="/offer.html">публичной офертой</a>, <a href="/offer.html#refund">условиями возврата</a> и <a href="/privacy.html">политикой конфиденциальности</a>.
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="sec-light">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Частые вопросы</div>
-        <h2>Отвечаем прямо и по делу</h2>
-      </div>
-      <div class="faq-wrap reveal">
-        <details open>
-          <summary>А нейросеть не ошибётся в ценах и расчётах?</summary>
-          <p>Нет. ИИ не выполняет умножения и сложения — он только расшифровывает голос и подбирает позиции из вашего прайс-листа. Всю арифметику считает строгий код, а в PDF отдельно фиксируются все допущения. Вы всегда проверяете PDF и Excel до отправки заказчику.</p>
-        </details>
-        <details>
-          <summary>У нас свои цены от поставщиков и своя маржа — бот это учтёт?</summary>
-          <p>Да. Вы один раз отправляете в чат свой прайс в ЛЮБОМ формате — Excel (.xlsx / .xls), Word (.docx), PDF (даже скан), фото/скриншот таблицы, ссылку на Google Таблицу, обычный текст или голосовое сообщение. Бот сам разберёт позиции, цены и единицы измерения и будет считать каждый заказ строго по вашей экономике.</p>
-        </details>
-        <details>
-          <summary>У меня нет готового прайса, а замеры я пишу на листке — смогу ли начать?</summary>
-          <p>Да! В разделе «Прайс-лист» есть 7 готовых шаблонов ниш в 1 клик (ремонт, электрика/сантехника, детейлинг, потолки/окна, мебель, кровля/заборы, ивенты/клининг) — скачиваете в Excel, поправляете цены и кидаете обратно. А замеры можно надиктовать голосом или просто сфотографировать листок от руки — бот сам всё прочитает и соберёт PDF, Excel и Договор + Акт.</p>
-        </details>
-        <details>
-          <summary>Если у меня или сотрудников нет VPN?</summary>
-          <p>Бот работает напрямую во ВКонтакте (<a href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">vk.ru/im?sel=-243551967</a>) и без VPN открывается из любой точки России, как и этот сайт.</p>
-        </details>
-        <details>
-          <summary>Безопасно ли загружать свой прайс и историю заказов?</summary>
-          <p>Ваш прайс, логотип, реквизиты и реестр смет привязаны строго к вашему аккаунту — другие пользователи их не видят. Персональные данные клиентов диктовать не обязательно: достаточно «Сергей, ЖК Скандинавия» или «BMW X5 чёрный».</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="sec-dark">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div class="kicker">Проверка на реальном заказе</div>
-        <h2>Надиктуйте последний заказ, который считали вручную — и сравните за 2 минуты</h2>
-        <p>3 бесплатные сметы без привязки карты. Просто откройте бота во ВКонтакте и отправьте короткое голосовое.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Запустить во ВКонтакте
-          </a>
-          <a class="btn btn-glass btn-lg" href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">
-            Написать менеджеру
-          </a>
-        </div>
-        <p class="policy-consent-note">Переходя в мессенджер, вы принимаете <a href="/privacy.html">Политику обработки персональных данных</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
       <div class="footer-grid">
-        <div class="brand" style="font-size:16px;">
-          <img src="/favicon.png" alt="СметаГолосом" style="width:28px; height:28px; border-radius:8px;" />
-          <span>Смета<span class="brand-accent">Голосом</span></span>
-          <span style="font-family:var(--font-sans); font-weight:400; font-size:13px; color:var(--text-tertiary); margin-left:6px;">© 2026</span>
+        <div>
+          <span class="footer-micro">СТУДИЯ И ОПЕРАТОР ПДН</span>
+          <p class="footer-text">Самозанятый (НПД, 422-ФЗ) Евдокимов Вадим · ИНН 560915812401 · г. Рязань. Разработка сайтов, SPA, 3D WebGL, ИИ-ботов и аудит по 152-ФЗ.</p>
         </div>
-        <div class="footer-links">
-          <a href="/sites/">Сайты и 152-ФЗ</a>
-          <a href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">Бот ВКонтакте</a>
-          <a href="https://vk.ru/club243551967" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
-          <a href="/sample_smeta.pdf" target="_blank" rel="noopener">Пример PDF</a>
-          <a href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">Поддержка @mynameisdeath13</a>
+        <div>
+          <span class="footer-micro">НАВИГАЦИЯ</span>
+          <div class="footer-links">
+            <a class="footer-link" href="#services">Каталог 16 услуг</a>
+            <a class="footer-link" href="#builder">Конструктор сметы</a>
+            <a class="footer-link" href="#smetagolosom">Продукт «СметаГолосом»</a>
+            <a class="footer-link" href="/sites/">Витрина 152-ФЗ</a>
+          </div>
+        </div>
+        <div>
+          <span class="footer-micro">ДОКУМЕНТЫ</span>
+          <div class="footer-links">
+            <a class="footer-link" href="/offer.html">Публичная оферта</a>
+            <a class="footer-link" href="/privacy.html">Политика ПДн (152-ФЗ)</a>
+            <button class="footer-link-btn" type="button" data-open-dialog="requisitesDialog">Реквизиты Исполнителя</button>
+          </div>
+        </div>
+        <div>
+          <span class="footer-micro">СВЯЗЬ</span>
+          <div class="footer-links">
+            <a class="footer-link" href="tel:+79277725245">+7 (927) 772-52-45</a>
+            <a class="footer-link" href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a>
+            <a class="footer-link" href="https://vk.ru/im?sel=-243551967" target="_blank" rel="noopener">ВКонтакте ↗</a>
+            <a class="footer-link" href="https://t.me/mynameisdeath13" target="_blank" rel="noopener">Telegram ↗</a>
+          </div>
         </div>
       </div>
-      <div class="footer-legal">
-        <div>
-          Самозанятый (плательщик НПД) Евдокимов Вадим · ИНН <span class="mono">560915812401</span> ·
-          <a href="tel:+79277725245">+7 (927) 772-52-45</a> ·
-          г. Рязань, адрес для корреспонденции — по запросу на <a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a> ·
-          <a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a>
-        </div>
-        <div class="footer-links" style="gap:16px;">
-          <a href="/offer.html">Публичная оферта</a>
-          <a href="/privacy.html">Политика конфиденциальности</a>
-          <a href="/offer.html#refund">Оплата и возврат</a>
-        </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 lone.ronin · Самозанятый Евдокимов Вадим · ИНН 560915812401</span>
+        <span>Локальные шрифты · 0 зарубежных трекеров · Сделано в РФ</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    const NICHES = {
-      remont: {
-        dur: '0:34',
-        speed: '24 сек',
-        title: 'КП-20261121-01 · Ремонт квартиры',
-        quote: '«Ленинский, 42, заказчик Сергей. Комната 18 м², потолок 2.7: снять обои, штукатурка, покраска, ламинат. Санузел 4 м² — керамогранит и инсталляция. Черновые по прайсу поставщика»',
-        worksLabel: 'Основные работы (22 поз.)',
-        works: 285164,
-        matLabel: 'Материалы и логистика',
-        mat: 104500
-      },
-      detailing: {
-        dur: '0:19',
-        speed: '16 сек',
-        title: 'КП-20261121-02 · Детейлинг BMW X5',
-        quote: '«BMW X5 G05 чёрный. Восстановительная полировка кузова, керамика в 2 слоя, оклейка зон риска полиуретаном, антидождь на все стёкла и лёгкая химчистка салона»',
-        worksLabel: 'Работы студии (6 поз.)',
-        works: 112000,
-        matLabel: 'Плёнка, керамика и расходники',
-        mat: 38500
-      },
-      furniture: {
-        dur: '0:27',
-        speed: '19 сек',
-        title: 'КП-20261121-03 · Кухня на заказ 3,4 м',
-        quote: '«Угловая кухня 3,4 метра, фасады МДФ эмаль, столешница компакт-плита, фурнитура Blum с доводчиками, встроенная подсветка, доставка и монтаж под ключ»',
-        worksLabel: 'Производство и монтаж (8 поз.)',
-        works: 196000,
-        matLabel: 'Фурнитура Blum и столешница',
-        mat: 78400
-      },
-      events: {
-        dur: '0:22',
-        speed: '17 сек',
-        title: 'КП-20261121-04 · Банкет на 50 гостей',
-        quote: '«Юбилей на 50 человек: банкетное меню, приветственный фуршет, официанты 4 человека, аренда посуды и текстиля, звук со светом и ведущий на 5 часов»',
-        worksLabel: 'Программа, персонал и звук (7 поз.)',
-        works: 138000,
-        matLabel: 'Меню, фуршет и аренда',
-        mat: 164000
-      }
-    };
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <a class="mobile-bar-tel" href="tel:+79277725245">+7 (927) 772-52-45</a>
+    <a class="btn btn-accent btn-sm" href="#builder">Смета проекта ↗</a>
+  </div>
 
-    let currentNiche = 'remont';
-    let currentDisc = 0;
-    let currentWithMat = true;
+  <!-- Back to top -->
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="ic sm"><use href="#i-up"/></svg></button>
 
-    function fmtRub(n) {
-      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-    }
+  <!-- Sonner Stacked Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 
-    function renderSim() {
-      const d = NICHES[currentNiche];
-      document.getElementById('sim-dur').textContent = d.dur;
-      document.getElementById('sim-speed').textContent = d.speed;
-      document.getElementById('sim-title').textContent = d.title;
-      document.getElementById('sim-quote').textContent = d.quote;
+  <!-- Cookie banner -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie" hidden>
+    <p class="cookie-text">Сайт сохраняет ваш выбор в локальном хранилище браузера. Зарубежных трекеров и счётчиков нет. Это техническое хранение, а не рекламные cookie.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-accent btn-sm" type="button" data-cookie-choice="accepted">Принять</button>
+      <button class="btn btn-ghost-dark btn-sm" type="button" data-cookie-choice="essential">Закрыть</button>
+    </div>
+  </div>
 
-      const disc = Math.round(d.works * (currentDisc / 100));
-      const mat = currentWithMat ? d.mat : 0;
-      const total = d.works - disc + mat;
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-overlay" id="cmdOverlay" hidden>
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Быстрый поиск по услугам lone.ronin">
+      <div class="cmd-input-row">
+        <svg class="ic sm"><use href="#i-search"/></svg>
+        <input id="cmdInput" type="text" placeholder="Поиск: 152-ФЗ, Three.js, бот, прайс, СметаГолосом…" autocomplete="off">
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+      <div class="cmd-foot">
+        <span>↑↓ навигация</span>
+        <span>Enter выбрать / добавить</span>
+        <span>Ctrl+K открыть / закрыть</span>
+      </div>
+    </div>
+  </div>
 
-      let html = `<div class="reply-row"><span>${d.worksLabel}</span><strong class="mono">${fmtRub(d.works)}</strong></div>`;
-      if (currentDisc > 0) {
-        html += `<div class="reply-row disc"><span>Скидка на услуги (−${currentDisc}%)</span><strong class="mono">−${fmtRub(disc)}</strong></div>`;
-      }
-      if (currentWithMat) {
-        html += `<div class="reply-row"><span>${d.matLabel}</span><strong class="mono">${fmtRub(d.mat)}</strong></div>`;
-      }
-      document.getElementById('sim-rows').innerHTML = html;
-      document.getElementById('sim-total').textContent = fmtRub(total);
-    }
+  <!-- Native Requisites Dialog -->
+  <dialog class="legal-dialog" id="requisitesDialog" aria-labelledby="reqDlgTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="reqDlgTitle">Реквизиты студии lone.ronin</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p><strong>Исполнитель:</strong> Самозанятый (плательщик НПД, 422-ФЗ) Евдокимов Вадим.</p>
+    <p><strong>ИНН:</strong> 560915812401 · <strong>Регион:</strong> г. Рязань.</p>
+    <p><strong>Связь:</strong> +7 (927) 772-52-45 · lone.ronin@vk.com · ЮKassa и счета для ООО/ИП с чеком ФНС «Мой налог».</p>
+  </dialog>
 
-    function selectNiche(key, btn) {
-      currentNiche = key;
-      document.querySelectorAll('.niche-tab').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderSim();
-    }
-
-    function setModifier(discPct, withMat, btn) {
-      currentDisc = discPct;
-      currentWithMat = withMat;
-      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderSim();
-    }
-
-    function applyPreset(jobs, margin, btn) {
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('in-jobs').value = jobs;
-      document.getElementById('in-margin').value = margin;
-      updateCalc();
-    }
-
-    function updateCalc() {
-      const jobs = parseInt(document.getElementById('in-jobs').value, 10);
-      const margin = parseInt(document.getElementById('in-margin').value, 10);
-      document.getElementById('out-jobs').textContent = `${jobs} смет`;
-      document.getElementById('out-margin').textContent = fmtRub(margin);
-
-      const hours = Math.round(jobs * 1.4);
-      const extraDeals = Math.max(1, Math.round(jobs / 13));
-      const extraMoney = extraDeals * margin;
-      const roi = Math.max(1, Math.round(extraMoney / 2900));
-
-      document.getElementById('res-hours').textContent = `${hours} ч / мес`;
-      document.getElementById('res-money').textContent = `+${fmtRub(extraMoney)} / мес`;
-      document.getElementById('res-roi').textContent = `ROI ×${roi}`;
-    }
-
-    renderSim();
-    updateCalc();
-
-    // Subtle scroll-reveal
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-    }
-  </script>
+  <dialog class="legal-dialog" id="copyFallbackDialog" aria-labelledby="copyFallbackTitle">
+    <div class="dialog-head"><h2 class="dialog-title" id="copyFallbackTitle">Скопируйте спецификацию</h2><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <p>Браузер ограничил доступ к буферу. Текст готов ниже: выделите его и скопируйте вручную.</p>
+    <textarea class="copy-fallback-text" id="copyFallbackText" readonly aria-label="Готовая спецификация проекта"></textarea>
+  </dialog>
+<script src="./studio.js" defer></script>
 </body>
 </html>
