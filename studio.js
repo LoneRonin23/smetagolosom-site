@@ -774,7 +774,10 @@
   }
 
   /* ================= BOOT ================= */
-  applyPreset("clinic");
+  var bootPreset = "152fz";
+  if (utmTag.indexOf("construction_repair") !== -1 || utmTag.indexOf("furniture_custom") !== -1) bootPreset = "ai";
+  else if (utmTag.indexOf("detailing_auto") !== -1) bootPreset = "upgrade";
+  applyPreset(bootPreset);
   renderSim();
   initCommandPalette();
   initEvents();
