@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F3D36">
+  <title>Кабинет главврача · Ординатор · ВКК</title>
+  <meta name="description" content="Интерактивный прототип отчёта главврача по проверке смены медкарт в клинике.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="demo-topbar">
+    <div class="container demo-topbar-row">
+      <span id="conn-pill" class="status-pill">
+        <span class="dot dot-demo"></span> Демо-стенд главврача · данные обезличены (152-ФЗ)
+      </span>
+      <a href="/ordinator/" style="text-decoration:underline;">← Назад на страницу «Ординатора · ВКК»</a>
+    </div>
+  </div>
+
+  <header class="demo-header">
+    <div class="container header-flex">
+      <div class="brand-wrap">
+        <div class="brand-mark">ОВ</div>
+        <div>
+          <div class="brand-title">Ординатор · ВКК — Сводка смены</div>
+          <div class="brand-sub">Протокол внутреннего контроля качества карт (043/у · 025/у)</div>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <button type="button" class="btn btn-secondary" onclick="exportCsvReport()">Excel (.csv)</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Печать / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-pad">
+    <!-- KPI -->
+    <section aria-label="Итоги смены">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-lbl">Проверено карт за смену</span>
+          <span class="kpi-val" id="kpi-total">6</span>
+        </div>
+        <div class="kpi-card is-ok">
+          <span class="kpi-lbl">Без замечаний (10/10)</span>
+          <span class="kpi-val" id="kpi-ok">1</span>
+        </div>
+        <div class="kpi-card is-warn">
+          <span class="kpi-lbl">Нужно уточнить детали</span>
+          <span class="kpi-val" id="kpi-warn">1</span>
+        </div>
+        <div class="kpi-card is-miss">
+          <span class="kpi-lbl">Критичные пропуски ИДС/анест.</span>
+          <span class="kpi-val" id="kpi-miss">4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Матрица по врачам -->
+    <section class="panel" aria-label="Сводка по врачам">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Сводка по врачам смены</h1>
+          <div style="font-size:0.8rem; color:var(--muted);">Нажмите на врача, чтобы отфильтровать только его карты.</div>
+        </div>
+      </div>
+      <div id="doctors-matrix" class="doctors-matrix"></div>
+    </section>
+
+    <!-- Список карт + Инспектор -->
+    <section class="workspace-grid" aria-label="Разбор конкретных карт">
+      <div class="panel">
+        <div class="panel-head" style="margin-bottom:10px;">
+          <h2 class="panel-title">Карты смены</h2>
+        </div>
+        <div id="card-status-filters" class="filter-bar"></div>
+        <div id="cards-list" class="cards-list"></div>
+      </div>
+
+      <div class="panel" id="card-inspector"></div>
+    </section>
+
+    <!-- Проверить свою запись -->
+    <section class="custom-box" aria-label="Тестовая проверка своей записи">
+      <div class="panel-head" style="margin-bottom:8px;">
+        <div>
+          <h2 class="panel-title">+ Проверить свою обезличенную запись прямо сейчас</h2>
+          <div style="font-size:0.82rem; color:var(--muted);">Вставьте фрагмент дневника без ФИО пациента или выберите текстовый файл (.txt / .csv) — запись добавится в список выше с разбором по 10 пунктам.</div>
+        </div>
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          Загрузить файл (.txt/.csv)
+          <input type="file" id="custom-file" accept=".txt,.csv,.log" class="hidden">
+        </label>
+      </div>
+
+      <textarea id="custom-input" class="custom-textarea" placeholder="Например: Жал: боль в 36. Дз: K04.0. КТ: корни без особенностей. Аллерг. отрицает, хрон. нет. ИДС на лечение и ИДС на анестезию подписаны. Инфильтрационная Убистезин 4% 1.7 мл. Назн: ибупрофен 400 мг 2р/д 3 дня. Письменная памятка выдана, подпись получена."></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px;">
+        <button type="button" id="custom-run-btn" class="btn btn-primary touch-target">Проверить запись по 10 пунктам</button>
+        <a href="/ordinator/#pilot" class="btn btn-soft touch-target">Обсудить 2-недельный пилот с клиникой</a>
+      </div>
+
+      <div class="honest-banner">
+        <strong>Как работает защита данных:</strong> в онлайн-демо проверка выполняется прямо у вас в браузере без отправки текста на внешний сервер. В боевой версии для клиники к этому же интерфейсу подключается локальный контур на вашем ПК или мини-ПК. Инструмент проверяет полноту документации и не заменяет клиническое решение врача.
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
