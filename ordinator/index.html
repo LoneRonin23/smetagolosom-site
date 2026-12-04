@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F3D36">
+  <title>Ординатор · ВКК — локальный ИИ-аудит медкарт для главврача</title>
+  <meta name="description" content="Локальная пакетная проверка стоматологических медкарт (043/у, 025/у) на ПК или Mac mini внутри клиники без отправки данных в облако. Готовая сводка главврачу к утру.">
+  <link rel="canonical" href="https://smetagolosom.ru/ordinator/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ординатор · ВКК — цифровой контроль медкарт для главврача">
+  <meta property="og:description" content="Врачи работают в привычной МИС как раньше. Локальный контур за ночь проверяет карты за смену по 10 пунктам и приносит сводку пропусков до проверки.">
+  <meta property="og:url" content="https://smetagolosom.ru/ordinator/">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к содержанию</a>
+
+  <!-- Верхняя полоса -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span class="top-pill"><span class="dot-live" aria-hidden="true"></span> Работает локально на ПК или мини-ПК клиники · 0 байт в облако (152-ФЗ)</span>
+      <span>Пилот на 2 недели на ваших обезличенных картах</span>
+    </div>
+  </div>
+
+  <!-- Липкий хедер -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">ОР</span>
+        <span class="brand-text">
+          <span class="brand-name">Ординатор · ВКК</span>
+          <span class="brand-sub">Аудит медкарт · проект lone.ronin</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Навигация">
+        <a href="#shift">Подход</a>
+        <a href="#demo">Демо разбора</a>
+        <a href="#checklist">Чек-лист</a>
+        <a href="#calc">Нагрузка ПК</a>
+        <a href="#pilot">Пилот 2 нед.</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79277725245" class="pill-tel">+7 (927) 772-52-45</a>
+        <a href="#pilot" class="btn btn-primary touch-target">Запустить пилот</a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="burger-btn touch-target" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-drawer hidden">
+      <div class="container">
+        <a href="#shift" class="mobile-nav-link" onclick="toggleMobileMenu()">Почему не саботируют врачи</a>
+        <a href="#demo" class="mobile-nav-link" onclick="toggleMobileMenu()">Живое демо на «грязных» картах</a>
+        <a href="#checklist" class="mobile-nav-link" onclick="toggleMobileMenu()">10 пунктов проверки карты</a>
+        <a href="#calc" class="mobile-nav-link" onclick="toggleMobileMenu()">Калькулятор смены и железа</a>
+        <a href="#pilot" class="mobile-nav-link" onclick="toggleMobileMenu()">Условия 2-недельного пилота</a>
+        <div class="mobile-drawer-btns">
+          <a href="tel:+79277725245" class="btn btn-secondary touch-target">Позвонить +7 (927) 772-52-45</a>
+          <a href="#pilot" class="btn btn-primary touch-target" onclick="toggleMobileMenu()">Заявка на пилот</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero-sec">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Аудит стоматологических карт · <span style="white-space:nowrap;">043/у · 025/у</span></span>
+          <h1 class="h1">Главврач видит пропуски в картах до проверки — без саботажа врачей и утечек в облако</h1>
+          <p class="hero-lead">
+            Обычным врачам не нужно ставить лишние окна и менять МИС. Локальный модуль <strong>«Ординатор · ВКК»</strong> в конце смены проверяет выгрузку записей на обычном ПК и к утру приносит главврачу сводку: где забыта доза анестетика, второе ИДС или описание снимка.
+          </p>
+
+          <div class="metrics-3">
+            <div class="metric-card">
+              <span class="metric-val">100 / 100</span>
+              <span class="metric-lbl">поиск дефектов на стресс-тесте из 10 грязных карт (0 пропусков)</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">0 облака</span>
+              <span class="metric-lbl">100% локально внутри клиники (весит ~5,9 ГБ, 152-ФЗ РФ)</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">26 сек CPU</span>
+              <span class="metric-lbl">1 карта на обычном процессоре без GPU (или ~6 сек на ускорителе)</span>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#pilot" class="btn btn-primary touch-target">Запросить 2-недельный пилот</a>
+            <a href="#demo" class="btn btn-secondary touch-target">Посмотреть разбор грязной карты</a>
+          </div>
+        </div>
+
+        <aside class="digest-card" aria-label="Пример утренней сводки главврачу">
+          <div class="digest-head">
+            <span>СВОДКА ГЛАВВРАЧУ · СМЕНА 03.12</span>
+            <span>ПАКЕТНЫЙ РАЗБОР</span>
+          </div>
+          <div class="digest-body">
+            <div class="digest-row">
+              <div class="digest-row-top">
+                <span>Хирургия · зубы 38, 37</span>
+                <span class="badge badge-miss">ПРОПУСКОВ: 4</span>
+              </div>
+              <div style="color:var(--muted);">«Ультракаин» без % и мл · ИДС на анестезию отдельно не отмечено · памятка дана устно без подписи.</div>
+            </div>
+            <div class="digest-row">
+              <div class="digest-row-top">
+                <span>Терапия · пульпит 16 + 15</span>
+                <span class="badge badge-warn">РИСК ИДС / КТ</span>
+              </div>
+              <div style="color:var(--muted);">Нет описания исходного снимка ДО лечения · забыт аллергоанамнез.</div>
+            </div>
+            <div class="digest-row">
+              <div class="digest-row-top">
+                <span>Хирургия · абсцесс 46 зуба</span>
+                <span class="badge badge-ok">10 / 10 ОК</span>
+              </div>
+              <div style="color:var(--muted);">МКБ-10 K04.6, КЛКТ, оба ИДС, Артикаин 4% 3.4 мл, дозы и подпись на месте.</div>
+            </div>
+          </div>
+          <div class="digest-foot">
+            Формат «Цитата из карты → Статус»: главврач за 2 минуты видит точную строчку, что дописать врачу.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- СМЕНА СЦЕНАРИЯ -->
+    <section id="shift" class="sec sec-white">
+      <div class="container">
+        <span class="kicker">Почему формат работает в живой клинике</span>
+        <h2 class="h2">От «ассистента на приёме» к ночному контролю для главврача</h2>
+        <p class="sec-sub">Попытка посадить врачей за ещё одну ИИ-программу во время приёма почти всегда упирается в саботаж и дорогое железо. Пакетная проверка смены меняет экономику внедрения.</p>
+
+        <div class="split-2">
+          <div class="compare-card">
+            <span class="compare-tag badge-miss">Сложный путь: ИИ во время приёма</span>
+            <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--pine);">Врачи сопротивляются лишнему окну</h3>
+            <ul>
+              <li><strong>Саботаж:</strong> стоматологу некогда открывать сторонний экран между пациентами.</li>
+              <li><strong>Критична задержка:</strong> ожидание ответа 20–30 секунд в кресле бесит доктора.</li>
+              <li><strong>Дорогое железо:</strong> нужен мощный сервер с видеокартой от ~250 тыс. ₽ ради мгновенного отклика.</li>
+            </ul>
+          </div>
+
+          <div class="compare-card is-winner">
+            <span class="compare-tag badge-ok">Рабочий сценарий: Ординатор · ВКК</span>
+            <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--pine);">Контроль для главврача в фоне</h3>
+            <ul>
+              <li><strong>0 нагрузки на врачей:</strong> специалисты пишут в своей МИС как привыкли.</li>
+              <li><strong>Скорость перестаёт быть проблемой:</strong> 50 карт проверяются за ~22 мин в фоне на обычном CPU (или за ~5 мин на мини-ПК / GPU).</li>
+              <li><strong>Пилот без покупки железа:</strong> ставим локально или проверяем тестовую выгрузку за 2 недели.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНОЕ ДЕМО НА РЕАЛЬНЫХ КАРТАХ -->
+    <section id="demo" class="sec sec-warm">
+      <div class="container">
+        <span class="kicker">Стресс-тест на «грязной» врачебной писанине</span>
+        <h2 class="h2">Как «Ординатор» разбирает реальные сокращения и полунамёки</h2>
+        <p class="sec-sub">Ниже — реальные тестовые карты из нашего стресс-теста (объединение 2 зубов полотном, каша сокращений и контрольная эталонная карта без ошибок). Переключайте кейсы.</p>
+
+        <div id="demo-tabs" class="tabs-bar" role="tablist" aria-label="Примеры разбора медкарт"></div>
+
+        <div class="demo-grid">
+          <div class="raw-card-box">
+            <span class="kicker">Исходная запись из МИС</span>
+            <h3 id="demo-case-title" style="margin:0 0 8px; font-size:1.05rem; color:var(--pine);"></h3>
+            <div id="demo-raw-text" class="raw-text"></div>
+
+            <div class="json-hint">
+              <strong>Механика точности (без тяжёлых размышлений):</strong><br>
+              Вместо «думающего» режима (который тормозит в 3 раза) модель в JSON <em>сначала</em> выписывает дословную <code>"цитата_из_карты"</code>, затем ставит <code>"статус"</code>, а Python-слой перепроверяет дозы, % и ИДС. Результат 4-классовой точности: <strong>95/100</strong> на компактной модели, <strong>99/100</strong> на старшей и <strong>100/100</strong> выявления дефектов.
+            </div>
+          </div>
+
+          <div class="audit-panel">
+            <div class="audit-summary">
+              <strong style="color:var(--pine); font-size:0.95rem;">Разбор карты по чек-листу:</strong>
+              <div id="demo-summary-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+            <div id="demo-audit-list" class="audit-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЧЕК-ЛИСТ -->
+    <section id="checklist" class="sec sec-white">
+      <div class="container">
+        <span class="kicker">Предмет аудита</span>
+        <h2 class="h2">10 типовых пунктов, на которых сыплются карты перед проверкой</h2>
+        <p class="sec-sub">Атомарный чек-лист разделяет «вроде написано» и реальную юридическую полноту (подстраивается под внутренний регламент ВКК вашей клиники).</p>
+
+        <div id="checklist-grid" class="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР СМЕНЫ -->
+    <section id="calc" class="sec sec-warm">
+      <div class="container">
+        <span class="kicker">Железо и время проверки</span>
+        <h2 class="h2">Сколько времени займёт проверка вашей смены</h2>
+        <p class="sec-sub">Данные взяты из наших замеров модели 5,9 ГБ на CPU (26.3 сек/карта) и с аппаратным ускорением (~6 сек/карта).</p>
+
+        <div class="calc-box">
+          <div class="calc-grid">
+            <div>
+              <div class="calc-head-row">
+                <label for="cards-range" style="font-weight:700; font-size:0.92rem; color:var(--pine);">Объём карт за смену:</label>
+                <span id="cards-val" class="calc-val-pill">50 карт</span>
+              </div>
+              <input type="range" id="cards-range" class="calc-range" min="10" max="150" step="5" value="50" aria-label="Количество карт за смену">
+              <div class="calc-scale">
+                <span>10 карт</span>
+                <span>50 карт</span>
+                <span>100 карт</span>
+                <span>150 карт</span>
+              </div>
+
+              <div class="hw-grid">
+                <button type="button" class="hw-btn touch-target is-active" data-hw="cpu">
+                  <strong style="color:var(--pine); display:block; font-size:0.9rem;">Обычный офисный ПК (CPU)</strong>
+                  <span style="font-size:0.76rem; color:var(--muted);">Без видеокарты · ~26.3 сек на 1 карту · ночной фон</span>
+                </button>
+                <button type="button" class="hw-btn touch-target" data-hw="mac">
+                  <strong style="color:var(--pine); display:block; font-size:0.9rem;">Мини-ПК (Apple M / GPU)</strong>
+                  <span style="font-size:0.76rem; color:var(--muted);">Ускоренный локальный контур · ~6 сек на 1 карту</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-res-row">
+                <span>Время пакетной проверки в фоне</span>
+                <strong id="calc-batch-time" style="font-size:1.18rem; color:var(--accent);">~22 мин в фоне</strong>
+              </div>
+              <div class="calc-res-row">
+                <span>Вместо ручной вычитки (~5 мин/карта)</span>
+                <strong id="calc-manual-hours">~4.2 ч/смену</strong>
+              </div>
+              <div class="calc-res-row">
+                <span>Отвлечение лечащих врачей (МИС прежняя)</span>
+                <strong id="calc-doctors-mins">0 мин</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-НЕДЕЛЬНЫЙ ПИЛОТ + ФОРМА -->
+    <section id="pilot" class="sec sec-white sec-last">
+      <div class="container">
+        <span class="kicker">Пилотный запуск без вложений в серверы</span>
+        <h2 class="h2">Как запустить 2-недельный пилот в вашей клинике</h2>
+
+        <div class="grid-3">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 style="margin:12px 0 6px; font-size:1.05rem; color:var(--pine);">5–10 обезличенных карт</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--muted);">Убираете ФИО пациентов и врачей. Присылаете реальные примеры записей — в том числе самые «кривые» сокращения.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 style="margin:12px 0 6px; font-size:1.05rem; color:var(--pine);">Настройка чек-листа ВКК</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--muted);">Адаптируем критерии под ваши профили (терапия, хирургия, имплантация, ортопедия) и показываем разбор с цитатами.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 style="margin:12px 0 6px; font-size:1.05rem; color:var(--pine);">Локальный контур в клинике</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--muted);">Переносим контур на ваш ПК внутри клиники без выхода в интернет. Условия и смету внедрения согласуем после пилота.</p>
+          </div>
+        </div>
+
+        <div class="booking-box">
+          <span class="kicker">Обсудить тест на ваших картах</span>
+          <h3 style="margin:0 0 6px; font-size:1.35rem; color:var(--pine);">Оставьте контакты или напишите в Telegram</h3>
+          <p style="margin:0 0 14px; font-size:0.88rem; color:var(--muted);">Отправим форму с готовым текстом напрямую в Telegram (<a href="https://t.me/mynameronin" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline;">@mynameronin</a>) или на почту.</p>
+
+          <form id="pilot-form" novalidate>
+            <div class="form-grid-3">
+              <div>
+                <label class="field-lbl" for="pilot-name">Ваше имя / должность *</label>
+                <input class="field-inp" id="pilot-name" type="text" placeholder="Например, Анна, главврач">
+                <div class="field-err hidden" id="pilot-name-err">Укажите имя</div>
+              </div>
+              <div>
+                <label class="field-lbl" for="pilot-clinic">Клиника и город</label>
+                <input class="field-inp" id="pilot-clinic" type="text" placeholder="Например, Рязань, стоматология">
+              </div>
+              <div>
+                <label class="field-lbl" for="pilot-phone">Телефон для связи *</label>
+                <input class="field-inp" id="pilot-phone" type="tel" placeholder="+7 (___) ___-__-__">
+                <div class="field-err hidden" id="pilot-phone-err">Введите номер из 11 цифр</div>
+              </div>
+            </div>
+
+            <label class="consent-lbl">
+              <input type="checkbox" id="pilot-consent" checked>
+              <span>Соглашаюсь на обработку персональных данных по <a href="/privacy.html">Политике ПДн (152-ФЗ)</a>. Для пилота передавайте только обезличенные образцы записей без ФИО пациентов.</span>
+            </label>
+            <div class="field-err hidden" id="pilot-consent-err" style="margin-bottom:10px;">Подтвердите согласие</div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="submit" class="btn btn-primary touch-target">Подготовить запрос на пилот</button>
+              <a href="https://t.me/mynameronin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary touch-target">Написать в Telegram ↗</a>
+            </div>
+          </form>
+
+          <div id="pilot-handoff" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.05rem; color:#FFFFFF;">Ординатор · ВКК · проект студии lone.ronin</strong><br>
+          <span style="font-size:0.84rem;">Самозанятый (НПД, 422-ФЗ) Евдокимов Вадим · ИНН 560915812401 · г. Рязань · чек ФНС</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Студия lone.ronin</a>
+          <a href="/offer.html">Публичная оферта</a>
+          <a href="/privacy.html">Политика ПДн (152-ФЗ)</a>
+          <a href="/finstom/">Пример сайта клиники</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Тел.: +7 (927) 772-52-45 · Email: lone.ronin@vk.com · Telegram: @mynameronin</span>
+        <span>Локальные шрифты · 0 сторонних трекеров · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="legal-note" role="note">
+    «ОРДИНАТОР · ВКК» ЯВЛЯЕТСЯ ИНСТРУМЕНТОМ КОНТРОЛЯ ПОЛНОТЫ МЕДИЦИНСКОЙ ДОКУМЕНТАЦИИ И НЕ ЗАМЕНЯЕТ КЛИНИЧЕСКОЕ РЕШЕНИЕ ВРАЧА
+  </div>
+
+  <nav class="mobile-sticky-bar" aria-label="Быстрые действия">
+    <a href="tel:+79277725245" class="mobile-bar-cell">📞 Позвонить</a>
+    <a href="#demo" class="mobile-bar-cell">Демо разбора</a>
+    <a href="#pilot" class="mobile-bar-cell">Пилот 2 нед.</a>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
