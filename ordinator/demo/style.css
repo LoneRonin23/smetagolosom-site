@@ -202,6 +202,26 @@ a { color: inherit; text-decoration: none; }
 .risk-high { background: var(--miss-bg); color: var(--miss-ink); border-color: var(--miss-border); }
 .risk-medium { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
 .risk-low { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+.draft-box {
+  background: var(--bg); border: 1px solid var(--accent); border-radius: 12px;
+  padding: 12px 14px; margin: 0 0 14px;
+}
+.draft-box.draft-ok {
+  background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink);
+  font-size: 0.82rem; font-weight: 600;
+}
+.draft-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 6px; margin-bottom: 6px;
+}
+.draft-hint { font-size: 0.77rem; color: var(--muted); line-height: 1.45; margin: 0 0 8px; }
+.draft-textarea {
+  width: 100%; box-sizing: border-box; min-height: 112px; padding: 10px 12px;
+  border-radius: 10px; border: 1px solid var(--border); background: #FFFFFF;
+  color: var(--ink); font-family: inherit; font-size: 0.81rem; line-height: 1.48;
+  resize: vertical;
+}
+.draft-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 .checklist-items { display: flex; flex-direction: column; gap: 8px; }
 .chk-item {
   border: 1px solid var(--border); border-left-width: 4px; border-radius: 10px;

@@ -211,6 +211,61 @@ function classifyCard(card) {
   return { missCount, warnCount, okCount, tier, pct: Math.round((okCount / card.checks.length) * 100), legalRisk };
 }
 
+const AMENDMENT_TEMPLATES = {
+  1: 'Жалобы и статус: жалобы — [указать жалобы]; объективно — [указать осмотр, перкуссию, слизистую]; зубная формула — [указать состояние поражённых зубов].',
+  2: 'Диагноз по МКБ-10: [указать код МКБ-10 и номер каждого зуба, напр. K02.1 / K04.5].',
+  3: 'Лучевая диагностика ДО вмешательства: [указать вид снимка: визиограмма / ОПТГ / КЛКТ и дату]; описание — [указать состояние корней, периапикальных тканей, кости/пазухи или письменный отказ пациента].',
+  4: 'Аллергоанамнез: [указать выявленные аллергии или «аллергические реакции на медикаменты со слов пациента отрицает»].',
+  5: 'Хронические и сопутствующие заболевания: [указать СД, ГБ, ИБС и др. или «со слов пациента отрицает»].',
+  6: 'План лечения: [указать этапы, альтернативы и риски лечения]; план согласован с пациентом до начала работ, подпись пациента под планом — [указать: получена / дата].',
+  7: 'Вид анестезии: [указать: инфильтрационная / проводниковая / аппликационная / анестезия не проводилась].',
+  8: 'Анестетик и дозировка: [указать препарат], концентрация [указать %], объём [указать мл] (при наличии вазоконстриктора — [указать 1:100000 / 1:200000]).',
+  9: 'ИДС на основное вмешательство: информированное добровольное согласие на [указать вмешательство] разъяснено и подписано пациентом — [указать: да / дата].',
+  10: 'Отдельное ИДС на анестезию: информированное добровольное согласие на местную анестезию разъяснено и подписано отдельно — [указать: да / дата].',
+  11: 'Ход манипуляции и материалы: [указать этапы вмешательства, обработку каналов/лунки, применённые пломбировочные/шовные материалы или имплантаты].',
+  12: 'Назначения на дом: [указать препарат, дозировку в мг, кратность и длительность курса в днях, либо «медикаментозное лечение на дом не назначалось»].',
+  13: 'Рекомендации: письменная памятка с рекомендациями выдана пациенту на руки, подпись пациента об ознакомлении — [указать: получена / дата].'
+};
+
+function buildAmendmentDraft(checks) {
+  const lines = [];
+  checks.forEach((item, idx) => {
+    const pid = idx + 1;
+    if ((item.status === 'miss' || item.status === 'warn') && AMENDMENT_TEMPLATES[pid]) {
+      lines.push(`- ${AMENDMENT_TEMPLATES[pid]}`);
+    }
+  });
+  if (!lines.length) return '';
+  return 'ЧЕРНОВИК ДОРАБОТКИ (заполните [указать ...] реальными данными врача перед вставкой в МИС):\n' + lines.join('\n');
+}
+
+function copyTextWithToast(text, successMsg) {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => showToast(successMsg),
+      () => {
+        fallbackCopy(text);
+        showToast(successMsg);
+      }
+    );
+  } else {
+    fallbackCopy(text);
+    showToast(successMsg);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (_) {}
+  ta.remove();
+}
+
 function renderAll() {
   renderKpi();
   renderDoctorsMatrix();
@@ -367,6 +422,24 @@ function renderInspector() {
   const c = cardsState.find(x => x.id === selectedCardId) || cardsState[0];
   if (!c) return;
   const st = classifyCard(c);
+  const draftText = typeof c.amendmentDraft === 'string' ? c.amendmentDraft : buildAmendmentDraft(c.checks);
+
+  const draftHtml = draftText
+    ? `
+      <div class="draft-box">
+        <div class="draft-head">
+          <strong style="font-size:0.86rem; color:var(--pine);">Безопасный черновик доработки для врача</strong>
+          <span class="badge badge-warn">Врач заполняет [указать ...]</span>
+        </div>
+        <p class="draft-hint">«Ординатор» сам ничего в карту не дописывает и не выдумывает дозы или подписи — ниже готовый шаблон по пропущенным пунктам. Врач вписывает реальные данные и переносит блок в МИС.</p>
+        <textarea id="draft-textarea" class="draft-textarea" rows="5" aria-label="Черновик доработки карты">${escapeHtml(draftText)}</textarea>
+        <div class="draft-foot">
+          <button type="button" class="btn btn-primary" id="copy-draft-btn">Скопировать черновик в МИС</button>
+          <button type="button" class="btn btn-soft" id="reset-draft-btn">Сбросить шаблон</button>
+        </div>
+      </div>
+    `
+    : `<div class="draft-box draft-ok">Доработка не требуется — все 13 пунктов формы № 043/у подтверждены.</div>`;
 
   box.innerHTML = `
     <div class="panel-head" style="margin-bottom:8px;">
@@ -391,6 +464,8 @@ function renderInspector() {
       ${escapeHtml(c.rawText)}
     </div>
 
+    ${draftHtml}
+
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
       <strong style="font-size:0.9rem; color:var(--pine);">Разбор по 13 пунктам (форма № 043/у):</strong>
       <button type="button" class="btn btn-soft" id="copy-remarks-btn">Скопировать замечания врачу</button>
@@ -410,6 +485,27 @@ function renderInspector() {
     </div>
   `;
 
+  document.getElementById('copy-draft-btn')?.addEventListener('click', () => {
+    const ta = document.getElementById('draft-textarea');
+    const val = (ta?.value || '').trim();
+    if (!val) {
+      showToast('Поле черновика пустое');
+      return;
+    }
+    const msg = /\[указать/i.test(val)
+      ? 'Черновик скопирован — замените поля [указать ...] реальными данными перед вставкой в МИС'
+      : 'Готовая доработка скопирована для вставки в МИС';
+    copyTextWithToast(val, msg);
+  });
+
+  document.getElementById('reset-draft-btn')?.addEventListener('click', () => {
+    const ta = document.getElementById('draft-textarea');
+    if (ta) {
+      ta.value = draftText;
+      showToast('Шаблон черновика восстановлен');
+    }
+  });
+
   document.getElementById('copy-remarks-btn')?.addEventListener('click', () => {
     const gaps = c.checks.filter(x => x.status === 'miss' || x.status === 'warn');
     const txt = gaps.length === 0
@@ -417,11 +513,7 @@ function renderInspector() {
       : `Доработка карты ${c.id} (${c.visitTitle}, ${c.doctorName}) — ${st.legalRisk.badge}:\n` +
         gaps.map((g, idx) => `${idx + 1}) ${g.name} [${g.label}]: ${g.note}`).join('\n');
 
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast('Замечания для врача скопированы'));
-    } else {
-      showToast('Список замечаний готов');
-    }
+    copyTextWithToast(txt, 'Замечания для врача скопированы');
   });
 }
 
@@ -454,6 +546,7 @@ function initCustomCheck() {
     }
 
     let checks = null;
+    let amendmentDraft = null;
     if (localApiOnline) {
       try {
         const res = await fetch('http://127.0.0.1:8780/api/audit', {
@@ -464,6 +557,7 @@ function initCustomCheck() {
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data.checks)) checks = data.checks;
+          if (typeof data.amendment_draft === 'string') amendmentDraft = data.amendment_draft;
         }
       } catch (_) {}
     }
@@ -480,7 +574,8 @@ function initCustomCheck() {
       visitTitle: 'Загруженная запись',
       time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
       rawText: raw,
-      checks
+      checks,
+      ...(typeof amendmentDraft === 'string' ? { amendmentDraft } : {})
     };
     cardsState.unshift(newCard);
     selectedDoctorId = 'all';
@@ -619,13 +714,14 @@ function runBrowserRuleCheck(text) {
 // ==========================================
 window.exportCsvReport = function () {
   const sep = ';';
-  const rows = [['Карта', 'Врач', 'Визит', 'Полнота %', 'Пропущено', 'Частично', 'Правовой риск', 'Основные замечания']];
+  const rows = [['Карта', 'Врач', 'Визит', 'Полнота %', 'Пропущено', 'Частично', 'Правовой риск', 'Основные замечания', 'Черновик доработки']];
   cardsState.forEach(c => {
     const st = classifyCard(c);
     const notes = c.checks
       .filter(x => x.status === 'miss' || x.status === 'warn')
       .map(x => `${x.name}: ${x.note}`)
       .join(' | ');
+    const draft = (typeof c.amendmentDraft === 'string' ? c.amendmentDraft : buildAmendmentDraft(c.checks)) || 'Доработка не требуется';
     rows.push([
       c.id,
       c.doctorName,
@@ -634,7 +730,8 @@ window.exportCsvReport = function () {
       String(st.missCount),
       String(st.warnCount),
       st.legalRisk.badge,
-      notes || 'Замечаний нет'
+      notes || 'Замечаний нет',
+      draft.replace(/\n/g, ' ')
     ]);
   });
 
