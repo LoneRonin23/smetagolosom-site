@@ -195,6 +195,13 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
   padding: 12px 14px; font-size: 0.85rem; line-height: 1.55; margin: 10px 0 14px;
 }
+.risk-banner {
+  border-radius: 12px; padding: 11px 14px; font-size: 0.8rem; line-height: 1.45;
+  margin: 8px 0 10px; border: 1px solid transparent;
+}
+.risk-high { background: var(--miss-bg); color: var(--miss-ink); border-color: var(--miss-border); }
+.risk-medium { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+.risk-low { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
 .checklist-items { display: flex; flex-direction: column; gap: 8px; }
 .chk-item {
   border: 1px solid var(--border); border-left-width: 4px; border-radius: 10px;

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ординатор · ВКК — цифровой контроль медкарт для главврача">
-  <meta property="og:description" content="Врачи работают в привычной МИС как раньше. Локальный контур за ночь проверяет карты за смену по 10 пунктам и приносит сводку пропусков до проверки.">
+  <meta property="og:description" content="Врачи работают в привычной МИС как раньше. Локальный контур за ночь проверяет карты за смену по 13 пунктам формы № 043/у и показывает риск штрафов до проверки.">
   <meta property="og:url" content="https://smetagolosom.ru/ordinator/">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
@@ -57,7 +57,7 @@
       <div class="container">
         <a href="#shift" class="mobile-nav-link" onclick="toggleMobileMenu()">Почему не саботируют врачи</a>
         <a href="#demo" class="mobile-nav-link" onclick="toggleMobileMenu()">Живое демо на «грязных» картах</a>
-        <a href="#checklist" class="mobile-nav-link" onclick="toggleMobileMenu()">10 пунктов проверки карты</a>
+        <a href="#checklist" class="mobile-nav-link" onclick="toggleMobileMenu()">13 пунктов проверки карты</a>
         <a href="#calc" class="mobile-nav-link" onclick="toggleMobileMenu()">Калькулятор смены и железа</a>
         <a href="#pilot" class="mobile-nav-link" onclick="toggleMobileMenu()">Условия 2-недельного пилота</a>
         <div class="mobile-drawer-btns">
@@ -76,13 +76,13 @@
           <span class="kicker">Аудит стоматологических карт · <span style="white-space:nowrap;">043/у · 025/у</span></span>
           <h1 class="h1">Главврач видит пропуски в картах до проверки — без саботажа врачей и утечек в облако</h1>
           <p class="hero-lead">
-            Обычным врачам не нужно ставить лишние окна и менять МИС. Локальный модуль <strong>«Ординатор · ВКК»</strong> в конце смены проверяет выгрузку записей на обычном ПК и к утру приносит главврачу сводку: где забыта доза анестетика, второе ИДС или описание снимка.
+            Обычным врачам не нужно ставить лишние окна и менять МИС. Локальный модуль <strong>«Ординатор · ВКК»</strong> в конце смены проверяет выгрузку из МИС по 13 пунктам формы № 043/у и к утру показывает, какие карты несут риск штрафа 30–200 тыс. ₽ или проигрыша в суде по ЗоЗПП.
           </p>
 
           <div class="metrics-3">
             <div class="metric-card">
-              <span class="metric-val">100 / 100</span>
-              <span class="metric-lbl">поиск нарушений на 10 сложных тестовых картах (0 пропущенных дефектов)</span>
+              <span class="metric-val">13 пунктов</span>
+              <span class="metric-lbl">контроль каждой карты 043/у: план с подписью, формула, снимки, дозы и ИДС</span>
             </div>
             <div class="metric-card">
               <span class="metric-val">0 облака</span>
@@ -109,23 +109,23 @@
             <div class="digest-row">
               <div class="digest-row-top">
                 <span>Хирургия · зубы 38, 37</span>
-                <span class="badge badge-miss">ПРОПУСКОВ: 4</span>
+                <span class="badge badge-miss">ПРОПУСКОВ: 5 · ДО 200 ТЫС. ₽</span>
               </div>
-              <div style="color:var(--muted);">«Ультракаин» без % и мл · ИДС на анестезию отдельно не отмечено · памятка дана устно без подписи.</div>
+              <div style="color:var(--muted);">Нет согласованного плана с подписью · «Ультракаин» без % и мл · ИДС на анестезию не отмечено · памятка без подписи.</div>
             </div>
             <div class="digest-row">
               <div class="digest-row-top">
                 <span>Терапия · пульпит 16 + 15</span>
-                <span class="badge badge-warn">РИСК ИДС / КТ</span>
+                <span class="badge badge-warn">РИСК 30–200 ТЫС. ₽</span>
               </div>
-              <div style="color:var(--muted);">Нет описания исходного снимка ДО лечения · забыт аллергоанамнез.</div>
+              <div style="color:var(--muted);">Нет описания исходного снимка ДО лечения · не заполнена зубная формула · забыт аллергоанамнез.</div>
             </div>
             <div class="digest-row">
               <div class="digest-row-top">
                 <span>Хирургия · абсцесс 46 зуба</span>
-                <span class="badge badge-ok">10 / 10 ОК</span>
+                <span class="badge badge-ok">13 / 13 ОК · ЗАЩИЩЕНА</span>
               </div>
-              <div style="color:var(--muted);">МКБ-10 K04.6, КЛКТ, оба ИДС, Артикаин 4% 3.4 мл, дозы и подпись на месте.</div>
+              <div style="color:var(--muted);">МКБ-10 K04.6, КЛКТ, формула, план с подписью, оба ИДС, Артикаин 4% 3.4 мл и ход вмешательства на месте.</div>
             </div>
           </div>
           <div class="digest-foot">
@@ -237,10 +237,38 @@
     <section id="checklist" class="sec sec-white">
       <div class="container">
         <span class="kicker">Предмет аудита</span>
-        <h2 class="h2">10 типовых пунктов, на которых сыплются карты перед проверкой</h2>
+        <h2 class="h2">13 пунктов формы № 043/у, на которых клиники теряют деньги и суды</h2>
         <p class="sec-sub">Атомарный чек-лист разделяет «вроде написано» и реальную юридическую полноту (подстраивается под внутренний регламент ВКК вашей клиники).</p>
 
         <div id="checklist-grid" class="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- ЦЕНА ПРОПУСКОВ И ПРАВОВЫЕ РИСКИ -->
+    <section id="risks" class="sec sec-soft">
+      <div class="container">
+        <span class="kicker">Судебная и надзорная практика</span>
+        <h2 class="h2">Во сколько клинике обходится неполная карта 043/у</h2>
+        <p class="sec-sub">Модуль сразу маркирует каждый пропуск по уровню юридического риска, чтобы главврач и врачи закрывали самые дорогие уязвимости в первую очередь.</p>
+
+        <div class="metrics-3" style="margin-bottom:20px;">
+          <div class="metric-card">
+            <span class="metric-val">~78%</span>
+            <span class="metric-lbl">проверенных медорганизаций получают замечания Росздравнадзора по качеству и безопасности меддеятельности</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">30–40 тыс. ₽</span>
+            <span class="metric-lbl">штраф на юрлицо по ч. 3 ст. 14.1 КоАП РФ за негрубые дефекты ведения карты № 043/у (на должностное лицо — 3–4 тыс. ₽)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">до 200 тыс. ₽</span>
+            <span class="metric-lbl">или приостановка работы по ч. 4 ст. 14.1 КоАП РФ за грубые нарушения — отсутствие ИДС, снимка ДО или дозировки анестетика</span>
+          </div>
+        </div>
+
+        <div class="logic-box">
+          <strong>Главный финансовый риск — потребительские иски (ЗоЗПП ст. 10, 12, 14 и ст. 1098 ГК РФ):</strong> при внеплановой проверке по жалобе пациента или в суде именно клиника обязана доказать качество лечения. Если в карте нет согласованного плана лечения с подписью пациента, зубной формулы, ИДС или подробного хода манипуляции, судмедэкспертиза указывает на невозможность оценить объём помощи — и суд взыскивает возврат оплаты за лечение, компенсацию морального вреда и потребительский штраф.
+        </div>
       </div>
     </section>
 
