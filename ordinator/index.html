@@ -21,7 +21,7 @@
   <!-- Верхняя полоса -->
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span class="top-pill"><span class="dot-live" aria-hidden="true"></span> Работает локально на ПК или мини-ПК клиники · 0 байт в облако (152-ФЗ)</span>
+      <span class="top-pill"><span class="dot-live" aria-hidden="true"></span> Работает локально внутри клиники · без передачи данных в интернет (152-ФЗ)</span>
       <span>Пилот на 2 недели на ваших обезличенных картах</span>
     </div>
   </div>
@@ -82,15 +82,15 @@
           <div class="metrics-3">
             <div class="metric-card">
               <span class="metric-val">100 / 100</span>
-              <span class="metric-lbl">поиск дефектов на стресс-тесте из 10 грязных карт (0 пропусков)</span>
+              <span class="metric-lbl">поиск нарушений на 10 сложных тестовых картах (0 пропущенных дефектов)</span>
             </div>
             <div class="metric-card">
               <span class="metric-val">0 облака</span>
-              <span class="metric-lbl">100% локально внутри клиники (весит ~5,9 ГБ, 152-ФЗ РФ)</span>
+              <span class="metric-lbl">100% локально внутри клиники (данные не уходят в интернет, 152-ФЗ)</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val">26 сек CPU</span>
-              <span class="metric-lbl">1 карта на обычном процессоре без GPU (или ~6 сек на ускорителе)</span>
+              <span class="metric-val">~30–60 сек</span>
+              <span class="metric-lbl">1 карта на обычном офисном ПК ночью в фоне (или ~6–15 сек на мини-ПК)</span>
             </div>
           </div>
 
@@ -148,7 +148,7 @@
             <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--pine);">Врачи сопротивляются лишнему окну</h3>
             <ul>
               <li><strong>Саботаж:</strong> стоматологу некогда открывать сторонний экран между пациентами.</li>
-              <li><strong>Критична задержка:</strong> ожидание ответа 20–30 секунд в кресле бесит доктора.</li>
+              <li><strong>Критична задержка:</strong> ожидание ответа прямо в кресле отвлекает доктора и сбивает приём.</li>
               <li><strong>Дорогое железо:</strong> нужен мощный сервер с видеокартой от ~250 тыс. ₽ ради мгновенного отклика.</li>
             </ul>
           </div>
@@ -158,9 +158,28 @@
             <h3 style="margin:0 0 6px; font-size:1.15rem; color:var(--pine);">Контроль для главврача в фоне</h3>
             <ul>
               <li><strong>0 нагрузки на врачей:</strong> специалисты пишут в своей МИС как привыкли.</li>
-              <li><strong>Скорость перестаёт быть проблемой:</strong> 50 карт проверяются за ~22 мин в фоне на обычном CPU (или за ~5 мин на мини-ПК / GPU).</li>
-              <li><strong>Пилот без покупки железа:</strong> ставим локально или проверяем тестовую выгрузку за 2 недели.</li>
+              <li><strong>Скорость перестаёт быть проблемой:</strong> 50 карт за смену проверяются в фоне ночью на обычном офисном ПК (~30–60 сек/карта) или быстрее на мини-ПК.</li>
+              <li><strong>Пилот без покупки железа:</strong> тестируем на обезличенной выгрузке или на текущем ПК клиники за 2 недели.</li>
             </ul>
+          </div>
+        </div>
+
+        <div class="compare-card is-winner" style="margin-top:16px; border-color:var(--border);">
+          <span class="kicker">А как карты попадают на проверку?</span>
+          <h3 style="margin:0 0 8px; font-size:1.08rem; color:var(--pine);">Копировать 50 карт вручную по одной не нужно — загрузка смены занимает 1 минуту</h3>
+          <div class="grid-3" style="margin:12px 0 0;">
+            <div style="font-size:0.86rem; color:var(--muted);">
+              <strong style="color:var(--pine); display:block; margin-bottom:4px;">1. Стандартная выгрузка смены</strong>
+              В конце дня администратор или заведующий экспортирует журнал приёмов из вашей МИС (Excel, CSV, PDF или текст) в один файл.
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              <strong style="color:var(--pine); display:block; margin-bottom:4px;">2. Или папка обмена</strong>
+              Если МИС умеет сохранять отчёты в сетевую папку, программа сама забирает новые записи по расписанию (например, в 22:00).
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              <strong style="color:var(--pine); display:block; margin-bottom:4px;">3. Утром — готовая сводка</strong>
+              Главврач открывает отчёт только с проблемными пунктами и точными цитатами из карты, без переделки вашей МИС.
+            </div>
           </div>
         </div>
       </div>
@@ -169,9 +188,9 @@
     <!-- ИНТЕРАКТИВНОЕ ДЕМО НА РЕАЛЬНЫХ КАРТАХ -->
     <section id="demo" class="sec sec-warm">
       <div class="container">
-        <span class="kicker">Стресс-тест на «грязной» врачебной писанине</span>
+        <span class="kicker">Проверка на реальных сокращениях и «сложных» картах</span>
         <h2 class="h2">Как «Ординатор» разбирает реальные сокращения и полунамёки</h2>
-        <p class="sec-sub">Ниже — реальные тестовые карты из нашего стресс-теста (объединение 2 зубов полотном, каша сокращений и контрольная эталонная карта без ошибок). Переключайте кейсы.</p>
+        <p class="sec-sub">Ниже — обезличенные контрольные карты из проверки качества (лечение двух зубов в одном тексте, врачебные сокращения и эталонная карта без ошибок). Переключайте кейсы.</p>
 
         <div id="demo-tabs" class="tabs-bar" role="tablist" aria-label="Примеры разбора медкарт"></div>
 
@@ -181,9 +200,9 @@
             <h3 id="demo-case-title" style="margin:0 0 8px; font-size:1.05rem; color:var(--pine);"></h3>
             <div id="demo-raw-text" class="raw-text"></div>
 
-            <div class="json-hint">
-              <strong>Механика точности (без тяжёлых размышлений):</strong><br>
-              Вместо «думающего» режима (который тормозит в 3 раза) модель в JSON <em>сначала</em> выписывает дословную <code>"цитата_из_карты"</code>, затем ставит <code>"статус"</code>, а Python-слой перепроверяет дозы, % и ИДС. Результат 4-классовой точности: <strong>95/100</strong> на компактной модели, <strong>99/100</strong> на старшей и <strong>100/100</strong> выявления дефектов.
+            <div class="logic-box">
+              <strong>Как исключаются домыслы программы:</strong><br>
+              Система сначала находит в карте дословную цитату, и только потом оценивает полноту пункта, а отдельный алгоритм сверки перепроверяет дозировки, проценты (<code>%</code>), миллилитры (<code>мл</code>) и наличие отдельных ИДС. На контроле 10 сложных карт (100 пунктов) система не пропустила ни одного дефекта (<strong>100/100</strong>), а точное совпадение детализации статуса составило <strong>95–99%</strong>.
             </div>
           </div>
 
@@ -212,9 +231,9 @@
     <!-- КАЛЬКУЛЯТОР СМЕНЫ -->
     <section id="calc" class="sec sec-warm">
       <div class="container">
-        <span class="kicker">Железо и время проверки</span>
+        <span class="kicker">Ресурсы и время проверки</span>
         <h2 class="h2">Сколько времени займёт проверка вашей смены</h2>
-        <p class="sec-sub">Данные взяты из наших замеров модели 5,9 ГБ на CPU (26.3 сек/карта) и с аппаратным ускорением (~6 сек/карта).</p>
+        <p class="sec-sub">Честная оценка: скорость зависит от процессора ПК клиники. Для ночной проверки разница между часом и двумя не критична — зато к утру всё готово без покупки дорогого сервера.</p>
 
         <div class="calc-box">
           <div class="calc-grid">
@@ -233,12 +252,12 @@
 
               <div class="hw-grid">
                 <button type="button" class="hw-btn touch-target is-active" data-hw="cpu">
-                  <strong style="color:var(--pine); display:block; font-size:0.9rem;">Обычный офисный ПК (CPU)</strong>
-                  <span style="font-size:0.76rem; color:var(--muted);">Без видеокарты · ~26.3 сек на 1 карту · ночной фон</span>
+                  <strong style="color:var(--pine); display:block; font-size:0.9rem;">Обычный офисный ПК</strong>
+                  <span style="font-size:0.76rem; color:var(--muted);">Без видеокарты · ~30–60 сек на 1 карту (ночью в фоне)</span>
                 </button>
                 <button type="button" class="hw-btn touch-target" data-hw="mac">
                   <strong style="color:var(--pine); display:block; font-size:0.9rem;">Мини-ПК (Apple M / GPU)</strong>
-                  <span style="font-size:0.76rem; color:var(--muted);">Ускоренный локальный контур · ~6 сек на 1 карту</span>
+                  <span style="font-size:0.76rem; color:var(--muted);">Ускоренный локальный контур · ~6–15 сек на 1 карту</span>
                 </button>
               </div>
             </div>
@@ -246,7 +265,7 @@
             <div class="calc-result">
               <div class="calc-res-row">
                 <span>Время пакетной проверки в фоне</span>
-                <strong id="calc-batch-time" style="font-size:1.18rem; color:var(--accent);">~22 мин в фоне</strong>
+                <strong id="calc-batch-time" style="font-size:1.18rem; color:var(--accent);">~25–50 мин ночью</strong>
               </div>
               <div class="calc-res-row">
                 <span>Вместо ручной вычитки (~5 мин/карта)</span>
@@ -310,7 +329,7 @@
             </div>
 
             <label class="consent-lbl">
-              <input type="checkbox" id="pilot-consent" checked>
+              <input type="checkbox" id="pilot-consent">
               <span>Соглашаюсь на обработку персональных данных по <a href="/privacy.html">Политике ПДн (152-ФЗ)</a>. Для пилота передавайте только обезличенные образцы записей без ФИО пациентов.</span>
             </label>
             <div class="field-err hidden" id="pilot-consent-err" style="margin-bottom:10px;">Подтвердите согласие</div>

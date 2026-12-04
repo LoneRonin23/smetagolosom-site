@@ -1172,7 +1172,7 @@ window.openBookingModal = function (contextText) {
         <input class="field-inp" id="modal-note" type="text" value="${noteVal.replace(/"/g, '&quot;')}" placeholder="Удобное время или интересующая услуга">
       </div>
       <label class="consent-lbl" style="margin-bottom:16px;">
-        <input type="checkbox" id="modal-consent" checked>
+        <input type="checkbox" id="modal-consent">
         <span>Соглашаюсь с <button type="button" class="link-btn" onclick="openPrivacyModal()">политикой конфиденциальности (152-ФЗ)</button> ООО «Гиппократ».</span>
       </label>
       <div class="field-err hidden" id="modal-consent-err" style="margin-bottom:12px;">Подтвердите согласие</div>

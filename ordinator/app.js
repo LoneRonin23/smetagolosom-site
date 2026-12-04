@@ -173,11 +173,18 @@ function updateCalc() {
 
   if (cardsLabel) cardsLabel.textContent = `${cards}\u00A0карт`;
 
-  const secPerCard = hwMode === 'cpu' ? 26.3 : 6.0;
-  const totalSec = Math.round(cards * secPerCard);
-  const mins = Math.round(totalSec / 60);
+  const minSecPerCard = hwMode === 'cpu' ? 30 : 6;
+  const maxSecPerCard = hwMode === 'cpu' ? 60 : 15;
+  const minMin = Math.max(1, Math.round((cards * minSecPerCard) / 60));
+  const maxMin = Math.max(minMin + 1, Math.round((cards * maxSecPerCard) / 60));
   if (timeEl) {
-    timeEl.textContent = mins >= 1 ? `~${mins}\u00A0мин в фоне` : `${totalSec}\u00A0сек`;
+    if (maxMin >= 90) {
+      const h1 = (minMin / 60).toFixed(1).replace('.0', '');
+      const h2 = (maxMin / 60).toFixed(1).replace('.0', '');
+      timeEl.textContent = `~${h1}–${h2}\u00A0ч ночью`;
+    } else {
+      timeEl.textContent = hwMode === 'cpu' ? `~${minMin}–${maxMin}\u00A0мин ночью` : `~${minMin}–${maxMin}\u00A0мин в фоне`;
+    }
   }
 
   // Ручная вычитка карты заведующим ~5 мин
