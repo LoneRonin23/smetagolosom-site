@@ -10,6 +10,7 @@
   <meta property="og:description" content="Спокойная стоматология на Дзержинского, 59 корп. 3. Бесплатная консультация терапевта (0 ₽), прозрачный прайс и справки на вычет 13%.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="./img/og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <script type="application/ld+json">
@@ -83,14 +84,14 @@
   <div class="urgent-bar">
     <div class="container urgent-inner">
       <div class="urgent-left">
-        <span class="urgent-title"><span class="dot dot-urgent" aria-hidden="true"></span> Острая боль? Подберём ближайшее окно в день обращения</span>
-        <button type="button" class="btn-urgent" onclick="openBookingModal('Острая зубная боль')">Срочный приём</button>
+        <span class="urgent-title"><span class="dot dot-urgent" aria-hidden="true"></span> Острая боль?<span class="urgent-desc-long"> Подберём ближайшее окно в день обращения</span></span>
+        <button type="button" class="btn-urgent" onclick="openBookingModal('consultation')">Срочный приём</button>
         <a href="tel:+74912276227" class="urgent-tel">+7 (4912) 27-62-27</a>
       </div>
       <div class="urgent-right">
         <span id="msk-live-status" class="live-status">Пн–Пт 09:00–20:00 · Сб 09:00–15:00</span>
         <button type="button" id="a11y-toggle-btn" class="btn-a11y-toggle" aria-expanded="false" aria-controls="a11y-panel" onclick="toggleA11yPanel()">
-          Версия для слабовидящих
+          Для слабовидящих
         </button>
       </div>
     </div>
@@ -119,11 +120,15 @@
       <div class="header-actions">
         <a href="tel:+74912276227" class="pill-link pill-tel">+7 (4912) 27-62-27</a>
         <a href="mailto:finstom@yandex.ru" class="pill-link pill-mail">finstom@yandex.ru</a>
-        <button type="button" class="btn btn-primary touch-target" onclick="openBookingModal()">Записаться</button>
+        <button type="button" class="btn btn-primary touch-target" onclick="openBookingModal('consultation')">Записаться</button>
       </div>
 
       <button type="button" id="mobile-menu-btn" class="burger-btn touch-target" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
-        ☰
+        <svg class="ico-inline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
       </button>
     </div>
 
@@ -137,7 +142,7 @@
         <a href="#faq" class="mobile-nav-link" onclick="toggleMobileMenu()">Частые вопросы</a>
         <div class="mobile-drawer-btns">
           <a href="tel:+74912276227" class="btn btn-secondary touch-target">Позвонить +7 (4912) 27-62-27</a>
-          <button type="button" class="btn btn-primary touch-target" onclick="toggleMobileMenu(); openBookingModal();">Записаться на приём</button>
+          <button type="button" class="btn btn-primary touch-target" onclick="toggleMobileMenu(); openBookingModal('consultation');">Записаться на приём</button>
         </div>
       </div>
     </div>
@@ -148,7 +153,7 @@
     <section id="top" class="hero-sec">
       <div class="container hero-grid">
         <div>
-          <div class="kicker" style="margin-bottom:10px;">Финская стоматология · с 2009 года · ООО «Гиппократ»</div>
+          <div class="kicker" style="margin-bottom:8px;">Финская стоматология · с 2009 года · ООО «Гиппократ»</div>
           <h1 class="h1">Стоматологическая клиника в Рязани для всей семьи</h1>
           <p class="hero-lead">
             Приятные и безболезненные визиты к стоматологу для взрослых и детей. Приём по прозрачной смете с поэтапной оплатой, бесплатной консультацией терапевта (0 ₽) и справками на вычет 13% для ФНС.
@@ -158,41 +163,42 @@
             <li class="fact-card">
               <span class="fact-badge" aria-hidden="true">0 ₽</span>
               <div class="fact-text">
-                <strong style="font-size:14px; color:var(--pine);">Консультация 0 ₽</strong>
-                <span style="font-size:12.5px; color:var(--muted);">терапевт и план до лечения</span>
+                <strong class="fact-title">Консультация 0 ₽</strong>
+                <span class="fact-sub">терапевт и план до лечения</span>
               </div>
             </li>
             <li class="fact-card">
               <span class="fact-badge" aria-hidden="true">РВ</span>
               <div class="fact-text">
-                <strong style="font-size:14px; color:var(--pine);">Визиограф и лазер</strong>
-                <span style="font-size:12.5px; color:var(--muted);">снимки и щадящая хирургия</span>
+                <strong class="fact-title">Визиограф и лазер</strong>
+                <span class="fact-sub">снимки и щадящая хирургия</span>
               </div>
             </li>
             <li class="fact-card">
               <span class="fact-badge" aria-hidden="true">13%</span>
               <div class="fact-text">
-                <strong style="font-size:14px; color:var(--pine);">Справки для ФНС</strong>
-                <span style="font-size:12.5px; color:var(--muted);">коды 01 и 02 по ст. 219 НК</span>
+                <strong class="fact-title">Справки для ФНС</strong>
+                <span class="fact-sub">коды 01 и 02 по ст. 219 НК</span>
               </div>
             </li>
           </ul>
 
           <div class="hero-ctas">
-            <button type="button" class="btn btn-primary touch-target" onclick="openBookingModal('Первичная консультация (0 ₽)')">Записаться на приём</button>
+            <button type="button" class="btn btn-primary touch-target" onclick="openBookingModal('consultation')">Записаться на приём</button>
             <a href="#prices" class="btn btn-secondary touch-target">Посмотреть цены</a>
           </div>
         </div>
 
         <aside class="trust-card" aria-label="Паспорт клиники">
           <div class="trust-photo-wrap">
-            <img src="./img/clinic-hero.webp" alt="Интерьер Финской стоматологии в Рязани" class="trust-photo" width="600" height="440">
+            <img src="./img/clinic-hero.webp" alt="Интерьер Финской стоматологии в Рязани" class="trust-photo" width="1200" height="900" fetchpriority="high">
             <div class="a11y-img-alt-box">Фотография приёма в клинике «Финская стоматология», Рязань</div>
             <span class="trust-photo-tag">г. Рязань · ул. Дзержинского, 59 к.3</span>
           </div>
           <div class="trust-body">
             <div class="trust-row">
               <span class="trust-k">Лицензия</span>
+              <!-- TODO: уточнить номер реестровой записи ЕРУЛ (Л041-...) и добавить PDF-выписку после встречи с директором -->
               <span class="trust-v"><button type="button" class="link-btn" onclick="openLicenseModal()">№ ЛО-62-01-001639 (бессрочная)</button></span>
             </div>
             <div class="trust-row">
@@ -220,9 +226,7 @@
         <p class="sec-sub">Выберите ситуацию — подскажем профильного врача, объём первого визита и реальный диапазон цен.</p>
 
         <div id="symptom-chips" class="chips-wrap" role="group" aria-label="Выбор симптома или задачи"></div>
-        <div id="symptom-result" class="symptom-box">
-          <p class="symptom-placeholder">Нажмите на ситуацию выше — покажем рекомендуемый маршрут приёма и актуальный диапазон цен.</p>
-        </div>
+        <div id="symptom-result" class="symptom-box"></div>
       </div>
     </section>
 
@@ -236,23 +240,23 @@
         <ol class="grid-4" style="list-style:none; padding:0; margin:0;">
           <li class="step-card">
             <span class="step-num">1</span>
-            <h3 style="margin:0 0 6px; font-size:17px; color:var(--pine);">Запись без спешки</h3>
-            <p style="margin:0; font-size:14px; color:var(--muted);">Администратор подберёт удобное время по телефону +7 (4912) 27-62-27, в том числе в день обращения при острой боли.</p>
+            <h3 class="step-title">Запись без спешки</h3>
+            <p class="step-desc">Администратор подберёт удобное время по телефону <span class="tabular">+7 (4912) 27-62-27</span>, в том числе в день обращения при острой боли.</p>
           </li>
           <li class="step-card">
             <span class="step-num">2</span>
-            <h3 style="margin:0 0 6px; font-size:17px; color:var(--pine);">Осмотр и диагностика</h3>
-            <p style="margin:0; font-size:14px; color:var(--muted);">Бесплатная консультация терапевта (0 ₽) и при необходимости прицельный снимок на цифровом радиовизиографе.</p>
+            <h3 class="step-title">Осмотр и диагностика</h3>
+            <p class="step-desc">Бесплатная консультация терапевта (0 ₽) и при необходимости прицельный снимок на цифровом радиовизиографе.</p>
           </li>
           <li class="step-card">
             <span class="step-num">3</span>
-            <h3 style="margin:0 0 6px; font-size:17px; color:var(--pine);">Понятная смета</h3>
-            <p style="margin:0; font-size:14px; color:var(--muted);">Врач объяснит варианты лечения и назовёт стоимость этапов заранее — без скрытых доплат в конце приёма.</p>
+            <h3 class="step-title">Понятная смета</h3>
+            <p class="step-desc">Врач объяснит варианты лечения и назовёт стоимость этапов заранее — без скрытых доплат в конце приёма.</p>
           </li>
           <li class="step-card">
             <span class="step-num">4</span>
-            <h3 style="margin:0 0 6px; font-size:17px; color:var(--pine);">Документы и вычет 13%</h3>
-            <p style="margin:0; font-size:14px; color:var(--muted);">Выдаём договор, чеки и справку для налогового вычета 13% в ФНС (Коды 01 и 02 по ст. 219 НК РФ).</p>
+            <h3 class="step-title">Документы и вычет 13%</h3>
+            <p class="step-desc">Выдаём договор, чеки и справку для налогового вычета 13% в ФНС (Коды 01 и 02 по ст. 219 НК РФ).</p>
           </li>
         </ol>
       </div>
@@ -273,28 +277,28 @@
           <div class="calc-grid">
             <div>
               <div class="kicker" style="margin-bottom:6px;">Ст. 219 НК РФ</div>
-              <h3 style="margin:0 0 8px; font-family:'Onest', sans-serif; font-size:24px; color:var(--pine);">Калькулятор налогового вычета 13%</h3>
-              <p style="margin:0 0 18px; font-size:14.5px; color:var(--muted);">Рассчитайте примерный возврат НДФЛ за лечение или имплантацию в ООО «Гиппократ».</p>
+              <h3 class="calc-title">Калькулятор налогового вычета 13%</h3>
+              <p class="calc-sub">Рассчитайте примерный возврат НДФЛ за лечение или имплантацию в ООО «Гиппократ».</p>
 
               <div class="calc-head-row">
-                <label for="calc-number" style="font-weight:600; font-size:14px; color:var(--pine);">Сумма лечения (₽):</label>
+                <label for="calc-number" class="calc-lbl">Сумма лечения (₽):</label>
                 <input type="number" id="calc-number" class="calc-num-input" min="5000" max="600000" step="1000" value="50000">
               </div>
-              <input type="range" id="calc-amount" class="calc-range" min="5000" max="300000" step="1000" value="50000" aria-label="Сумма лечения">
+              <input type="range" id="calc-amount" class="calc-range" min="5000" max="600000" step="1000" value="50000" aria-label="Сумма лечения">
               <div class="calc-scale">
                 <span>5 000 ₽</span>
-                <span>150 000 ₽</span>
                 <span>300 000 ₽</span>
+                <span>600 000 ₽</span>
               </div>
 
               <div class="tax-grid">
                 <button type="button" class="tax-opt-btn touch-target is-active" data-tax="standard" aria-pressed="true" onclick="setTaxType('standard')">
                   <strong>Код 01 · Обычное лечение</strong><br>
-                  <span style="font-size:12.5px; color:var(--muted);">Терапия, гигиена, удаление (лимит 150 000 ₽/год)</span>
+                  <span class="tax-opt-sub">Терапия, гигиена, удаление (лимит 150 000 ₽/год)</span>
                 </button>
                 <button type="button" class="tax-opt-btn touch-target" data-tax="expensive" aria-pressed="false" onclick="setTaxType('expensive')">
                   <strong>Код 02 · Дорогостоящее</strong><br>
-                  <span style="font-size:12.5px; color:var(--muted);">Имплантация, сложное протезирование (без лимита)</span>
+                  <span class="tax-opt-sub">Имплантация, сложное протезирование (без лимита)</span>
                 </button>
               </div>
             </div>
@@ -303,13 +307,13 @@
               <div class="kicker" style="margin-bottom:8px;">Предварительный расчёт</div>
               <div class="calc-res-row">
                 <span>Возврат от государства (13%)</span>
-                <strong id="calc-tax-val" style="font-size:24px; color:var(--accent);">6 500 ₽</strong>
+                <strong id="calc-tax-val" class="calc-val-lg">6 500 ₽</strong>
               </div>
               <div class="calc-res-row">
                 <span>Фактические затраты после вычета</span>
-                <strong id="calc-net" style="font-size:20px; color:var(--pine);">43 500 ₽</strong>
+                <strong id="calc-net" class="calc-val-md">43 500 ₽</strong>
               </div>
-              <p id="calc-tax-note" style="margin:12px 0 16px; font-size:13px; color:var(--muted);"></p>
+              <p id="calc-tax-note" class="calc-note"></p>
               <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
                 <button type="button" class="btn btn-primary touch-target" onclick="bookFromCalculator()">Записаться на консультацию</button>
                 <button type="button" class="link-btn" onclick="openTaxInfoModal()">Как получить справку в клинике?</button>
@@ -339,7 +343,7 @@
         <h2 class="h2">Как решаются частые клинические задачи</h2>
         <p class="sec-sub">Потяните разделитель на схеме, чтобы сравнить исходную ситуацию и результат лечения по протоколам нашей клиники.</p>
 
-        <div id="case-tabs" class="tabs-bar"></div>
+        <div id="case-tabs" class="tabs-bar" role="tablist" aria-label="Наглядные клинические схемы"></div>
         <div class="cases-grid">
           <div class="ba-box" aria-label="Интерактивное сравнение До и После">
             <div class="ba-layer" id="ba-after-svg"></div>
@@ -367,40 +371,42 @@
         <p class="sec-sub">Мы не публикуем обезличенные «идеальные цитаты» — вы можете найти карточку клиники на независимых городских и медицинских порталах или уточнить детали по телефону регистратуры.</p>
 
         <div class="aggr-grid">
+          <!-- TODO: заменить поисковые ссылки Яндекс Карт и 2ГИС на прямые ID-карточки клиники после сверки с директором -->
           <a href="https://yandex.ru/maps/?text=Рязань%20Дзержинского%2059%20корп%203%20Финская%20стоматология" target="_blank" rel="noopener noreferrer" class="aggr-card">
-            <strong style="color:var(--pine); font-size:16px;">Яндекс Карты</strong>
-            <span style="font-size:13px; color:var(--muted);">Маршрут, фото и отзывы пациентов на карте Рязани ↗</span>
+            <strong class="aggr-title">Яндекс Карты</strong>
+            <span class="aggr-sub">Маршрут, фото и отзывы пациентов на карте Рязани ↗</span>
           </a>
           <a href="https://2gis.ru/ryazan/search/Финская%20стоматология%20Дзержинского%2059" target="_blank" rel="noopener noreferrer" class="aggr-card">
-            <strong style="color:var(--pine); font-size:16px;">2ГИС Рязань</strong>
-            <span style="font-size:13px; color:var(--muted);">Остановки рядом, вход в корпус 3 и часы работы ↗</span>
+            <strong class="aggr-title">2ГИС Рязань</strong>
+            <span class="aggr-sub">Остановки рядом, вход в корпус 3 и часы работы ↗</span>
           </a>
+          <!-- TODO: уточнить номер реестровой записи ЕРУЛ (Л041-...) и приложить PDF-выписку после встречи с директором -->
           <button type="button" class="aggr-card" style="text-align:left; cursor:pointer;" onclick="openLicenseModal()">
-            <strong style="color:var(--pine); font-size:16px;">Лицензия ЛО-62-01-001639</strong>
-            <span style="font-size:13px; color:var(--muted);">Бессрочная лицензия Минздрава РО · посмотреть сканы</span>
+            <strong class="aggr-title">Лицензия ЛО-62-01-001639</strong>
+            <span class="aggr-sub">Бессрочная лицензия Минздрава РО · посмотреть сканы</span>
           </button>
           <button type="button" class="aggr-card" style="text-align:left; cursor:pointer;" onclick="openRequisitesModal()">
-            <strong style="color:var(--pine); font-size:16px;">Реквизиты ООО «Гиппократ»</strong>
-            <span style="font-size:13px; color:var(--muted);">ИНН 6234058134 · ОГРН 1086234009377 · открытые данные</span>
+            <strong class="aggr-title">Реквизиты ООО «Гиппократ»</strong>
+            <span class="aggr-sub">ИНН 6234058134 · ОГРН 1086234009377 · открытые данные</span>
           </button>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar-card">
-            <h3 style="margin:0 0 6px; font-size:16px; color:var(--pine);">Честный счёт за гигиену</h3>
-            <p style="margin:0; font-size:13.5px; color:var(--muted);">Ультразвук (90 ₽) и полирование (90 ₽) считаются строго по числу обработанных зубов.</p>
+            <h3 class="pillar-title">Честный счёт за гигиену</h3>
+            <p class="pillar-desc">Ультразвук (90 ₽) и полирование (90 ₽) считаются строго по числу обработанных зубов.</p>
           </div>
           <div class="pillar-card">
-            <h3 style="margin:0 0 6px; font-size:16px; color:var(--pine);">Сохранение своих зубов</h3>
-            <p style="margin:0; font-size:13.5px; color:var(--muted);">Приоритет — бережное лечение и сохранение корней, а при потере зуба — имплантация AB Dental и Alpha-Bio (Израиль).</p>
+            <h3 class="pillar-title">Сохранение своих зубов</h3>
+            <p class="pillar-desc">Приоритет — бережное лечение и сохранение корней, а при потере зуба — имплантация AB Dental и Alpha-Bio (Израиль).</p>
           </div>
           <div class="pillar-card">
-            <h3 style="margin:0 0 6px; font-size:16px; color:var(--pine);">Официальные документы</h3>
-            <p style="margin:0; font-size:13.5px; color:var(--muted);">Договор на каждый этап лечения, лицензия ЛО-62-01-001639 и справка 13% для ФНС.</p>
+            <h3 class="pillar-title">Официальные документы</h3>
+            <p class="pillar-desc">Договор на каждый этап лечения, лицензия ЛО-62-01-001639 и справка 13% для ФНС.</p>
           </div>
           <div class="pillar-card">
-            <h3 style="margin:0 0 6px; font-size:16px; color:var(--pine);">Семейный приём</h3>
-            <p style="margin:0; font-size:13.5px; color:var(--muted);">Взрослые и детский приём (рекомендуем профилактические осмотры с 1 года), терапия, ортодонтия и протезирование.</p>
+            <h3 class="pillar-title">Семейный приём</h3>
+            <p class="pillar-desc">Взрослые и детский приём (рекомендуем профилактические осмотры с 1 года), терапия, ортодонтия и протезирование.</p>
           </div>
         </div>
       </div>
@@ -415,21 +421,17 @@
 
         <div class="loc-grid">
           <div class="loc-card">
-            <h3 style="margin:0 0 10px; font-size:18px; color:var(--pine);">Схема проезда · ул. Дзержинского, 59 к.3</h3>
+            <h3 class="loc-title">Схема проезда · ул. Дзержинского, 59 к.3</h3>
             <svg viewBox="0 0 520 230" style="width:100%; height:auto; display:block; border-radius:12px; background:#F4F6F4; border:1px solid var(--borderline);" role="img" aria-label="Схема улиц вокруг Финской стоматологии: улица Дзержинского, Первомайский проспект, улица Гагарина">
-              <!-- Roads -->
               <path d="M20 72 L500 72" stroke="#D7E0DC" stroke-width="18" stroke-linecap="round"/>
               <path d="M120 20 L120 215" stroke="#D7E0DC" stroke-width="14" stroke-linecap="round"/>
               <path d="M370 20 L370 215" stroke="#E1E7E4" stroke-width="12" stroke-linecap="round"/>
               <path d="M120 148 L370 148" stroke="#E1E7E4" stroke-width="12" stroke-linecap="round"/>
-              <!-- Labels -->
               <text x="260" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#465955">ул. Дзержинского</text>
               <text x="120" y="190" transform="rotate(-90 108 190)" font-family="Inter, sans-serif" font-size="10.5" fill="#637470">Первомайский пр-т</text>
               <text x="386" y="190" font-family="Inter, sans-serif" font-size="10.5" fill="#637470">ул. Гагарина</text>
-              <!-- Bus stop -->
               <rect x="200" y="34" width="120" height="22" rx="6" fill="#FFFFFF" stroke="#B6C6C0"/>
               <text x="260" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0F3D36">Ост. «Ул. Дзержинского»</text>
-              <!-- Clinic pin -->
               <rect x="195" y="106" width="150" height="58" rx="12" fill="#0F3D36"/>
               <text x="270" y="131" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Финская стоматология</text>
               <text x="270" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#BEE3DA">д. 59, корп. 3</text>
@@ -438,14 +440,14 @@
             <div class="loc-btns" style="margin-top:14px;">
               <button type="button" class="btn btn-secondary touch-target" onclick="copyAddress()">Скопировать адрес</button>
               <a href="https://yandex.ru/maps/?text=Рязань%20ул%20Дзержинского%2059%20корп%203" target="_blank" rel="noopener noreferrer" class="btn btn-primary touch-target">Открыть в Яндекс Картах ↗</a>
-              <a href="tel:+79209996227" class="btn btn-secondary touch-target">+7 (920) 999-62-27</a>
+              <a href="tel:+79209996227" class="btn btn-secondary touch-target tabular">+7 (920) 999-62-27</a>
             </div>
           </div>
 
           <div class="hours-card">
-            <div style="padding:24px 24px 12px;">
-              <h3 style="margin:0 0 8px; font-size:18px; color:var(--pine);">Часы приёма (по московскому времени)</h3>
-              <p style="margin:0; font-size:14px; color:var(--muted);">Текущий день недели подсвечивается автоматически.</p>
+            <div class="hours-head">
+              <h3 class="loc-title">Часы приёма (по московскому времени)</h3>
+              <p class="hours-sub">Текущий день недели подсвечивается автоматически.</p>
             </div>
             <div class="hours-table-wrap">
               <table class="hours-table">
@@ -473,11 +475,11 @@
                 </tbody>
               </table>
             </div>
-            <div style="padding:18px 24px 24px; font-size:13.5px; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
-              <div><strong>Городские телефоны:</strong> <a href="tel:+74912276227" style="color:var(--accent); font-weight:600;">+7 (4912) 27-62-27</a>, <a href="tel:+74912963285" style="color:var(--accent); font-weight:600;">96-32-85</a></div>
-              <div><strong>Мобильный телефон:</strong> <a href="tel:+79209996227" style="color:var(--accent); font-weight:600;">+7 (920) 999-62-27</a></div>
-              <div><strong>Почта регистратуры:</strong> <a href="mailto:finstom@yandex.ru" style="color:var(--accent); font-weight:600;">finstom@yandex.ru</a></div>
-              <div style="margin-top:4px; font-size:12.5px;"><strong>Личный приём граждан:</strong> гл. врач Кузьмина Н. А. — Вт 16:00–17:00 · директор Селиванова В. Г. — Чт 16:00–17:00</div>
+            <div class="hours-contacts">
+              <div><strong>Городские телефоны:</strong> <a href="tel:+74912276227" class="hours-link">+7 (4912) 27-62-27</a>, <a href="tel:+74912963285" class="hours-link">96-32-85</a></div>
+              <div><strong>Мобильный телефон:</strong> <a href="tel:+79209996227" class="hours-link">+7 (920) 999-62-27</a></div>
+              <div><strong>Почта регистратуры:</strong> <a href="mailto:finstom@yandex.ru" class="hours-link">finstom@yandex.ru</a></div>
+              <div class="hours-reception"><strong>Личный приём граждан:</strong> гл. врач Кузьмина Н. А. — Вт 16:00–17:00 · директор Селиванова В. Г. — Чт 16:00–17:00</div>
             </div>
           </div>
         </div>
@@ -498,42 +500,64 @@
       <div class="container">
         <div class="booking-box">
           <div class="kicker" style="margin-bottom:6px;">Запись на приём</div>
-          <h2 class="h2" style="margin-bottom:8px;">Запишитесь на консультацию терапевта (0 ₽) или профильного врача</h2>
-          <p id="inline-dynamic-sub" class="sec-sub" style="margin-bottom:18px;">Выберите способ связи или позвоните в клинику по номеру +7 (4912) 27-62-27.</p>
+          <h2 class="h2 booking-title">Запишитесь на консультацию терапевта (0 ₽) или профильного врача</h2>
+          <p id="inline-dynamic-sub" class="sec-sub booking-sub">Оставьте имя и телефон для обратного звонка или позвоните в клинику по номеру +7 (4912) 27-62-27.</p>
 
           <form id="inline-booking-form" novalidate>
-            <div class="ch-grid" style="margin-bottom:14px;">
-              <button type="button" class="ch-btn inline-ch-btn is-active" data-ch="call">Позвонить мне</button>
-              <button type="button" class="ch-btn inline-ch-btn" data-ch="email">Отправить по почте (finstom@yandex.ru)</button>
+            <div class="hp-field" aria-hidden="true">
+              <label for="inline-website">Не заполняйте это поле</label>
+              <input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="form-grid-3" style="margin-bottom:14px;">
+            <div class="form-grid-2">
               <div>
                 <label class="field-lbl" for="inline-name">Ваше имя *</label>
-                <input class="field-inp" id="inline-name" type="text" placeholder="Например, Ольга">
-                <div class="field-err hidden" id="inline-name-err">Укажите имя</div>
+                <input class="field-inp" id="inline-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Например, Ольга" required>
+                <div class="field-err hidden" id="inline-name-err">Укажите имя (не менее 2 символов)</div>
               </div>
               <div>
                 <label class="field-lbl" for="inline-phone">Телефон *</label>
-                <input class="field-inp" id="inline-phone" type="tel" placeholder="+7 (___) ___-__-__">
+                <input class="field-inp" id="inline-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
                 <div class="field-err hidden" id="inline-phone-err">Введите номер из 11 цифр</div>
               </div>
               <div>
-                <label class="field-lbl" for="inline-note">Повод обращения</label>
-                <input class="field-inp" id="inline-note" type="text" placeholder="Например, консультация / лечение зуба">
+                <label class="field-lbl" for="inline-direction">Направление</label>
+                <select class="field-inp" id="inline-direction" name="direction">
+                  <option value="consultation">Первичная консультация</option>
+                  <option value="hygiene">Профгигиена</option>
+                  <option value="prosthetics">Протезирование и имплантация</option>
+                  <option value="kids">Детский приём</option>
+                  <option value="phone">Уточню по телефону</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="inline-time">Удобное время звонка</label>
+                <select class="field-inp" id="inline-time" name="call_time">
+                  <option value="any">Любое (в часы работы)</option>
+                  <option value="morning">Утро (09:00–12:00)</option>
+                  <option value="day">День (12:00–16:00)</option>
+                  <option value="evening">Вечер (16:00–20:00)</option>
+                </select>
               </div>
             </div>
 
-            <label class="consent-lbl" style="margin-bottom:14px;">
-              <input type="checkbox" id="inline-consent">
-              <span>Соглашаюсь на обработку персональных данных в соответствии с <button type="button" class="link-btn" onclick="openPrivacyModal()">Политикой конфиденциальности (152-ФЗ)</button> ООО «Гиппократ».</span>
-            </label>
+            <div class="consent-row">
+              <input type="checkbox" id="inline-consent" name="consent" required>
+              <div class="consent-text">
+                <label for="inline-consent">Я даю</label>
+                <button type="button" class="link-btn" onclick="openConsentModal()">Согласие на обработку персональных данных</button>
+                <label for="inline-consent">и подтверждаю ознакомление с</label>
+                <button type="button" class="link-btn" onclick="openPrivacyModal()">Политикой обработки ПДн</button>
+                <span>ООО «Гиппократ» (152-ФЗ).</span>
+              </div>
+            </div>
             <div class="field-err hidden" id="inline-consent-err" style="margin-bottom:12px;">Подтвердите согласие на обработку данных</div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-              <button type="submit" class="btn btn-primary touch-target">Подготовить заявку</button>
-              <a href="tel:+74912276227" class="btn btn-secondary touch-target">Позвонить +7 (4912) 27-62-27</a>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary touch-target" id="inline-submit-btn">Записаться на приём</button>
+              <a href="tel:+74912276227" class="btn btn-secondary touch-target tabular">Позвонить +7 (4912) 27-62-27</a>
             </div>
+            <div id="inline-status" class="form-status hidden" role="status" aria-live="polite"></div>
           </form>
 
           <div id="inline-handoff" class="hidden"></div>
@@ -542,18 +566,20 @@
     </section>
   </main>
 
-  <!-- Футер и обязательное предупреждение -->
+  <!-- Футер и обязательное предупреждение (единый блок) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
-          <strong style="font-size:17px; color:#FFFFFF;">Финская стоматология · ООО «Гиппократ»</strong><br>
+          <strong class="footer-brand-title">Финская стоматология · ООО «Гиппократ»</strong><br>
           <span>390005, г. Рязань, ул. Дзержинского, д. 59, корп. 3 · ИНН 6234058134 · ОГРН 1086234009377</span>
         </div>
         <div class="footer-links">
           <button type="button" class="footer-link-btn" onclick="openLicenseModal()">Лицензия ЛО-62-01-001639</button>
-          <button type="button" class="footer-link-btn" onclick="openRequisitesModal()">Реквизиты ООО «Гиппократ»</button>
+          <button type="button" class="footer-link-btn" onclick="openRequisitesModal()">Реквизиты</button>
           <button type="button" class="footer-link-btn" onclick="openSupervisoryModal()">Надзорные органы</button>
+          <button type="button" class="footer-link-btn" onclick="openPatientDocsModal()">Документы для пациентов</button>
+          <button type="button" class="footer-link-btn" onclick="openConsentModal()">Согласие ПДн</button>
           <button type="button" class="footer-link-btn" onclick="openPrivacyModal()">Политика 152-ФЗ</button>
           <button type="button" class="footer-link-btn" onclick="openTaxInfoModal()">Вычет 13%</button>
         </div>
@@ -571,9 +597,14 @@
 
   <!-- Мобильная нижняя панель -->
   <nav class="mobile-sticky-bar" aria-label="Быстрые действия">
-    <a href="tel:+74912276227" class="mobile-bar-cell">📞 Позвонить</a>
+    <a href="tel:+74912276227" class="mobile-bar-cell">
+      <svg class="ico-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
     <a href="#prices" class="mobile-bar-cell">₽ Цены</a>
-    <button type="button" class="mobile-bar-cell is-primary" onclick="openBookingModal()">Записаться</button>
+    <button type="button" class="mobile-bar-cell is-primary" onclick="openBookingModal('consultation')">Записаться</button>
   </nav>
 
   <!-- Уведомление Toast -->

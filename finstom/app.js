@@ -2,6 +2,41 @@
 'use strict';
 
 // ==========================================
+// 0. ЭКРАНИРОВАНИЕ И БЕЗОПАСНЫЕ СЛОВАРИ
+// ==========================================
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const CONSENT_VERSION = 'consent-2026-12-06';
+const POLICY_VERSION = 'policy-2026-12-06';
+const LEAD_ENDPOINT = './api/lead.php';
+
+const DIRECTION_OPTIONS = {
+  consultation: 'Первичная консультация',
+  hygiene: 'Профгигиена',
+  prosthetics: 'Протезирование и имплантация',
+  kids: 'Детский приём',
+  phone: 'Уточню по телефону'
+};
+
+const CALL_TIME_OPTIONS = {
+  any: 'Любое (в часы работы)',
+  morning: 'Утро (09:00–12:00)',
+  day: 'День (12:00–16:00)',
+  evening: 'Вечер (16:00–20:00)'
+};
+
+function normalizeDirectionKey(key) {
+  return Object.prototype.hasOwnProperty.call(DIRECTION_OPTIONS, key) ? key : 'consultation';
+}
+
+// ==========================================
 // 1. ДАННЫЕ КЛИНИКИ (ТОЛЬКО ПРОВЕРЕННЫЕ ФАКТЫ)
 // ==========================================
 const CLINIC = {
@@ -19,17 +54,24 @@ const CLINIC = {
   phoneMob: '+7 (920) 999-62-27',
   phoneMobHref: 'tel:+79209996227',
   email: 'finstom@yandex.ru',
+  // TODO: уточнить номер реестровой записи ЕРУЛ (Л041-...) и добавить ссылку на PDF-выписку после встречи с директором
   license: 'ЛО-62-01-001639 от 05.10.2016 (бессрочная)',
   bank: 'р/с 40702810600000003884, ПАО Приовнешторгбанк, БИК 046126708, к/с 30101810500000000708 в ГРКЦ ГУ Банка России по Рязанской области',
   director: 'Селиванова Валерия Геннадьевна (по доверенности от 25.12.2015, личный приём: Чт 16:00–17:00)',
   chiefDoctor: 'Кузьмина Наталия Анатольевна (личный приём: Вт 16:00–17:00)'
 };
 
+const URGENT_BOLT_SVG =
+  '<svg class="ico-inline" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>' +
+  '</svg>';
+
 const symptomsData = [
   {
     id: 'pain',
     label: 'Острая боль / отёк',
     isUrgent: true,
+    directionKey: 'consultation',
     title: 'Срочный приём по острой боли',
     desc: 'Приоритетный осмотр врача-терапевта или хирурга, прицельный снимок на радиовизиографе, бережное обезболивание и снятие острого воспаления в день обращения.',
     priceHint: 'Консультация терапевта — 0 ₽ · Лечение пульпита — от 9 400 ₽',
@@ -39,176 +81,207 @@ const symptomsData = [
     id: 'chip',
     label: 'Скол зуба / выпала пломба',
     isUrgent: false,
+    directionKey: 'consultation',
     title: 'Восстановление зуба и лечение кариеса',
     desc: 'Проведём бесплатный осмотр, при необходимости выполним прицельный радиовизиографический снимок и восстановим анатомическую форму зуба композитной пломбой.',
     priceHint: 'Консультация — 0 ₽ · Лечение кариеса — от 4 200 ₽',
-    actionText: 'Записаться к терапевту'
+    actionText: 'Записаться на консультацию'
   },
   {
     id: 'implant',
     label: 'Нужен имплант',
     isUrgent: false,
+    directionKey: 'prosthetics',
     title: 'Имплантация AB Dental и протезирование',
     desc: 'Консультация стоматолога-хирурга и ортопеда Евгения Олеговича Пономарёва: оценка состояния костной ткани, план установки импланта AB Dental и последующей коронки.',
     priceHint: 'Установка 1 импланта AB Dental — от 23 000 ₽ · Коронка на импланте — от 38 000 ₽',
-    actionText: 'Записаться к имплантологу'
+    actionText: 'Записаться на консультацию'
   },
   {
     id: 'ortho',
     label: 'Исправить прикус',
     isUrgent: false,
+    directionKey: 'consultation',
     title: 'Ортодонтия у главного врача с опытом 30+ лет',
     desc: 'Диагностика прикуса у Наталии Анатольевны Кузьминой: подбор съёмной ортодонтической пластины, брекет-системы и надёжного ретейнера.',
     priceHint: 'Консультация ортодонта — 1 200 ₽ · Пластина — от 18 500 ₽ · Брекеты — от 48 000 ₽',
-    actionText: 'Записаться к ортодонту'
+    actionText: 'Записаться на консультацию'
   },
   {
     id: 'hygiene',
     label: 'Профгигиена и лазер',
     isUrgent: false,
+    directionKey: 'hygiene',
     title: 'Профессиональная чистка и лазерное отбеливание',
     desc: 'Ультразвуковое снятие зубных отложений и полирование с оплатой строго за фактическое количество обработанных зубов, а также щадящее лазерное отбеливание.',
     priceHint: 'Ультразвук — 90 ₽/зуб · Полирование — 90 ₽/зуб · Лазерное отбеливание — от 28 000 ₽',
-    actionText: 'Записаться на гигиену'
+    actionText: 'Записаться на профгигиену'
   },
   {
     id: 'kids',
     label: 'Детский приём',
     isUrgent: false,
+    directionKey: 'kids',
     title: 'Бережный детский стоматологический приём',
     desc: 'Спокойный приём и адаптация ребёнка без лишнего стресса: лечение кариеса и пульпита молочных зубов, атравматичное удаление и профилактика.',
     priceHint: 'Лечение молочного зуба — от 1 800 ₽ · Удаление — от 1 500 ₽',
-    actionText: 'Записать ребёнка'
+    actionText: 'Записаться на детский приём'
   }
 ];
 
 const priceCategories = {
   therapy: {
     name: 'Терапия и профилактика',
+    defaultDirection: 'consultation',
     items: [
       {
         name: 'Консультация врача-стоматолога (терапевт)',
         price: '0 ₽',
+        directionKey: 'consultation',
         details: 'Осмотр полости рта, оценка состояния зубов и пломб, составление предварительного плана лечения и понятной сметы.'
       },
       {
         name: 'Лечение кариеса',
         price: 'от 4 200 ₽',
+        directionKey: 'consultation',
         details: 'Анестезия по показаниям, бережное удаление поражённых тканей, установка светоотверждаемой композитной пломбы с восстановлением прикуса.'
       },
       {
         name: 'Лечение однокорневого пульпита',
         price: 'от 9 400 ₽',
+        directionKey: 'consultation',
         details: 'Обезболивание, механическая и медикаментозная обработка корневого канала, контроль длины канала и герметичное пломбирование.'
       },
       {
         name: 'Ультразвуковое снятие зубных отложений (за 1 зуб)',
         price: '90 ₽',
+        directionKey: 'hygiene',
         details: 'Удаление наддесневого и поддесневого зубного камня ультразвуковым скейлером — вы платите только за обработанные зубы.'
       },
       {
         name: 'Полирование зуба (за 1 зуб)',
         price: '90 ₽',
+        directionKey: 'hygiene',
         details: 'Финишное полирование эмали профессиональной пастой и щёткой для гладкости поверхности и профилактики налёта.'
       },
       {
         name: 'Лазерное отбеливание зубов',
         price: 'от 28 000 ₽',
+        directionKey: 'hygiene',
         details: 'Изоляция десны, нанесение активируемого геля, воздействие стоматологическим лазером и реминерализация эмали.'
       }
     ]
   },
   surgery: {
     name: 'Хирургия и импланты',
+    defaultDirection: 'prosthetics',
     items: [
       {
         name: 'Удаление зуба простое',
         price: 'от 2 800 ₽',
+        directionKey: 'consultation',
         details: 'Местная анестезия, атравматичное извлечение зуба, обработка лунки и рекомендации по быстрому заживлению.'
       },
       {
         name: 'Удаление ретинированного зуба',
         price: 'от 7 000 ₽',
+        directionKey: 'consultation',
         details: 'Проводниковая анестезия, бережное извлечение непрорезавшегося или сложного зуба мудрости, наложение швов и контрольный осмотр.'
       },
       {
         name: 'Лазерная пластика уздечки языка или губ',
         price: 'от 5 000 ₽',
+        directionKey: 'consultation',
         details: 'Малотравматичная коррекция стоматологическим лазером — минимальная кровоточивость и быстрое восстановление слизистой.'
       },
       {
         name: 'Установка 1 импланта AB Dental',
         price: 'от 23 000 ₽',
+        directionKey: 'prosthetics',
         details: 'Хирургический этап: установка дентального имплантата AB Dental под местной анестезией, установка заглушки и послеоперационный контроль.'
       },
       {
         name: 'Протезирование на базе импланта',
         price: 'от 38 000 ₽',
+        directionKey: 'prosthetics',
         details: 'Ортопедический этап: снятие слепков, подбор индивидуального абатмента и изготовление коронки с точным прилеганием.'
       }
     ]
   },
   ortho: {
     name: 'Протезирование',
+    defaultDirection: 'prosthetics',
     items: [
       {
         name: 'Установка 1 металлокерамической коронки',
         price: 'от 15 000 ₽',
+        directionKey: 'prosthetics',
         details: 'Подготовка опорного зуба, снятие оттисков, примерка и постоянная фиксация прочной металлокерамической коронки.'
       },
       {
         name: 'Съёмный протез из импортной пластмассы',
         price: 'от 16 000 ₽',
+        directionKey: 'prosthetics',
         details: 'Снятие индивидуальных слепков, определение центральной окклюзии, изготовление и припасовка съёмной конструкции.'
       },
       {
         name: 'Съёмный протез из нейлона',
         price: 'от 41 000 ₽',
+        directionKey: 'prosthetics',
         details: 'Гибкий безметалловый эстетический протез: комфортная посадка без металлических кламмеров, коррекции после фиксации.'
       }
     ]
   },
   braces: {
     name: 'Ортодонтия',
+    defaultDirection: 'consultation',
     items: [
       {
         name: 'Консультация врача-ортодонта',
         price: '1 200 ₽',
+        directionKey: 'consultation',
         details: 'Детальный осмотр прикуса главным врачом, анализ эстетики улыбки и обсуждение возможных вариантов коррекции.'
       },
       {
         name: 'Лечение съёмной одночелюстной пластиной',
         price: 'от 18 500 ₽',
+        directionKey: 'consultation',
         details: 'Снятие слепков, изготовление индивидуального аппарата в лаборатории, установка и обучение правилам активации.'
       },
       {
         name: 'Фиксация брекетов на 1 челюсть',
         price: 'от 48 000 ₽',
+        directionKey: 'consultation',
         details: 'Подготовка эмали, точное позиционирование и фиксация брекет-системы на один зубной ряд.'
       },
       {
         name: 'Фиксация ретейнера на 6 зубов',
         price: 'от 9 400 ₽',
+        directionKey: 'consultation',
         details: 'Установка несъёмной тонкой ретенционной шины с внутренней стороны зубов для сохранения достигнутого результата.'
       }
     ]
   },
   kids: {
     name: 'Детский приём',
+    defaultDirection: 'kids',
     items: [
       {
         name: 'Лечение молочного зуба',
         price: 'от 1 800 ₽',
+        directionKey: 'kids',
         details: 'Психологическая адаптация ребёнка, щадящая обработка кариозной полости и пломбирование безопасным детским материалом.'
       },
       {
         name: 'Удаление молочного зуба',
         price: 'от 1 500 ₽',
+        directionKey: 'kids',
         details: 'Бережное обезболивание (включая аппликационный гель) и быстрое удаление подвижного или разрушенного молочного зуба.'
       },
       {
         name: 'Лечение пульпита молочного зуба',
         price: 'от 2 800 ₽',
+        directionKey: 'kids',
         details: 'Обезболивание, аккуратное лечение воспаления с сохранением временного зуба до естественной смены на постоянный.'
       }
     ]
@@ -220,73 +293,90 @@ const doctors = [
     id: 'kuzmina',
     name: 'Кузьмина Наталия Анатольевна',
     initials: 'КН',
-    photo: './img/doc-kuzmina.jpg',
-    specialty: 'Ортодонтия',
+    photo: './img/doc-kuzmina.webp',
+    photoW: 748,
+    photoH: 600,
+    specialties: ['Ортодонтия'],
+    defaultDirection: 'consultation',
     role: 'Главный врач · стоматолог-ортодонт высшей категории',
     expBadge: 'СТАЖ 30+ ЛЕТ',
     shifts: 'Вт 15:00–20:00 · Чт 09:30–15:00 · Сб 09:30–15:00',
-    certs: 'МГМСИ (1984 г.). Сертификат «Ортодонтия» — до ноября 2030 г.',
+    certs: 'МГМСИ (1984 г.). Аккредитация специалиста «Ортодонтия» — до ноября 2030 г.',
     shortBio: 'Выпускница МГМСИ (1984 г.), врач высшей категории. Член СТАР РО, ПОО России и Врачебной палаты.',
-    fullBio: 'Главный врач клиники «Финская стоматология». Окончила в 1984 г. стоматологический факультет МГМСИ. Врач стоматолог-ортодонт высшей квалификационной категории, обучает молодых специалистов, участвует в международных симпозиумах, имеет научные публикации. Действительный член СТАР Рязанской области, ПОО России и РР ОО «Врачебная палата». Сертификат по ортодонтии действителен до ноября 2030 г.'
+    fullBio: 'Главный врач клиники «Финская стоматология». Окончила в 1984 г. стоматологический факультет МГМСИ. Врач стоматолог-ортодонт высшей квалификационной категории, обучает молодых специалистов, участвует в международных симпозиумах, имеет научные публикации. Действительный член СТАР Рязанской области, ПОО России и РР ОО «Врачебная палата». Аккредитация специалиста по ортодонтии действительна до ноября 2030 г.'
   },
   {
     id: 'gertsovskaya',
     name: 'Герцовская Марина Владимировна',
     initials: 'ГМ',
-    photo: './img/doc-gertsovskaya.jpg',
-    specialty: 'Терапия',
+    photo: './img/doc-gertsovskaya.webp',
+    photoW: 800,
+    photoH: 607,
+    specialties: ['Терапия', 'Хирургия'],
+    defaultDirection: 'consultation',
     role: 'Стоматолог-терапевт · хирург',
     expBadge: 'СТАЖ 30+ ЛЕТ',
     shifts: 'Чётные 15:00–20:00 · Нечётные 09:00–15:00',
-    certs: 'Минский ГМИ (1986 г.). Терапия до 04.2030 г., хирургия до 12.2027 г.',
+    certs: 'Минский ГМИ (1986 г.). Аккредитация специалиста: терапия до 04.2030 г., хирургия до 12.2027 г.',
     shortBio: 'Выпускница Минского ГМИ (1986 г.). Лечение кариеса, сложных каналов и бережная хирургия.',
-    fullBio: 'Окончила в 1986 г. стоматологический факультет Минского государственного медицинского института. Опыт работы более 30 лет. Обучает молодых специалистов, применяет современные инновационные методы лечения и атравматичного удаления зубов. Действующие сертификаты: стоматология терапевтическая — до апреля 2030 г., стоматология хирургическая — до декабря 2027 г.'
+    fullBio: 'Окончила в 1986 г. стоматологический факультет Минского государственного медицинского института. Опыт работы более 30 лет. Обучает молодых специалистов, применяет современные инновационные методы лечения и атравматичного удаления зубов. Действующая аккредитация специалиста: стоматология терапевтическая — до апреля 2030 г., стоматология хирургическая — до декабря 2027 г.'
   },
   {
     id: 'petrosyan',
     name: 'Петросян Оксана Викторовна',
     initials: 'ПО',
-    photo: './img/doc-petrosyan.jpg',
-    specialty: 'Ортопедия',
+    photo: './img/doc-petrosyan.webp',
+    photoW: 800,
+    photoH: 600,
+    specialties: ['Терапия', 'Ортопедия'],
+    defaultDirection: 'prosthetics',
     role: 'Стоматолог-терапевт · ортопед',
     expBadge: 'СТАЖ 20+ ЛЕТ',
     shifts: 'Чётные 09:00–15:00 · Нечётные 15:00–20:00',
-    certs: 'Хабаровский ГМИ (1994 г.). Терапия до 10.2028 г., ортопедия до 12.2028 г.',
+    certs: 'Хабаровский ГМИ (1994 г.). Аккредитация специалиста: терапия до 10.2028 г., ортопедия до 12.2028 г.',
     shortBio: 'Выпускница Хабаровского ГМИ (1994 г.), повышение квалификации в СПб. Терапия и протезирование.',
-    fullBio: 'Окончила в 1994 г. стоматологический факультет Хабаровского государственного медицинского института, проходила повышение квалификации в Санкт-Петербурге. Проводит терапевтическую санацию и все виды ортопедического восстановления зубов. Действующие сертификаты: стоматология терапевтическая — до октября 2028 г., стоматология ортопедическая — до декабря 2028 г.'
+    fullBio: 'Окончила в 1994 г. стоматологический факультет Хабаровского государственного медицинского института, проходила повышение квалификации в Санкт-Петербурге. Проводит терапевтическую санацию и все виды ортопедического восстановления зубов. Действующая аккредитация специалиста: стоматология терапевтическая — до октября 2028 г., стоматология ортопедическая — до декабря 2028 г.'
   },
   {
     id: 'ponomarev',
     name: 'Пономарёв Евгений Олегович',
     initials: 'ПЕ',
-    photo: './img/doc-ponomarev.jpg',
-    specialty: 'Хирургия',
+    photo: './img/doc-ponomarev.webp',
+    photoW: 800,
+    photoH: 600,
+    specialties: ['Хирургия', 'Ортопедия'],
+    defaultDirection: 'prosthetics',
     role: 'Стоматолог-ортопед · хирург · имплантолог',
     expBadge: 'ИМПЛАНТОЛОГ',
     shifts: 'Чётные 15:00–20:00 · Нечётные 09:00–15:00 · Сб 09:30–15:00',
-    certs: 'РязГМУ (2013 г.). Общая практика до 09.2029 г.',
+    certs: 'РязГМУ (2013 г.). Аккредитация специалиста «Общая практика» — до 09.2029 г.',
     shortBio: 'Выпускник РязГМУ (2013 г.). Имплантация AB Dental и Alpha-Bio, лазерная хирургия, патенты и статьи.',
-    fullBio: 'Окончил в 2013 г. стоматологический факультет РязГМУ. Проходил обучение по протезированию на имплантатах и применению стоматологического лазера. Автор множества научных статей (Россия, Германия, Словакия, Белоруссия, Украина) и соавтор патентов на изобретения и рацпредложений в лечебной и реабилитационной стоматологии. Сертификат по общей практике действителен до сентября 2029 г.'
+    fullBio: 'Окончил в 2013 г. стоматологический факультет РязГМУ. Проходил обучение по протезированию на имплантатах и применению стоматологического лазера. Автор множества научных статей (Россия, Германия, Словакия, Белоруссия, Украина) и соавтор патентов на изобретения и рацпредложений в лечебной и реабилитационной стоматологии. Аккредитация специалиста по общей практике действительна до сентября 2029 г.'
   },
   {
     id: 'zakharova',
     name: 'Захарова Татьяна Николаевна',
     initials: 'ЗТ',
     photo: '',
-    specialty: 'Терапия',
+    photoW: 0,
+    photoH: 0,
+    specialties: ['Терапия'],
+    defaultDirection: 'consultation',
     role: 'Зубной врач · терапия и профилактика',
     expBadge: 'СТАЖ 30+ ЛЕТ',
     shifts: 'Запись по телефону регистратуры',
-    certs: 'Рязанский медколледж (1994 г.). Стоматологическая помощь до 07.2029 г.',
+    certs: 'Рязанский медколледж (1994 г.). Аккредитация специалиста до 07.2029 г.',
     shortBio: 'Выпускница Рязанского медколледжа (1994 г.). Терапия, гигиена и бережный детский приём.',
-    fullBio: 'Окончила в 1994 г. Рязанский медицинский колледж по специальности «стоматология». Опыт работы более 30 лет. Занимается лечением кариеса, профилактикой и профессиональной гигиеной полости рта. Сертификат «стоматологическая помощь населению» действителен до июля 2029 г.'
+    fullBio: 'Окончила в 1994 г. Рязанский медицинский колледж по специальности «стоматология». Опыт работы более 30 лет. Занимается лечением кариеса, профилактикой и профессиональной гигиеной полости рта. Аккредитация специалиста по специальности «стоматологическая помощь населению» действительна до июля 2029 г.'
   }
 ];
 
 const clinicalCases = [
   {
+    tabTitle: 'Имплант AB Dental',
     title: 'Восстановление отсутствующего зуба имплантом AB Dental',
     doctor: 'Пономарёв Евгений Олегович · хирург-имплантолог, ортопед',
+    directionKey: 'prosthetics',
     goal: 'Восполнить дефект зубного ряда без обточки соседних здоровых зубов.',
     result: 'Двухэтапное решение: установка импланта AB Dental и фиксация коронки с восстановлением жевательной функции.',
     duration: 'По протоколу остеоинтеграции',
@@ -299,14 +389,11 @@ const clinicalCases = [
         <rect width="360" height="220" fill="#F5F3EE"/>
         <path d="M0 142 Q90 132 180 146 Q270 158 360 142 L360 220 L0 220 Z" fill="#EFE4DF"/>
         <path d="M40 155 L320 155" stroke="#D5A69E" stroke-width="2" stroke-dasharray="4 4"/>
-        <!-- Left tooth -->
         <rect x="65" y="76" width="58" height="68" rx="14" fill="#FFFFFF" stroke="#B6C0BC" stroke-width="2"/>
         <path d="M78 144 L83 188 M106 144 L101 188" stroke="#D0C7BC" stroke-width="6" stroke-linecap="round"/>
-        <!-- Gap / bone resorption -->
         <path d="M138 140 Q180 154 222 140" fill="none" stroke="#B83A24" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <text x="180" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B83A24">НЕТ ОПОРЫ</text>
-        <text x="180" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7D4C45">смещение антагонистов</text>
-        <!-- Right tooth -->
+        <text x="16" y="48" text-anchor="start" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#B83A24">НЕТ ОПОРЫ</text>
+        <text x="16" y="63" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" fill="#7D4C45">смещение соседних зубов</text>
         <rect x="237" y="76" width="58" height="68" rx="14" fill="#FFFFFF" stroke="#B6C0BC" stroke-width="2"/>
         <path d="M250 144 L255 188 M278 144 L273 188" stroke="#D0C7BC" stroke-width="6" stroke-linecap="round"/>
       </svg>`,
@@ -314,23 +401,21 @@ const clinicalCases = [
       <svg viewBox="0 0 360 220" width="100%" height="100%" aria-hidden="true">
         <rect width="360" height="220" fill="#EDF4F2"/>
         <path d="M0 140 Q180 136 360 140 L360 220 L0 220 Z" fill="#DDEBE6"/>
-        <!-- Left tooth -->
         <rect x="65" y="76" width="58" height="68" rx="14" fill="#FFFFFF" stroke="#8FB2A8" stroke-width="2"/>
-        <!-- Titanium AB Dental implant -->
         <rect x="169" y="138" width="22" height="58" rx="4" fill="#0F3D36"/>
         <path d="M168 149 L192 149 M168 158 L192 158 M168 167 L192 167 M168 176 L192 176" stroke="#6AC4B3" stroke-width="2"/>
-        <!-- Abutment -->
         <polygon points="168,138 192,138 187,122 173,122" fill="#467A70"/>
-        <!-- Crown -->
         <rect x="149" y="72" width="62" height="68" rx="14" fill="#FFFFFF" stroke="#0D6E5E" stroke-width="2.5"/>
-        <text x="180" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0D6E5E">КОРОНКА</text>
-        <!-- Right tooth -->
+        <text x="344" y="48" text-anchor="end" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#0D6E5E">КОРОНКА НА ИМПЛАНТЕ</text>
+        <text x="344" y="63" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#465250">соседние зубы не обточены</text>
         <rect x="237" y="76" width="58" height="68" rx="14" fill="#FFFFFF" stroke="#8FB2A8" stroke-width="2"/>
       </svg>`
   },
   {
+    tabTitle: 'Коронка (металлокерамика)',
     title: 'Восстановление разрушенного зуба металлокерамической коронкой',
     doctor: 'Петросян Оксана Викторовна · стоматолог-терапевт, ортопед',
+    directionKey: 'prosthetics',
     goal: 'Сохранить собственный корень зуба при значительном разрушении коронковой части.',
     result: 'Терапевтическая подготовка, точные оттиски и фиксация прочной металлокерамической коронки.',
     duration: '2–3 визита',
@@ -343,25 +428,27 @@ const clinicalCases = [
         <rect width="360" height="220" fill="#F5F3EE"/>
         <path d="M0 144 Q180 140 360 144 L360 220 L0 220 Z" fill="#EFE4DF"/>
         <path d="M135 144 L145 196 M225 144 L215 196" stroke="#D0C7BC" stroke-width="8" stroke-linecap="round"/>
-        <!-- Broken crown -->
         <path d="M134 144 L138 92 L162 110 L185 88 L206 116 L226 104 L226 144 Z" fill="#EDE7DC" stroke="#B83A24" stroke-width="2"/>
         <circle cx="178" cy="118" r="14" fill="#B83A24" fill-opacity="0.18" stroke="#B83A24" stroke-dasharray="3 2"/>
-        <text x="180" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B83A24">СКОЛ БОЛЕЕ 50% ТКАНЕЙ</text>
+        <text x="16" y="48" text-anchor="start" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#B83A24">СКОЛ БОЛЕЕ 50%</text>
+        <text x="16" y="63" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" fill="#7D4C45">пломба не держится</text>
       </svg>`,
     afterSvg: `
       <svg viewBox="0 0 360 220" width="100%" height="100%" aria-hidden="true">
         <rect width="360" height="220" fill="#EDF4F2"/>
         <path d="M0 144 Q180 140 360 144 L360 220 L0 220 Z" fill="#DDEBE6"/>
         <path d="M148 144 L154 196 M212 144 L206 196" stroke="#B4C6BF" stroke-width="8" stroke-linecap="round"/>
-        <!-- Metal frame inside + porcelain -->
         <rect x="132" y="72" width="96" height="72" rx="18" fill="#FFFFFF" stroke="#0D6E5E" stroke-width="2.5"/>
         <rect x="142" y="84" width="76" height="58" rx="12" fill="none" stroke="#88A9A1" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="180" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F3D36">ЦЕЛЬНАЯ КОРОНКА</text>
+        <text x="344" y="48" text-anchor="end" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#0F3D36">ЦЕЛЬНАЯ КОРОНКА</text>
+        <text x="344" y="63" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#465250">свой корень сохранён</text>
       </svg>`
   },
   {
+    tabTitle: 'Лазерная пластика уздечки',
     title: 'Лазерная пластика уздечки языка или губ',
     doctor: 'Пономарёв Евгений Олегович · хирург',
+    directionKey: 'consultation',
     goal: 'Устранить натяжение слизистой по ортодонтическим или пародонтологическим показаниям.',
     result: 'Малотравматичное воздействие стоматологическим лазером с быстрым заживлением без грубых рубцов.',
     duration: '1 визит (~20 мин)',
@@ -375,9 +462,9 @@ const clinicalCases = [
         <path d="M30 85 Q180 112 330 85 L330 220 L30 220 Z" fill="#F2D7D2"/>
         <rect x="115" y="110" width="54" height="56" rx="12" fill="#FFFFFF" stroke="#B6C0BC" stroke-width="2"/>
         <rect x="191" y="110" width="54" height="56" rx="12" fill="#FFFFFF" stroke="#B6C0BC" stroke-width="2"/>
-        <!-- Tight frenulum -->
         <path d="M180 44 L173 128 L187 128 Z" fill="#C95946"/>
-        <text x="180" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B83A24">КОРОТКИЙ ПЛОТНЫЙ ТЯЖ</text>
+        <text x="16" y="48" text-anchor="start" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#B83A24">ПЛОТНЫЙ ТЯЖ</text>
+        <text x="16" y="63" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" fill="#7D4C45">натяжение десны</text>
       </svg>`,
     afterSvg: `
       <svg viewBox="0 0 360 220" width="100%" height="100%" aria-hidden="true">
@@ -387,7 +474,8 @@ const clinicalCases = [
         <rect x="182" y="110" width="56" height="56" rx="12" fill="#FFFFFF" stroke="#0D6E5E" stroke-width="2"/>
         <line x1="180" y1="30" x2="180" y2="86" stroke="#0D6E5E" stroke-width="2.5" stroke-dasharray="4 3"/>
         <circle cx="180" cy="88" r="5" fill="#0D6E5E"/>
-        <text x="180" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0D6E5E">СВОБОДНАЯ СЛИЗИСТАЯ · БЕЗ ШВОВ</text>
+        <text x="344" y="48" text-anchor="end" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#0D6E5E">ЛАЗЕР · БЕЗ ШВОВ</text>
+        <text x="344" y="63" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#465250">быстрое заживление</text>
       </svg>`
   }
 ];
@@ -422,9 +510,8 @@ let currentPriceCat = 'therapy';
 let currentDocFilter = 'Все';
 let currentCaseIdx = 0;
 let taxMode = 'standard';
-let selectedSymptom = null;
-let inlineChannel = 'call';
-let modalChannel = 'call';
+let selectedSymptom = symptomsData.find(s => !s.isUrgent) || symptomsData[0];
+let inlineFormStartedAt = Date.now();
 let lastFocusedBeforeModal = null;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -433,6 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateMskSchedule, 60000);
 
   renderSymptoms();
+  renderSymptomResult();
   renderPrices(currentPriceCat);
   renderDoctors();
   renderCases();
@@ -535,7 +623,7 @@ function getMoscowNow() {
 
 function updateMskSchedule() {
   const msk = getMoscowNow();
-  const day = msk.getDay(); // 0 = Sun, 1..5 = Mon..Fri, 6 = Sat
+  const day = msk.getDay();
   const mins = msk.getHours() * 60 + msk.getMinutes();
 
   let isOpen = false;
@@ -564,12 +652,11 @@ function updateMskSchedule() {
   const subEl = document.getElementById('inline-dynamic-sub');
   if (subEl) {
     subEl.textContent = isOpen
-      ? `Сейчас приём идёт (МСК). Можно позвонить администратору или выбрать удобный день в форме ниже.`
-      : `Сейчас клиника не на приёме — выберите способ связи или позвоните в рабочие часы (Пн–Пт 09:00–20:00, Сб 09:00–15:00).`;
+      ? 'Сейчас приём идёт (МСК). Оставьте имя и телефон для обратного звонка или позвоните администратору.'
+      : 'Сейчас клиника не на приёме — оставьте заявку на обратный звонок или позвоните в рабочие часы (Пн–Пт 09:00–20:00, Сб 09:00–15:00).';
   }
 
-  // Highlight today in hours table
-  const dayIndex = day === 0 ? 7 : day; // 1..7
+  const dayIndex = day === 0 ? 7 : day;
   document.querySelectorAll('[data-day]').forEach(el => {
     const d = Number(el.getAttribute('data-day'));
     el.classList.toggle('today-col', el.tagName === 'TH' && d === dayIndex);
@@ -588,14 +675,14 @@ function renderSymptoms() {
       class="chip-btn touch-target ${s.isUrgent ? 'is-urgent' : ''} ${selectedSymptom && selectedSymptom.id === s.id ? 'is-active' : ''}"
       data-symptom="${s.id}"
       aria-pressed="${selectedSymptom && selectedSymptom.id === s.id ? 'true' : 'false'}">
-      ${s.isUrgent ? '⚡ ' : ''}${s.label}
+      ${s.isUrgent ? URGENT_BOLT_SVG : ''}<span>${escapeHtml(s.label)}</span>
     </button>
   `).join('');
 
   wrap.querySelectorAll('[data-symptom]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-symptom');
-      selectedSymptom = symptomsData.find(x => x.id === id) || null;
+      selectedSymptom = symptomsData.find(x => x.id === id) || symptomsData[1];
       renderSymptoms();
       renderSymptomResult();
     });
@@ -605,28 +692,24 @@ function renderSymptoms() {
 function renderSymptomResult() {
   const box = document.getElementById('symptom-result');
   if (!box) return;
-  if (!selectedSymptom) {
-    box.innerHTML = `<p class="symptom-placeholder">Нажмите на ситуацию выше — покажем рекомендуемый маршрут приёма и актуальный диапазон цен.</p>`;
-    return;
-  }
-  const s = selectedSymptom;
+  const s = selectedSymptom || symptomsData[1];
   box.innerHTML = `
-    <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="symptom-layout">
       <div>
         <div class="kicker" style="margin-bottom:4px;">${s.isUrgent ? 'Приоритетный приём' : 'Рекомендуемый маршрут'}</div>
-        <h3 style="margin:0 0 6px; font-family:'Onest', sans-serif; font-size:20px; font-weight:700; color:var(--pine);">${s.title}</h3>
-        <p style="margin:0 0 8px; font-size:15px; color:var(--muted);">${s.desc}</p>
-        <div style="font-size:14px; font-weight:700; color:var(--accent);">${s.priceHint}</div>
+        <h3 class="symptom-title">${escapeHtml(s.title)}</h3>
+        <p class="symptom-desc">${escapeHtml(s.desc)}</p>
+        <div class="symptom-price">${escapeHtml(s.priceHint)}</div>
       </div>
       <div class="symptom-actions">
-        <button type="button" class="btn btn-primary touch-target" id="symptom-book-btn">${s.actionText}</button>
-        <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target">Позвонить ${CLINIC.phoneMain}</a>
+        <button type="button" class="btn btn-primary touch-target" id="symptom-book-btn">${escapeHtml(s.actionText)}</button>
+        <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target tabular">Позвонить ${CLINIC.phoneMain}</a>
       </div>
     </div>
   `;
   const bookBtn = document.getElementById('symptom-book-btn');
   if (bookBtn) {
-    bookBtn.addEventListener('click', () => openBookingModal(`${s.label}: ${s.title}`));
+    bookBtn.addEventListener('click', () => openBookingModal(s.directionKey));
   }
 }
 
@@ -645,7 +728,7 @@ function renderPrices(catKey) {
       role="tab"
       aria-selected="${key === catKey ? 'true' : 'false'}"
       data-price-cat="${key}">
-      ${cat.name}
+      ${escapeHtml(cat.name)}
     </button>
   `).join('');
 
@@ -653,18 +736,19 @@ function renderPrices(catKey) {
     btn.addEventListener('click', () => renderPrices(btn.getAttribute('data-price-cat')));
   });
 
-  const items = priceCategories[catKey]?.items || [];
+  const catObj = priceCategories[catKey];
+  const items = catObj?.items || [];
   listWrap.innerHTML = items.map((item, idx) => `
     <div class="price-row">
       <div class="price-row-main">
         <div>
-          <div class="price-name">${item.name}</div>
+          <div class="price-name">${escapeHtml(item.name)}</div>
           <button type="button" class="price-toggle" aria-expanded="false" data-pd-btn="${idx}">Что входит в цену? ▾</button>
-          <div class="price-detail hidden" id="pd-${idx}">${item.details}</div>
+          <div class="price-detail hidden" id="pd-${idx}">${escapeHtml(item.details)}</div>
         </div>
         <div class="price-right">
-          <div class="price-val">${item.price}</div>
-          <button type="button" class="btn btn-secondary" style="padding:7px 14px; font-size:13px;" data-book-item="${item.name} (${item.price})">Записаться</button>
+          <div class="price-val">${escapeHtml(item.price)}</div>
+          <button type="button" class="btn btn-secondary btn-price" data-book-dir="${normalizeDirectionKey(item.directionKey || catObj.defaultDirection)}">Записаться</button>
         </div>
       </div>
     </div>
@@ -681,8 +765,8 @@ function renderPrices(catKey) {
     });
   });
 
-  listWrap.querySelectorAll('[data-book-item]').forEach(btn => {
-    btn.addEventListener('click', () => openBookingModal(btn.getAttribute('data-book-item')));
+  listWrap.querySelectorAll('[data-book-dir]').forEach(btn => {
+    btn.addEventListener('click', () => openBookingModal(btn.getAttribute('data-book-dir')));
   });
 }
 
@@ -694,10 +778,30 @@ function initTaxCalculator() {
   const rng = document.getElementById('calc-amount');
   if (!num || !rng) return;
 
+  const clampAmount = (raw) => {
+    const val = Number(raw);
+    if (!Number.isFinite(val) || val < 5000) return 5000;
+    if (val > 600000) return 600000;
+    return Math.round(val / 1000) * 1000;
+  };
+
   num.addEventListener('input', () => {
     let v = Number(num.value || 0);
-    if (v > 600000) v = 600000;
-    rng.value = String(v);
+    if (v > 600000) {
+      v = 600000;
+      num.value = '600000';
+    }
+    if (v < 0) {
+      v = 0;
+      num.value = '0';
+    }
+    rng.value = String(Math.max(5000, Math.min(600000, v)));
+    updateCalculator();
+  });
+  num.addEventListener('blur', () => {
+    const safe = clampAmount(num.value);
+    num.value = String(safe);
+    rng.value = String(safe);
     updateCalculator();
   });
   rng.addEventListener('input', () => {
@@ -728,8 +832,8 @@ function updateCalculator() {
   const noteEl = document.getElementById('calc-tax-note');
   if (!num || !taxEl || !netEl) return;
 
-  const amount = Math.max(0, Number(num.value || 0));
-  const limit = 150000; // Лимит социального вычета по Коду 01 с расходов с 2024 года
+  const amount = Math.max(0, Math.min(600000, Number(num.value || 0)));
+  const limit = 150000;
   const base = taxMode === 'expensive' ? amount : Math.min(amount, limit);
   const refund = base * 0.13;
   const net = Math.max(0, amount - refund);
@@ -744,13 +848,11 @@ function updateCalculator() {
 }
 
 window.bookFromCalculator = function () {
-  const amount = Number(document.getElementById('calc-number')?.value || 50000);
-  const code = taxMode === 'expensive' ? 'Код 02 (имплантация/протезирование)' : 'Код 01 (терапия/гигиена)';
-  openBookingModal(`План лечения на ~${formatRub(amount)} · справка ФНС ${code}`);
+  openBookingModal(taxMode === 'expensive' ? 'prosthetics' : 'consultation');
 };
 
 // ==========================================
-// 8. ВРАЧИ (ФИЛЬТР И МОДАЛЬНОЕ ОКНО БИОГРАФИИ)
+// 8. ВРАЧИ (ФИЛЬТР ПО МАССИВУ И МОДАЛКА)
 // ==========================================
 const docFilters = ['Все', 'Терапия', 'Хирургия', 'Ортопедия', 'Ортодонтия'];
 
@@ -762,44 +864,45 @@ function renderDoctors() {
   filtersWrap.innerHTML = docFilters.map(f => `
     <button type="button"
       class="tab-btn touch-target ${currentDocFilter === f ? 'is-active' : ''}"
-      data-doc-filter="${f}">
+      data-doc-filter="${f}"
+      aria-pressed="${currentDocFilter === f ? 'true' : 'false'}">
       ${f}
     </button>
   `).join('');
 
   filtersWrap.querySelectorAll('[data-doc-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
-      currentDocFilter = btn.getAttribute('data-doc-filter');
+      currentDocFilter = btn.getAttribute('data-doc-filter') || 'Все';
       renderDoctors();
     });
   });
 
   const filtered = currentDocFilter === 'Все'
     ? doctors
-    : doctors.filter(d => d.specialty === currentDocFilter);
+    : doctors.filter(d => Array.isArray(d.specialties) && d.specialties.includes(currentDocFilter));
 
   grid.innerHTML = filtered.map(d => `
     <article class="doc-card">
       ${d.photo
         ? `<div class="doc-head has-photo">
-             <img src="${d.photo}" alt="${d.name}" class="doc-photo" loading="lazy">
-             <div class="a11y-img-alt-box">${d.name} — ${d.role}</div>
-             <span class="doc-exp">${d.expBadge}</span>
+             <img src="${d.photo}" alt="${escapeHtml(d.name)}" class="doc-photo" width="${d.photoW}" height="${d.photoH}" loading="lazy">
+             <div class="a11y-img-alt-box">${escapeHtml(d.name)} — ${escapeHtml(d.role)}</div>
+             <span class="doc-exp">${escapeHtml(d.expBadge)}</span>
            </div>`
         : `<div class="doc-head">
-             <div class="doc-mono" aria-hidden="true">${d.initials}</div>
-             <span class="doc-exp">${d.expBadge}</span>
+             <div class="doc-mono" aria-hidden="true">${escapeHtml(d.initials)}</div>
+             <span class="doc-exp">${escapeHtml(d.expBadge)}</span>
            </div>`
       }
       <div class="doc-body">
-        <h3 class="doc-name">${d.name}</h3>
-        <div class="doc-role">${d.role}</div>
-        <p class="doc-bio">${d.shortBio}</p>
-        <div class="doc-shifts"><strong>Смены:</strong> ${d.shifts}</div>
+        <h3 class="doc-name">${escapeHtml(d.name)}</h3>
+        <div class="doc-role">${escapeHtml(d.role)}</div>
+        <p class="doc-bio">${escapeHtml(d.shortBio)}</p>
+        <div class="doc-shifts"><strong>Смены:</strong> ${escapeHtml(d.shifts)}</div>
       </div>
       <div class="doc-foot">
         <button type="button" class="btn btn-secondary touch-target" data-doc-info="${d.id}">Подробнее</button>
-        <button type="button" class="btn btn-primary touch-target" data-doc-book="${d.name}">Записаться</button>
+        <button type="button" class="btn btn-primary touch-target" data-doc-dir="${normalizeDirectionKey(d.defaultDirection)}">Записаться</button>
       </div>
     </article>
   `).join('');
@@ -807,8 +910,8 @@ function renderDoctors() {
   grid.querySelectorAll('[data-doc-info]').forEach(btn => {
     btn.addEventListener('click', () => openDoctorModal(btn.getAttribute('data-doc-info')));
   });
-  grid.querySelectorAll('[data-doc-book]').forEach(btn => {
-    btn.addEventListener('click', () => openBookingModal(`Приём у врача: ${btn.getAttribute('data-doc-book')}`));
+  grid.querySelectorAll('[data-doc-dir]').forEach(btn => {
+    btn.addEventListener('click', () => openBookingModal(btn.getAttribute('data-doc-dir')));
   });
 }
 
@@ -818,27 +921,27 @@ function openDoctorModal(id) {
   openModal(`
     <div style="display:flex; gap:14px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
       ${d.photo
-        ? `<img src="${d.photo}" alt="${d.name}" style="width:78px; height:78px; border-radius:14px; object-fit:cover; object-position:center 20%; flex-shrink:0; border:1px solid var(--borderline);">`
-        : `<div class="doc-mono" style="flex-shrink:0;" aria-hidden="true">${d.initials}</div>`
+        ? `<img src="${d.photo}" alt="${escapeHtml(d.name)}" class="doc-modal-photo" width="${d.photoW}" height="${d.photoH}">`
+        : `<div class="doc-mono" style="flex-shrink:0;" aria-hidden="true">${escapeHtml(d.initials)}</div>`
       }
       <div style="min-width:0; flex:1;">
-        <span class="doc-exp" style="display:inline-block; margin-bottom:6px;">${d.expBadge}</span>
-        <h2 style="margin:0; font-family:'Onest', sans-serif; font-size:21px; color:var(--pine);">${d.name}</h2>
-        <div style="font-size:14px; font-weight:600; color:var(--accent);">${d.role}</div>
+        <span class="doc-exp" style="display:inline-block; margin-bottom:6px;">${escapeHtml(d.expBadge)}</span>
+        <h2 class="modal-title" style="margin-bottom:4px;">${escapeHtml(d.name)}</h2>
+        <div class="doc-role">${escapeHtml(d.role)}</div>
       </div>
     </div>
-    <p style="font-size:15px; line-height:1.65; color:var(--muted); margin:0 0 12px;">${d.fullBio}</p>
+    <p class="modal-text">${escapeHtml(d.fullBio)}</p>
     <div class="doc-shifts" style="margin-bottom:18px;">
-      <div><strong>График:</strong> ${d.shifts}</div>
-      <div><strong>Образование и сертификаты:</strong> ${d.certs}</div>
+      <div><strong>График:</strong> ${escapeHtml(d.shifts)}</div>
+      <div><strong>Образование и аккредитация:</strong> ${escapeHtml(d.certs)}</div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:10px;">
-      <button type="button" class="btn btn-primary touch-target" id="modal-doc-book-btn">Записаться к врачу</button>
-      <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target">Позвонить ${CLINIC.phoneMain}</a>
+      <button type="button" class="btn btn-primary touch-target" id="modal-doc-book-btn">Записаться на приём</button>
+      <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target tabular">Позвонить ${CLINIC.phoneMain}</a>
     </div>
   `);
   document.getElementById('modal-doc-book-btn')?.addEventListener('click', () => {
-    openBookingModal(`Приём у врача: ${d.name}`);
+    openBookingModal(d.defaultDirection);
   });
 }
 
@@ -852,8 +955,10 @@ function renderCases() {
   tabsWrap.innerHTML = clinicalCases.map((c, idx) => `
     <button type="button"
       class="tab-btn touch-target ${idx === currentCaseIdx ? 'is-active' : ''}"
+      role="tab"
+      aria-selected="${idx === currentCaseIdx ? 'true' : 'false'}"
       data-case-idx="${idx}">
-      ${c.title.split(' ').slice(0, 3).join(' ')}...
+      ${escapeHtml(c.tabTitle)}
     </button>
   `).join('');
 
@@ -878,22 +983,22 @@ function renderCases() {
 
   if (infoPanel) {
     infoPanel.innerHTML = `
-      <div class="kicker" style="margin-bottom:6px;">Клинический протокол</div>
-      <h3 style="margin:0 0 6px; font-family:'Onest', sans-serif; font-size:21px; font-weight:700; color:var(--pine);">${c.title}</h3>
-      <div style="font-size:13px; font-weight:600; color:var(--accent); margin-bottom:14px;">${c.doctor}</div>
-      <p style="margin:0 0 8px; font-size:14.5px; color:var(--muted);"><strong>Задача:</strong> ${c.goal}</p>
-      <p style="margin:0 0 16px; font-size:14.5px; color:var(--muted);"><strong>Протокол:</strong> ${c.result}</p>
+      <div class="kicker">Клинический протокол</div>
+      <h3 class="case-title">${escapeHtml(c.title)}</h3>
+      <div class="case-doc">${escapeHtml(c.doctor)}</div>
+      <p class="case-text"><strong>Задача:</strong> ${escapeHtml(c.goal)}</p>
+      <p class="case-text"><strong>Протокол:</strong> ${escapeHtml(c.result)}</p>
       <div class="case-meta-3">
-        <div class="case-panel"><span class="trust-k">Срок</span><br><strong style="font-size:13.5px; color:var(--pine);">${c.duration}</strong></div>
-        <div class="case-panel"><span class="trust-k">Документы</span><br><strong style="font-size:13.5px; color:var(--pine);">${c.warranty}</strong></div>
-        <div class="case-panel"><span class="trust-k">Ориентир цен</span><br><strong style="font-size:13.5px; color:var(--pine);">${c.priceTag}</strong></div>
+        <div class="case-panel"><span class="trust-k">Срок</span><br><strong class="case-meta-val">${escapeHtml(c.duration)}</strong></div>
+        <div class="case-panel"><span class="trust-k">Документы</span><br><strong class="case-meta-val">${escapeHtml(c.warranty)}</strong></div>
+        <div class="case-panel"><span class="trust-k">Ориентир цен</span><br><strong class="case-meta-val">${escapeHtml(c.priceTag)}</strong></div>
       </div>
-      <div style="margin-top:16px;">
-        <button type="button" class="btn btn-primary touch-target" id="case-book-btn">Обсудить похожую ситуацию</button>
+      <div>
+        <button type="button" class="btn btn-primary touch-target" id="case-book-btn">Записаться на консультацию</button>
       </div>
     `;
     document.getElementById('case-book-btn')?.addEventListener('click', () => {
-      openBookingModal(c.title);
+      openBookingModal(c.directionKey);
     });
   }
 }
@@ -922,10 +1027,10 @@ function renderFaqs() {
   list.innerHTML = faqs.map((f, i) => `
     <div class="faq-item">
       <button type="button" class="faq-btn" aria-expanded="false" data-faq-btn="${i}">
-        <span>${f.q}</span>
+        <span>${escapeHtml(f.q)}</span>
         <span aria-hidden="true">+</span>
       </button>
-      <div class="faq-ans hidden" id="faq-ans-${i}">${f.a}</div>
+      <div class="faq-ans hidden" id="faq-ans-${i}">${escapeHtml(f.a)}</div>
     </div>
   `).join('');
 
@@ -943,7 +1048,7 @@ function renderFaqs() {
 }
 
 // ==========================================
-// 11. ФОРМЫ ЗАПИСИ И МАСКА ТЕЛЕФОНА +7
+// 11. ФОРМЫ ЗАПИСИ, МАСКА +7 И ОТПРАВКА В /api/lead.php
 // ==========================================
 function formatRuPhone(digits) {
   let d = digits.replace(/\D/g, '');
@@ -973,55 +1078,6 @@ function attachPhoneMask(input) {
   });
 }
 
-function initInlineBooking() {
-  attachPhoneMask(document.getElementById('inline-phone'));
-
-  document.querySelectorAll('.inline-ch-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      inlineChannel = btn.getAttribute('data-ch') || 'call';
-      document.querySelectorAll('.inline-ch-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-    });
-  });
-
-  const form = document.getElementById('inline-booking-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameEl = document.getElementById('inline-name');
-    const phoneEl = document.getElementById('inline-phone');
-    const consentEl = document.getElementById('inline-consent');
-    const noteEl = document.getElementById('inline-note');
-
-    if (!validateBookingFields(nameEl, phoneEl, consentEl, 'inline')) return;
-
-    const handoff = document.getElementById('inline-handoff');
-    form.classList.add('hidden');
-    if (handoff) {
-      handoff.classList.remove('hidden');
-      handoff.innerHTML = buildHandoffHtml({
-        name: nameEl.value.trim(),
-        phone: phoneEl.value.trim(),
-        channel: inlineChannel,
-        note: noteEl?.value.trim() || ''
-      }, () => {
-        handoff.classList.add('hidden');
-        form.classList.remove('hidden');
-        form.reset();
-      });
-      attachHandoffHandlers(handoff, {
-        name: nameEl.value.trim(),
-        phone: phoneEl.value.trim(),
-        channel: inlineChannel,
-        note: noteEl?.value.trim() || ''
-      }, () => {
-        handoff.classList.add('hidden');
-        form.classList.remove('hidden');
-        form.reset();
-      });
-    }
-  });
-}
-
 function validateBookingFields(nameEl, phoneEl, consentEl, prefix) {
   let ok = true;
   const nameErr = document.getElementById(`${prefix}-name-err`);
@@ -1034,7 +1090,7 @@ function validateBookingFields(nameEl, phoneEl, consentEl, prefix) {
   if (!nameValid) ok = false;
 
   const digits = phoneEl ? phoneEl.value.replace(/\D/g, '') : '';
-  const phoneValid = digits.length === 11;
+  const phoneValid = digits.length === 11 && digits.startsWith('7');
   if (phoneEl) phoneEl.classList.toggle('is-invalid', !phoneValid);
   if (phoneErr) phoneErr.classList.toggle('hidden', phoneValid);
   if (!phoneValid) ok = false;
@@ -1046,49 +1102,164 @@ function validateBookingFields(nameEl, phoneEl, consentEl, prefix) {
   return ok;
 }
 
-function buildHandoffHtml(data) {
-  const modeLabel = data.channel === 'email' ? 'Письмо на finstom@yandex.ru' : 'Звонок администратора';
+function showFormStatus(el, kind, messageHtml) {
+  if (!el) return;
+  el.classList.remove('hidden', 'is-error', 'is-success');
+  if (kind) el.classList.add(`is-${kind}`);
+  el.innerHTML = messageHtml;
+}
+
+function clearFormStatus(el) {
+  if (!el) return;
+  el.classList.add('hidden');
+  el.classList.remove('is-error', 'is-success');
+  el.innerHTML = '';
+}
+
+async function submitLeadRequest(payload) {
+  const res = await fetch(LEAD_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  let body = null;
+  try {
+    body = await res.json();
+  } catch (_) {}
+
+  if (!res.ok || !body || body.ok !== true) {
+    const errText = body && typeof body.error === 'string' && body.error
+      ? body.error
+      : `Сервер не принял заявку (код ${res.status}). Пожалуйста, позвоните в регистратуру клиники.`;
+    const err = new Error(errText);
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+function buildHandoffHtml(data, serverResult) {
+  const dirLabel = DIRECTION_OPTIONS[data.direction] || DIRECTION_OPTIONS.consultation;
+  const timeLabel = CALL_TIME_OPTIONS[data.call_time] || CALL_TIME_OPTIONS.any;
+  const leadId = serverResult?.lead_id ? escapeHtml(serverResult.lead_id) : 'принята';
+
   return `
-    <div style="background:var(--accent-soft); border:1px solid var(--borderline); border-radius:16px; padding:22px;">
-      <div class="kicker" style="margin-bottom:6px;">Заявка сформирована</div>
-      <h3 style="margin:0 0 8px; font-family:'Onest', sans-serif; font-size:21px; color:var(--pine);">
-        ${data.name}, данные готовы для связи с клиникой
+    <div class="handoff-box">
+      <div class="kicker" style="margin-bottom:6px;">Заявка № ${leadId} отправлена</div>
+      <h3 class="modal-title" style="margin-bottom:8px;">
+        ${escapeHtml(data.name)}, спасибо! Заявка передана администратору
       </h3>
-      <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
-        На этом демо-макете автоматическая отправка SMS/CRM ещё не подключена. Чтобы зафиксировать время приёма прямо сейчас, позвоните в регистратуру или отправьте готовое письмо администратору.
+      <p class="modal-text" style="margin-bottom:14px;">
+        Администратор «Финской стоматологии» перезвонит вам в рабочее время для согласования точного времени визита.
       </p>
-      <div style="font-size:13.5px; color:var(--ink); background:#fff; border:1px solid var(--borderline); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
-        <div><strong>Телефон:</strong> ${data.phone}</div>
-        <div><strong>Способ:</strong> ${modeLabel}</div>
-        ${data.note ? `<div><strong>Повод:</strong> ${data.note}</div>` : ''}
+      <div class="handoff-summary">
+        <div><strong>Телефон:</strong> <span class="tabular">${escapeHtml(data.phone)}</span></div>
+        <div><strong>Направление:</strong> ${escapeHtml(dirLabel)}</div>
+        <div><strong>Удобное время звонка:</strong> ${escapeHtml(timeLabel)}</div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a href="${CLINIC.phoneMainHref}" class="btn btn-primary touch-target">Позвонить ${CLINIC.phoneMain}</a>
-        <a href="${CLINIC.phoneMobHref}" class="btn btn-secondary touch-target">${CLINIC.phoneMob}</a>
-        <button type="button" class="btn btn-secondary touch-target" data-mailto-btn>Отправить на finstom@yandex.ru</button>
+      <div class="form-actions">
+        <a href="${CLINIC.phoneMainHref}" class="btn btn-primary touch-target tabular">Позвонить ${CLINIC.phoneMain}</a>
         <button type="button" class="btn btn-secondary touch-target" data-ics-btn>В календарь (.ics)</button>
-        <button type="button" class="link-btn" data-reset-form-btn style="margin-left:auto;">Заполнить заново</button>
+        <button type="button" class="link-btn" data-reset-form-btn style="margin-left:auto;">Новая заявка</button>
       </div>
     </div>
   `;
 }
 
 function attachHandoffHandlers(root, data, onReset) {
-  root.querySelector('[data-mailto-btn]')?.addEventListener('click', () => {
-    const subj = encodeURIComponent(`Запись на приём — ${data.name}`);
-    const body = encodeURIComponent(
-      `Здравствуйте!\nПрошу записать на приём в «Финскую стоматологию».\n\nИмя: ${data.name}\nТелефон: ${data.phone}\nПовод: ${data.note || 'консультация'}\n`
-    );
-    window.location.href = `mailto:${CLINIC.email}?subject=${subj}&body=${body}`;
-  });
   root.querySelector('[data-ics-btn]')?.addEventListener('click', () => {
-    downloadCalendarReminder(data.note || 'Консультация в Финской стоматологии');
+    const dirLabel = DIRECTION_OPTIONS[data.direction] || DIRECTION_OPTIONS.consultation;
+    downloadCalendarReminder(dirLabel);
   });
   root.querySelector('[data-reset-form-btn]')?.addEventListener('click', onReset);
 }
 
+function handleLeadFormSubmit(opts) {
+  const { form, nameEl, phoneEl, dirEl, timeEl, hpEl, consentEl, submitBtn, statusEl, handoffEl, prefix, startedAt, onResetExtra } = opts;
+  if (!validateBookingFields(nameEl, phoneEl, consentEl, prefix)) return;
+
+  const payload = {
+    name: nameEl.value.trim(),
+    phone: phoneEl.value.trim(),
+    direction: normalizeDirectionKey(dirEl?.value),
+    call_time: Object.prototype.hasOwnProperty.call(CALL_TIME_OPTIONS, timeEl?.value) ? timeEl.value : 'any',
+    consent: true,
+    consent_version: CONSENT_VERSION,
+    policy_version: POLICY_VERSION,
+    website: hpEl ? hpEl.value : '',
+    fill_ms: Math.max(0, Date.now() - startedAt)
+  };
+
+  const origBtnText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем заявку...';
+  }
+  clearFormStatus(statusEl);
+
+  submitLeadRequest(payload)
+    .then((result) => {
+      form.classList.add('hidden');
+      if (handoffEl) {
+        handoffEl.classList.remove('hidden');
+        handoffEl.innerHTML = buildHandoffHtml(payload, result);
+        attachHandoffHandlers(handoffEl, payload, () => {
+          handoffEl.classList.add('hidden');
+          form.classList.remove('hidden');
+          form.reset();
+          clearFormStatus(statusEl);
+          onResetExtra?.();
+        });
+      }
+      showToast('Заявка отправлена в регистратуру');
+    })
+    .catch((err) => {
+      showFormStatus(
+        statusEl,
+        'error',
+        `<strong>Не удалось отправить заявку онлайн.</strong> ${escapeHtml(err.message)} ` +
+        `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">` +
+        `<a href="${CLINIC.phoneMainHref}" class="btn btn-primary btn-price touch-target tabular">Позвонить ${CLINIC.phoneMain}</a>` +
+        `<a href="${CLINIC.phoneMobHref}" class="btn btn-secondary btn-price touch-target tabular">${CLINIC.phoneMob}</a>` +
+        `</div>`
+      );
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+    });
+}
+
+function initInlineBooking() {
+  attachPhoneMask(document.getElementById('inline-phone'));
+  inlineFormStartedAt = Date.now();
+
+  const form = document.getElementById('inline-booking-form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleLeadFormSubmit({
+      form,
+      nameEl: document.getElementById('inline-name'),
+      phoneEl: document.getElementById('inline-phone'),
+      dirEl: document.getElementById('inline-direction'),
+      timeEl: document.getElementById('inline-time'),
+      hpEl: document.getElementById('inline-website'),
+      consentEl: document.getElementById('inline-consent'),
+      submitBtn: document.getElementById('inline-submit-btn'),
+      statusEl: document.getElementById('inline-status'),
+      handoffEl: document.getElementById('inline-handoff'),
+      prefix: 'inline',
+      startedAt: inlineFormStartedAt,
+      onResetExtra: () => { inlineFormStartedAt = Date.now(); }
+    });
+  });
+}
+
 // ==========================================
-// 12. МОДАЛЬНЫЕ ОКНА (ЗАПИСЬ, РЕКВИЗИТЫ, 152-ФЗ)
+// 12. МОДАЛЬНЫЕ ОКНА (ЗАПИСЬ, 152-ФЗ, 323-ФЗ / ПП 736)
 // ==========================================
 function initModalGuards() {
   const overlay = document.getElementById('modal-overlay');
@@ -1106,7 +1277,7 @@ function initModalGuards() {
     if (e.key === 'Tab' && overlay && !overlay.classList.contains('hidden')) {
       const dialog = document.getElementById('modal-dialog');
       if (!dialog) return;
-      const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -1140,119 +1311,128 @@ window.closeModal = function () {
   }
 };
 
-window.openBookingModal = function (contextText) {
-  modalChannel = 'call';
-  const noteVal = contextText ? contextText : '';
+window.openBookingModal = function (defaultDirection) {
+  const safeDir = normalizeDirectionKey(defaultDirection);
+  let modalFormStartedAt = Date.now();
+
+  const dirOptionsHtml = Object.entries(DIRECTION_OPTIONS).map(([val, label]) =>
+    `<option value="${val}"${val === safeDir ? ' selected' : ''}>${escapeHtml(label)}</option>`
+  ).join('');
+
+  const timeOptionsHtml = Object.entries(CALL_TIME_OPTIONS).map(([val, label]) =>
+    `<option value="${val}">${escapeHtml(label)}</option>`
+  ).join('');
+
   openModal(`
     <div class="kicker" style="margin-bottom:6px;">Запись в «Финскую стоматологию»</div>
-    <h2 style="margin:0 0 8px; font-family:'Onest', sans-serif; font-size:24px; color:var(--pine);">Позвоните или подготовьте заявку</h2>
-    <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">г. Рязань, ул. Дзержинского, д. 59, корп. 3 · Пн–Пт 09:00–20:00, Сб 09:00–15:00</p>
-
-    ${noteVal ? `<div class="ctx-badge" style="margin-bottom:14px;">Повод обращения: <strong>${noteVal}</strong></div>` : ''}
+    <h2 class="modal-title">Обратный звонок администратора</h2>
+    <p class="modal-subtitle">г. Рязань, ул. Дзержинского, д. 59, корп. 3 · Пн–Пт 09:00–20:00, Сб 09:00–15:00</p>
 
     <form id="modal-booking-form" novalidate>
-      <div class="ch-grid" style="margin-bottom:12px;">
-        <button type="button" class="ch-btn modal-ch-btn is-active" data-ch="call">Позвонить мне</button>
-        <button type="button" class="ch-btn modal-ch-btn" data-ch="email">Написать на почту</button>
+      <div class="hp-field" aria-hidden="true">
+        <label for="modal-website">Не заполняйте это поле</label>
+        <input type="text" id="modal-website" name="website" tabindex="-1" autocomplete="off">
       </div>
-      <div class="form-grid-2" style="margin-bottom:12px;">
+
+      <div class="form-grid-2">
         <div>
           <label class="field-lbl" for="modal-name">Ваше имя *</label>
-          <input class="field-inp" id="modal-name" type="text" placeholder="Например, Анна">
-          <div class="field-err hidden" id="modal-name-err">Укажите имя</div>
+          <input class="field-inp" id="modal-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Например, Анна" required>
+          <div class="field-err hidden" id="modal-name-err">Укажите имя (не менее 2 символов)</div>
         </div>
         <div>
           <label class="field-lbl" for="modal-phone">Телефон *</label>
-          <input class="field-inp" id="modal-phone" type="tel" placeholder="+7 (___) ___-__-__">
+          <input class="field-inp" id="modal-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
           <div class="field-err hidden" id="modal-phone-err">Введите номер из 11 цифр</div>
         </div>
+        <div>
+          <label class="field-lbl" for="modal-direction">Направление</label>
+          <select class="field-inp" id="modal-direction" name="direction">${dirOptionsHtml}</select>
+        </div>
+        <div>
+          <label class="field-lbl" for="modal-time">Удобное время звонка</label>
+          <select class="field-inp" id="modal-time" name="call_time">${timeOptionsHtml}</select>
+        </div>
       </div>
-      <div style="margin-bottom:12px;">
-        <label class="field-lbl" for="modal-note">Комментарий</label>
-        <input class="field-inp" id="modal-note" type="text" value="${noteVal.replace(/"/g, '&quot;')}" placeholder="Удобное время или интересующая услуга">
+
+      <div class="consent-row">
+        <input type="checkbox" id="modal-consent" name="consent" required>
+        <div class="consent-text">
+          <label for="modal-consent">Я даю</label>
+          <button type="button" class="link-btn" onclick="openConsentModal()">Согласие на обработку персональных данных</button>
+          <label for="modal-consent">и подтверждаю ознакомление с</label>
+          <button type="button" class="link-btn" onclick="openPrivacyModal()">Политикой обработки ПДн</button>
+          <span>ООО «Гиппократ» (152-ФЗ).</span>
+        </div>
       </div>
-      <label class="consent-lbl" style="margin-bottom:16px;">
-        <input type="checkbox" id="modal-consent">
-        <span>Соглашаюсь с <button type="button" class="link-btn" onclick="openPrivacyModal()">политикой конфиденциальности (152-ФЗ)</button> ООО «Гиппократ».</span>
-      </label>
-      <div class="field-err hidden" id="modal-consent-err" style="margin-bottom:12px;">Подтвердите согласие</div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="submit" class="btn btn-primary touch-target">Подготовить обращение</button>
-        <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target">${CLINIC.phoneMain}</a>
+      <div class="field-err hidden" id="modal-consent-err" style="margin-bottom:12px;">Подтвердите согласие на обработку данных</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary touch-target" id="modal-submit-btn">Жду звонка</button>
+        <a href="${CLINIC.phoneMainHref}" class="btn btn-secondary touch-target tabular">${CLINIC.phoneMain}</a>
       </div>
+      <div id="modal-status" class="form-status hidden" role="status" aria-live="polite"></div>
     </form>
     <div id="modal-handoff" class="hidden" style="margin-top:12px;"></div>
   `);
 
   attachPhoneMask(document.getElementById('modal-phone'));
-  document.querySelectorAll('.modal-ch-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      modalChannel = btn.getAttribute('data-ch') || 'call';
-      document.querySelectorAll('.modal-ch-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-    });
-  });
 
   const mForm = document.getElementById('modal-booking-form');
   mForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const nameEl = document.getElementById('modal-name');
-    const phoneEl = document.getElementById('modal-phone');
-    const consentEl = document.getElementById('modal-consent');
-    const noteEl = document.getElementById('modal-note');
-    if (!validateBookingFields(nameEl, phoneEl, consentEl, 'modal')) return;
-
-    const data = {
-      name: nameEl.value.trim(),
-      phone: phoneEl.value.trim(),
-      channel: modalChannel,
-      note: noteEl?.value.trim() || ''
-    };
-    const mHandoff = document.getElementById('modal-handoff');
-    mForm.classList.add('hidden');
-    if (mHandoff) {
-      mHandoff.classList.remove('hidden');
-      mHandoff.innerHTML = buildHandoffHtml(data);
-      attachHandoffHandlers(mHandoff, data, () => {
-        mHandoff.classList.add('hidden');
-        mForm.classList.remove('hidden');
-      });
-    }
+    handleLeadFormSubmit({
+      form: mForm,
+      nameEl: document.getElementById('modal-name'),
+      phoneEl: document.getElementById('modal-phone'),
+      dirEl: document.getElementById('modal-direction'),
+      timeEl: document.getElementById('modal-time'),
+      hpEl: document.getElementById('modal-website'),
+      consentEl: document.getElementById('modal-consent'),
+      submitBtn: document.getElementById('modal-submit-btn'),
+      statusEl: document.getElementById('modal-status'),
+      handoffEl: document.getElementById('modal-handoff'),
+      prefix: 'modal',
+      startedAt: modalFormStartedAt,
+      onResetExtra: () => { modalFormStartedAt = Date.now(); }
+    });
   });
 };
 
 window.openRequisitesModal = function () {
   openModal(`
     <div class="kicker" style="margin-bottom:6px;">Юридическая информация</div>
-    <h2 style="margin:0 0 14px; font-family:'Onest', sans-serif; font-size:22px; color:var(--pine);">Реквизиты ООО «Гиппократ»</h2>
-    <div style="font-size:14px; line-height:1.68; color:var(--muted); display:flex; flex-direction:column; gap:6px;">
+    <h2 class="modal-title">Реквизиты ООО «Гиппократ»</h2>
+    <div class="modal-list">
       <div><strong>Клиника:</strong> «${CLINIC.brand}» (работаем с ${CLINIC.founded} года)</div>
       <div><strong>Юридический и почтовый адрес:</strong> ${CLINIC.address}</div>
-      <div><strong>ИНН / КПП:</strong> ${CLINIC.inn} / ${CLINIC.kpp}</div>
-      <div><strong>ОГРН:</strong> ${CLINIC.ogrn}</div>
+      <div><strong>ИНН / КПП:</strong> <span class="tabular">${CLINIC.inn} / ${CLINIC.kpp}</span></div>
+      <div><strong>ОГРН:</strong> <span class="tabular">${CLINIC.ogrn}</span></div>
       <div><strong>Лицензия:</strong> ${CLINIC.license}</div>
       <div><strong>Банк:</strong> ${CLINIC.bank}</div>
       <div><strong>Главный врач:</strong> ${CLINIC.chiefDoctor}</div>
       <div><strong>Исполнительный директор:</strong> ${CLINIC.director}</div>
-      <div><strong>Телефоны:</strong> ${CLINIC.phoneMain}, ${CLINIC.phoneMob}, ${CLINIC.phoneSec}</div>
+      <div><strong>Телефоны:</strong> <span class="tabular">${CLINIC.phoneMain}, ${CLINIC.phoneMob}, ${CLINIC.phoneSec}</span></div>
       <div><strong>Электронная почта:</strong> ${CLINIC.email}</div>
     </div>
   `);
 };
 
 window.openLicenseModal = function () {
+  // TODO: добавить актуальный номер реестровой записи ЕРУЛ (Л041-...) и ссылку на PDF-выписку после встречи с директором
   openModal(`
     <div class="kicker" style="margin-bottom:6px;">Министерство здравоохранения Рязанской области</div>
-    <h2 style="margin:0 0 10px; font-family:'Onest', sans-serif; font-size:22px; color:var(--pine);">Лицензия № ЛО-62-01-001639</h2>
-    <p style="margin:0 0 10px; font-size:14px; color:var(--muted);">
+    <h2 class="modal-title">Лицензия № ЛО-62-01-001639</h2>
+    <p class="modal-text">
       Переоформлена приказом Минздрава Рязанской области от 05 октября 2016 г. № 1780, выдана <strong>бессрочно</strong> ООО «Гиппократ» по адресу: 390005, г. Рязань, ул. Дзержинского, д. 59, корпус 3 (нежилое помещение Н2, 1 этаж).
     </p>
-    <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);">
+    <p class="modal-text">
       <strong>Лицензированные виды деятельности:</strong> терапевтическая, хирургическая, ортопедическая, детская стоматология, стоматология общей практики, ортодонтия, рентгенология, сестринское дело, косметология, организация здравоохранения и общественное здоровье, экспертиза качества медицинской помощи.
     </p>
     <div class="license-grid">
-      <a href="./img/license-3.jpg" target="_blank" rel="noopener noreferrer"><img src="./img/license-3.jpg" alt="Лицензия ЛО-62-01-001639 лист 1" class="license-scan"></a>
-      <a href="./img/license-1.jpg" target="_blank" rel="noopener noreferrer"><img src="./img/license-1.jpg" alt="Лицензия ЛО-62-01-001639 оборот" class="license-scan"></a>
-      <a href="./img/license-2.jpg" target="_blank" rel="noopener noreferrer"><img src="./img/license-2.jpg" alt="Приложение №1 к лицензии" class="license-scan"></a>
+      <a href="./img/license-3.webp" target="_blank" rel="noopener noreferrer"><img src="./img/license-3.webp" alt="Лицензия ЛО-62-01-001639 лист 1" class="license-scan" width="1133" height="1611" loading="lazy"></a>
+      <a href="./img/license-1.webp" target="_blank" rel="noopener noreferrer"><img src="./img/license-1.webp" alt="Лицензия ЛО-62-01-001639 оборот" class="license-scan" width="1135" height="1626" loading="lazy"></a>
+      <a href="./img/license-2.webp" target="_blank" rel="noopener noreferrer"><img src="./img/license-2.webp" alt="Приложение №1 к лицензии" class="license-scan" width="1113" height="1613" loading="lazy"></a>
     </div>
   `);
 };
@@ -1260,36 +1440,84 @@ window.openLicenseModal = function () {
 window.openSupervisoryModal = function () {
   openModal(`
     <div class="kicker" style="margin-bottom:6px;">Контролирующие организации</div>
-    <h2 style="margin:0 0 14px; font-family:'Onest', sans-serif; font-size:22px; color:var(--pine);">Надзорные органы Рязанской области</h2>
-    <div style="font-size:14px; line-height:1.65; color:var(--muted); display:flex; flex-direction:column; gap:14px;">
+    <h2 class="modal-title">Надзорные органы Рязанской области</h2>
+    <div class="modal-list">
       <div class="case-panel">
         <strong style="color:var(--pine);">Министерство здравоохранения Рязанской области</strong><br>
         Адрес: 390006, г. Рязань, ул. Свободы, д. 32<br>
-        Телефон: +7 (4912) 27-08-06
+        Телефон: <span class="tabular">+7 (4912) 27-08-06</span><br>
+        Официальный сайт: <a href="https://minzdrav.ryazan.gov.ru/" target="_blank" rel="noopener noreferrer" class="hours-link">minzdrav.ryazan.gov.ru ↗</a>
       </div>
       <div class="case-panel">
         <strong style="color:var(--pine);">Территориальный орган Росздравнадзора по Рязанской области</strong><br>
         Адрес: 390000, г. Рязань, Соборная пл., д. 13<br>
-        Телефон: +7 (4912) 27-25-11
+        Телефон: <span class="tabular">+7 (4912) 27-25-11</span><br>
+        Официальный сайт: <a href="https://62reg.roszdravnadzor.gov.ru/" target="_blank" rel="noopener noreferrer" class="hours-link">62reg.roszdravnadzor.gov.ru ↗</a>
       </div>
       <div class="case-panel">
         <strong style="color:var(--pine);">Управление Роспотребнадзора по Рязанской области</strong><br>
         Адрес: 390035, г. Рязань, ул. Островского, д. 51А<br>
-        Телефон: +7 (4912) 92-98-07
+        Телефон: <span class="tabular">+7 (4912) 92-98-07</span><br>
+        Официальный сайт: <a href="https://62.rospotrebnadzor.ru/" target="_blank" rel="noopener noreferrer" class="hours-link">62.rospotrebnadzor.ru ↗</a>
       </div>
     </div>
   `);
 };
 
-window.openPrivacyModal = function () {
+window.openPatientDocsModal = function () {
+  // TODO: сверить тексты «Правил предоставления платных медуслуг» и «Правил поведения пациентов» с редакцией, утверждённой в ООО «Гиппократ»
   openModal(`
-    <div class="kicker" style="margin-bottom:6px;">152-ФЗ РФ</div>
-    <h2 style="margin:0 0 14px; font-family:'Onest', sans-serif; font-size:22px; color:var(--pine);">Политика обработки персональных данных</h2>
-    <div style="font-size:14px; line-height:1.65; color:var(--muted);">
-      <p>Оператор персональных данных: <strong>${CLINIC.legal}</strong> (ИНН ${CLINIC.inn}, ОГРН ${CLINIC.ogrn}), адрес: ${CLINIC.address}.</p>
-      <p>Персональные данные (имя, номер телефона, повод обращения), указываемые посетителем, используются исключительно для обратной связи и организации записи на стоматологический приём.</p>
-      <p>На данном сайте не подключаются сторонние рекламные трекеры и зарубежные CDN: шрифты и медиафайлы размещены локально в рамках требований 152-ФЗ РФ.</p>
-      <p>По вопросам отзыва согласия или уточнения данных обращайтесь на <a href="mailto:${CLINIC.email}" style="color:var(--accent); font-weight:600;">${CLINIC.email}</a>.</p>
+    <div class="kicker" style="margin-bottom:6px;">Федеральный закон № 323-ФЗ · ПП РФ № 736</div>
+    <h2 class="modal-title">Документы и информация для пациентов</h2>
+    <div class="modal-list">
+      <div class="case-panel">
+        <strong style="color:var(--pine);">Официальные государственные порталы</strong><br>
+        Рубрикатор клинических рекомендаций Минздрава РФ: <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" class="hours-link">cr.minzdrav.gov.ru ↗</a><br>
+        Официальный интернет-портал правовой информации: <a href="https://pravo.gov.ru/" target="_blank" rel="noopener noreferrer" class="hours-link">pravo.gov.ru ↗</a>
+      </div>
+      <div class="case-panel">
+        <strong style="color:var(--pine);">Правила предоставления платных медицинских услуг (ПП РФ № 736)</strong><br>
+        Платные медицинские услуги оказываются ООО «Гиппократ» в соответствии с Постановлением Правительства РФ от 11.05.2023 № 736 на основании письменного договора, информированного добровольного согласия пациента на медицинское вмешательство и согласованного плана лечения с указанием объёма и стоимости этапов. До заключения договора пациент уведомляется о бесплатном получении медицинской помощи в рамках программы государственных гарантий в медицинских организациях, участвующих в системе ОМС (ООО «Гиппократ» в системе ОМС не участвует).
+      </div>
+      <div class="case-panel">
+        <strong style="color:var(--pine);">Правила поведения пациентов в клинике</strong><br>
+        1. Первичный приём и оформление карты проводятся при предъявлении документа, удостоверяющего личность (паспорт, для детей — свидетельство о рождении и паспорт законного представителя).<br>
+        2. При невозможности прийти на приём просьба заранее предупредить регистратуру по телефону +7 (4912) 27-62-27.<br>
+        3. Пациентам следует соблюдать санитарно-гигиенический режим, уважительно относиться к медицинскому персоналу и другим посетителям, а также выполнять врачебные рекомендации после вмешательства.
+      </div>
+    </div>
+  `);
+};
+
+window.openConsentModal = function () {
+  openModal(`
+    <div class="kicker" style="margin-bottom:6px;">Ст. 9 Федерального закона № 152-ФЗ · ${CONSENT_VERSION}</div>
+    <h2 class="modal-title">Согласие на обработку персональных данных</h2>
+    <div class="modal-list">
+      <p class="modal-text" style="margin:0;">
+        Оставляя заявку на сайте клиники «Финская стоматология», пользователь свободно, своей волей и в своём интересе даёт конкретное, информированное и сознательное согласие оператору <strong>${CLINIC.legal}</strong> (ИНН ${CLINIC.inn}, ОГРН ${CLINIC.ogrn}, адрес: ${CLINIC.address}) на обработку следующих персональных данных:
+      </p>
+      <div><strong>1. Перечень данных:</strong> имя и контактный номер телефона (а также выбранные в форме нейтральное направление обращения и удобное время звонка). Сведения о состоянии здоровья (ст. 10 152-ФЗ) на сайте не запрашиваются и не обрабатываются.</div>
+      <div><strong>2. Цель обработки:</strong> осуществление обратного звонка администратора регистратуры для согласования даты и времени записи на приём в клинику.</div>
+      <div><strong>3. Способы обработки:</strong> сбор, запись, систематизация, хранение, передача в почтовый ящик регистратуры клиники, использование, удаление/уничтожение с использованием средств автоматизации и без них.</div>
+      <div><strong>4. Срок действия согласия:</strong> 1 (один) год с момента отправки заявки либо до момента отзыва согласия субъектом персональных данных — в зависимости от того, что наступит раньше.</div>
+      <div><strong>5. Порядок отзыва:</strong> согласие может быть отозвано в любой момент путём направления письменного заявления на адрес ${CLINIC.address} или по электронной почте <a href="mailto:${CLINIC.email}" class="hours-link">${CLINIC.email}</a> с темой «Отзыв согласия на обработку ПДн».</div>
+    </div>
+  `);
+};
+
+window.openPrivacyModal = function () {
+  // TODO: при финальной публикации на домене finstom.ru сверить редакцию Политики ПДн с директором ООО «Гиппократ»
+  openModal(`
+    <div class="kicker" style="margin-bottom:6px;">152-ФЗ РФ · ${POLICY_VERSION}</div>
+    <h2 class="modal-title">Политика обработки персональных данных</h2>
+    <div class="modal-list">
+      <div><strong>1. Оператор:</strong> ${CLINIC.legal} (ИНН ${CLINIC.inn}, КПП ${CLINIC.kpp}, ОГРН ${CLINIC.ogrn}), место нахождения: ${CLINIC.address}, email: <a href="mailto:${CLINIC.email}" class="hours-link">${CLINIC.email}</a>.</div>
+      <div><strong>2. Правовые основания:</strong> Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных», ст. 9 (согласие субъекта ПДн) и Федеральный закон № 323-ФЗ.</div>
+      <div><strong>3. Состав и цели обработки:</strong> на сайте собираются исключительно имя и номер телефона (вместе с нейтральным выбором направления и удобного времени звонка) с единственной целью — обратный звонок для записи на приём. Специальные категории ПДн и сведения о состоянии здоровья (ст. 10 152-ФЗ) через сайт не собираются.</div>
+      <div><strong>4. Локализация и отсутствие сторонних трекеров:</strong> шрифты, изображения и скрипты размещены локально на российском сервере. На сайте отсутствуют сторонние рекламные трекеры, счётчики и зарубежные CDN.</div>
+      <div><strong>5. Сроки и защита:</strong> факт предоставления согласия фиксируется в журнале сервера (дата/время, IP-адрес, версия согласия и политики). Доступ к заявкам и журналу ограничен. По достижении цели записи либо по истечении срока хранения (1 год) и при отзыве согласия данные уничтожаются.</div>
+      <div><strong>6. Права субъекта ПДн:</strong> пользователь вправе запросить уточнение, блокирование или удаление своих данных, обратившись на <a href="mailto:${CLINIC.email}" class="hours-link">${CLINIC.email}</a> или по адресу ${CLINIC.address}.</div>
     </div>
   `);
 };
@@ -1297,11 +1525,11 @@ window.openPrivacyModal = function () {
 window.openTaxInfoModal = function () {
   openModal(`
     <div class="kicker" style="margin-bottom:6px;">Ст. 219 НК РФ</div>
-    <h2 style="margin:0 0 14px; font-family:'Onest', sans-serif; font-size:22px; color:var(--pine);">Как получить вычет 13% за лечение</h2>
-    <div style="font-size:14.5px; line-height:1.65; color:var(--muted);">
-      <p><strong>1. Сохраните чеки и договор.</strong> При оплате лечения в «Финской стоматологии» вы получаете договор и кассовый чек.</p>
-      <p><strong>2. Запросите справку для ФНС.</strong> Администратор подготовит справку об оплате медицинских услуг: по <strong>коду 01</strong> (обычное лечение, лимит 150 000 ₽ в год) или по <strong>коду 02</strong> (дорогостоящее лечение — имплантация и ряд ортопедических работ, без ограничения суммы).</p>
-      <p><strong>3. Подайте документы.</strong> Отправьте справку в налоговую через личный кабинет ФНС России и получите возврат 13% уплаченного НДФЛ.</p>
+    <h2 class="modal-title">Как получить вычет 13% за лечение</h2>
+    <div class="modal-list">
+      <p class="modal-text" style="margin:0;"><strong>1. Сохраните чеки и договор.</strong> При оплате лечения в «Финской стоматологии» вы получаете договор и кассовый чек.</p>
+      <p class="modal-text" style="margin:0;"><strong>2. Запросите справку для ФНС.</strong> Администратор подготовит справку об оплате медицинских услуг: по <strong>коду 01</strong> (обычное лечение, лимит 150 000 ₽ в год) или по <strong>коду 02</strong> (дорогостоящее лечение — имплантация и ряд ортопедических работ, без ограничения суммы).</p>
+      <p class="modal-text" style="margin:0;"><strong>3. Подайте документы.</strong> Отправьте справку в налоговую через личный кабинет ФНС России и получите возврат 13% уплаченного НДФЛ.</p>
     </div>
   `);
 };
@@ -1355,11 +1583,13 @@ function downloadCalendarReminder(title) {
   ].join('\r\n');
 
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = blobUrl;
   a.download = 'finskaya-stomatology-ryazan.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   showToast('Напоминание (.ics) скачано');
 }
