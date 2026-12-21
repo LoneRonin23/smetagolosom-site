@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /finstom/
-Disallow: /stoma.html
+Allow: /
+
+Sitemap: https://ordinator-med.ru/sitemap.xml
