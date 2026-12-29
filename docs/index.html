@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#145344">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23145344'/%3E%3Cpath d='M10 19l5 5 11-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<title>Документация и API v1 — Ординатор · ВКК</title>
+<meta name="description" content="Официальная документация «Ординатор · ВКК» v3.0: функциональные характеристики, установка в закрытом контуре Astra Linux / РЕД ОС, эксплуатация, техподдержка и REST API v1 для МИС и СЭМД.">
+<style>
+:root {
+  --green: #145344;
+  --green-dark: #0e3d32;
+  --mint: #e8f3ed;
+  --mint-light: #f1f7f3;
+  --bg: #f3f5f2;
+  --white: #ffffff;
+  --text: #172923;
+  --muted: #5b6d65;
+  --border: #dae3dd;
+  --radius: 20px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(243, 245, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--green); text-decoration: none; }
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+  padding: 40px 0 80px;
+}
+.hero {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 78ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+}
+.btn:hover { text-decoration: none; border-color: var(--green); }
+.btn-primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--green-dark); }
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.toc {
+  position: sticky;
+  top: 90px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+.toc-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.toc a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+.toc a:hover { background: var(--mint-light); color: var(--green); text-decoration: none; }
+.doc-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 34px;
+  margin-bottom: 22px;
+}
+.doc-card h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.doc-card h3 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+}
+.doc-card p, .doc-card li {
+  font-size: 15px;
+  color: #243831;
+}
+.doc-card ul, .doc-card ol {
+  padding-left: 20px;
+  margin: 10px 0 14px;
+}
+.doc-card li { margin-bottom: 6px; }
+pre {
+  background: #10241e;
+  color: #e6f2ec;
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--mint-light);
+}
+.notice {
+  background: var(--mint);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 20px;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; }
+  .hero, .doc-card { padding: 22px 20px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">
+      <svg width="26" height="26" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#145344"/>
+        <path d="M10 19l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Ординатор · ВКК</span>
+    </a>
+    <nav class="nav-links" aria-label="Навигация">
+      <a href="#functional">Функции</a>
+      <a href="#install">Установка</a>
+      <a href="#operations">Эксплуатация</a>
+      <a href="#api">REST API v1</a>
+      <a href="../">На главную</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Официальная документация · Версия 3.0-RC1</div>
+    <h1>Документация ПО, развёртывание и интеграция с МИС</h1>
+    <p class="lead">
+      Открытый комплект технической и эксплуатационной документации программного комплекса
+      «Ординатор · ВКК» для служб внутреннего контроля качества (Приказ Минздрава РФ № 785н),
+      ИТ-отделов медорганизаций, вендоров МИС и экспертной оценки.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="./openapi_v1.yaml" download>Скачать OpenAPI 3.1 (YAML)</a>
+      <a class="btn" href="#install">Инструкция Astra Linux / РЕД ОС</a>
+      <a class="btn" href="../">Вернуться на ordinator-med.ru</a>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Содержание">
+      <div class="toc-title">Содержание</div>
+      <a href="#functional">1. Функциональные характеристики</a>
+      <a href="#install">2. Установка и развёртывание</a>
+      <a href="#operations">3. Эксплуатация и поддержка</a>
+      <a href="#api">4. Интеграция с МИС (API v1)</a>
+      <a href="#compliance">5. Безопасность и 152-ФЗ</a>
+    </aside>
+
+    <div>
+      <article id="functional" class="doc-card">
+        <h2>1. Описание функциональных характеристик ПО</h2>
+        <p>
+          <strong>«Ординатор · ВКК»</strong> (версия 3.0-RC1) — автономный программный комплекс
+          для контроля полноты медицинской документации, структурной предпроверки СЭМД (HL7 CDA R2 XML)
+          до отправки в РЭМД ЕГИСЗ, сверки оказанных услуг с картой и аудита обращений пациентов.
+        </p>
+        <h3>Ключевые возможности</h3>
+        <ul>
+          <li><strong>152-ФЗ обезличивание до ИИ:</strong> детерминированная очистка ФИО, телефонов, СНИЛС, полисов ОМС, паспортов, дат рождения, адресов и полное удаление блока <code>recordTarget</code> из XML-документов СЭМД до вызова локальной модели.</li>
+          <li><strong>Мультипрофильный контроль ВКК (Приказ № 785н):</strong> подключаемые профили стоматологии (форма № 043/у, 13 критериев) и амбулаторного приёма (форма № 025/у, 10 критериев) с обязательной проверкой буквальных цитат по тексту карты.</li>
+          <li><strong>Предпроверка СЭМД (РЭМД ЕГИСЗ):</strong> проверка <code>templateId</code>, <code>code</code>, <code>effectiveTime</code>, <code>recordTarget</code>, <code>author</code>, <code>custodian</code>, <code>legalAuthenticator</code> (УКЭП), <code>structuredBody</code> и кодов МКБ-10 с защитой от XXE.</li>
+          <li><strong>Интеграционный REST API v1:</strong> машиночитаемая спецификация OpenAPI 3.1 для встраивания в МИС (<code>1Denta</code>, <code>IDENT</code>, <code>DentalPRO</code>, <code>Инфоклиника</code>, <code>Медиалог</code>, <code>БАРС</code>).</li>
+          <li><strong>Неизменяемый журнал проверок:</strong> append-only JSONL с криптографической хэш-цепочкой SHA-256 без персональных данных.</li>
+          <li><strong>Клинические и коммерческие модули:</strong> голосовой ввод карты (офлайн <code>faster-whisper</code>), сверка карты и чека/наряда, план лечения с памяткой пациенту, пакетный аудит звонков администраторов.</li>
+        </ul>
+        <div class="notice">
+          <strong>Правовое ограничение:</strong> система предназначена исключительно для контроля полноты медицинской документации и качества сервиса, не является медицинским изделием и не заменяет клиническое решение врача.
+        </div>
+      </article>
+
+      <article id="install" class="doc-card">
+        <h2>2. Инструкция по установке и развёртыванию</h2>
+        <h3>Поддерживаемые ОС и минимальные требования</h3>
+        <table>
+          <thead>
+            <tr><th>Компонент</th><th>Спецификация</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Операционные системы</td><td>Astra Linux SE 1.7/1.8 (<code>apt-get</code>), РЕД ОС 8 (<code>dnf</code>), Ubuntu 24.04 LTS, Windows 11</td></tr>
+            <tr><td>Процессор и ОЗУ</td><td>x86_64 CPU от 8 потоков (AVX2), от 16 ГБ ОЗУ, от 20 ГБ на диске</td></tr>
+            <tr><td>GPU (опционально)</td><td>CUDA-совместимая карта от 8 ГБ VRAM для ускоренного пакетного режима</td></tr>
+            <tr><td>Интернет в проде</td><td>Не требуется (поддерживается полностью изолированный контур <code>air-gapped</code>)</td></tr>
+          </tbody>
+        </table>
+        <h3>Установка в закрытом контуре (Astra Linux SE / РЕД ОС 8)</h3>
+        <ol>
+          <li>Поместите дистрибутив, офлайн-пакеты Python (<code>wheelhouse/</code>), <code>SHA256SUMS.txt</code>, бинарник <code>llama-server</code> (в <code>/usr/local/bin/llama-server</code>) и веса модели <code>.gguf</code> (в <code>/opt/ordinator/models/</code>) на целевой сервер.</li>
+          <li>Выполните установку:
+            <pre>sudo bash deploy/gov-linux/install_gov.sh --offline --prefix /opt/ordinator
+sudo systemctl enable --now ordinator-llm ordinator-api</pre>
+          </li>
+          <li>Проверьте состояние и контрольную сумму модели:
+            <pre>curl http://127.0.0.1:8780/api/v1/health</pre>
+          </li>
+        </ol>
+        <p>При каждом запуске служба <code>ordinator-api.service</code> выполняет <code>verify_integrity.sh</code> (<code>ExecStartPre</code>) и блокирует старт при любом расхождении <code>SHA256SUMS.txt</code>.</p>
+      </article>
+
+      <article id="operations" class="doc-card">
+        <h2>3. Эксплуатация и техническая поддержка</h2>
+        <ul>
+          <li><strong>Аутентификация МИС:</strong> при включённой переменной <code>ORDINATOR_PILOT_KEYS</code> все прикладные маршруты требуют заголовок <code>X-Pilot-Key</code> или <code>Authorization: Bearer &lt;key&gt;</code>.</li>
+          <li><strong>Контроль целостности журнала ВКК:</strong> запрос <code>GET /api/v1/audit-log?verify=1</code> пересчитывает всю SHA-256 хэш-цепочку и возвращает <code>"valid": true</code>.</li>
+          <li><strong>Обновление:</strong> замена релиза с предварительной сверкой <code>SHA256SUMS.txt</code>; пользовательские данные в <code>/var/lib/ordinator</code> не удаляются.</li>
+          <li><strong>Техническая поддержка:</strong> e-mail <a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a>, Telegram <code>@mynameronin</code>. Реакция на критический инцидент — до 4 часов (Пн–Пт 09:00–18:00 МСК).</li>
+          <li><strong>Коммерческие условия:</strong> пилотный доступ — 7 дней бесплатно; промышленное использование — от 20 000 ₽/мес за клинику (для сетей, МИС и госсектора — индивидуальные OEM/корпоративные лицензии).</li>
+        </ul>
+      </article>
+
+      <article id="api" class="doc-card">
+        <h2>4. Интеграция с МИС и РЭМД ЕГИСЗ (REST API v1)</h2>
+        <table>
+          <thead>
+            <tr><th>Метод</th><th>Путь</th><th>Назначение</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td><code>/api/v1/health</code></td><td>Статус сервиса, версии профилей и SHA-256 активной модели</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/v1/openapi.yaml</code></td><td>Машиночитаемая спецификация OpenAPI 3.1</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/v1/profiles</code></td><td>Каталог профилей ВКК (<code>dental_043u</code>, <code>ambulatory_025u</code>)</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/v1/vkk/check</code></td><td>Проверка карты с серверным 152-ФЗ обезличиванием и записью в аудит-лог</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/v1/semd/preflight</code></td><td>Предпроверка СЭМД (CDA R2 XML) до подписи УКЭП и отправки в РЭМД</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/v1/audit-log?verify=1</code></td><td>Выгрузка обезличенного журнала проверок и проверка хэш-цепочки</td></tr>
+          </tbody>
+        </table>
+        <h3>Пример вызова <code>POST /api/v1/vkk/check</code></h3>
+        <pre>curl -sS -X POST http://127.0.0.1:8780/api/v1/vkk/check \
+  -H "Content-Type: application/json" \
+  -H "X-Pilot-Key: YOUR_KEY" \
+  -d '{
+    "profile_id": "dental_043u",
+    "request_id": "mis-2026-0001",
+    "text": "Жалобы: ночная боль в зубе 46. Диагноз: K04.0. Анестезия не проводилась."
+  }'</pre>
+        <h3>Пример предпроверки СЭМД <code>POST /api/v1/semd/preflight</code></h3>
+        <pre>curl -sS -X POST http://127.0.0.1:8780/api/v1/semd/preflight \
+  -H "Content-Type: application/json" \
+  -H "X-Pilot-Key: YOUR_KEY" \
+  -d '{
+    "xml": "&lt;ClinicalDocument xmlns=\"urn:hl7-org:v3\"&gt;...&lt;/ClinicalDocument&gt;",
+    "skip_llm": false
+  }'</pre>
+      </article>
+
+      <article id="compliance" class="doc-card">
+        <h2>5. Технологическая независимость и 152-ФЗ</h2>
+        <ul>
+          <li><strong>0 зарубежных облачных API:</strong> вся обработка текста, речи и XML выполняется внутри контура организации.</li>
+          <li><strong>0 внешних CDN:</strong> шрифты и скрипты веб-интерфейса встроены локально.</li>
+          <li><strong>Лицензионно чистая база:</strong> <code>Qwen3-1.7B</code> (Apache 2.0) + собственные дообученные локальные LoRA-адаптеры и детерминированный Python-харнес.</li>
+          <li><strong>Воспроизводимость и аудит:</strong> каждая проверка фиксирует <code>profile_version</code>, <code>model_sha256</code>, <code>guardrails_version</code> и <code>doc_sha256</code> без сохранения персональных данных.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2026 «Ординатор · ВКК» · <a href="../">ordinator-med.ru</a> · <a href="mailto:lone.ronin@vk.com">lone.ronin@vk.com</a>
+  </footer>
+</main>
+</body>
+</html>

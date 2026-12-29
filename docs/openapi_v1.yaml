@@ -1,0 +1,174 @@
+openapi: 3.1.0
+info:
+  title: Ординатор · ВКК — Integration API v1
+  version: 1.0.0
+  description: |
+    Локальный машинный REST API для интеграции с МИС (1Denta, IDENT, Инфоклиника, БАРС, КМИС)
+    и службами внутреннего контроля качества (Приказ Минздрава РФ № 785н).
+    Все входящие тексты обезличиваются на сервере до передачи в LLM (152-ФЗ).
+    Журнал проверок (audit-log) ведётся в формате append-only hash-chain без ПДн.
+servers:
+  - url: http://127.0.0.1:8780
+    description: Локальный контур клиники / защищённый туннель
+components:
+  securitySchemes:
+    PilotKeyHeader:
+      type: apiKey
+      in: header
+      name: X-Pilot-Key
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    SemdPreflightRequest:
+      type: object
+      required: [xml]
+      properties:
+        xml:
+          type: string
+          description: XML-документ СЭМД (HL7 CDA R2). Блок recordTarget с ПДн вырезается на сервере до LLM.
+        profile_id:
+          type: string
+          enum: [dental_043u, ambulatory_025u]
+          description: Необязательный профиль ВКК (если не указан — определяется автоматически).
+        request_id:
+          type: string
+        skip_llm:
+          type: boolean
+          default: false
+          description: Если true — выполняется только структурная предпроверка XML без вызова LLM.
+    VkkCheckRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Текст медицинской карты (допускается сырой — обезличивается на сервере до LLM).
+        profile_id:
+          type: string
+          enum: [dental_043u, ambulatory_025u]
+          default: dental_043u
+          description: Идентификатор профиля ВКК (стоматология 043/у или амбулаторный приём 025/у).
+        request_id:
+          type: string
+          description: Необязательный внешний идентификатор запроса для трассировки в МИС.
+    VkkCheckResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+        api_version: { type: string }
+        request_id: { type: string }
+        clinic_id: { type: string }
+        profile_id: { type: string }
+        profile_version: { type: string }
+        model_id: { type: string }
+        model_sha256: { type: string }
+        guardrails_version: { type: string }
+        doc_sha256: { type: string }
+        pii_scrubbed: { type: boolean }
+        pii_types_masked:
+          type: array
+          items: { type: string }
+        review_priority:
+          type: string
+          enum: [low, medium, high]
+        score_pct: { type: number }
+        remd_ready: { type: boolean }
+        ok_count: { type: integer }
+        warn_count: { type: integer }
+        miss_count: { type: integer }
+        na_count: { type: integer }
+        items:
+          type: array
+          items: { type: object }
+        audit_event_id: { type: string }
+        audit_entry_hash: { type: string }
+        notice: { type: string }
+paths:
+  /api/v1/health:
+    get:
+      summary: Состояние сервиса, версий профилей и SHA-256 активной модели
+      responses:
+        "200":
+          description: Сервис доступен
+  /api/v1/openapi.yaml:
+    get:
+      summary: Машиночитаемая спецификация OpenAPI 3.1
+      responses:
+        "200":
+          description: YAML-спецификация
+  /api/v1/profiles:
+    get:
+      summary: Каталог профилей ВКК и перечень критериев
+      security:
+        - PilotKeyHeader: []
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Список профилей
+        "401":
+          description: Требуется ключ доступа пилота
+  /api/v1/vkk/check:
+    post:
+      summary: Проверка медицинской карты с серверным обезличиванием 152-ФЗ и записью в аудит-лог
+      security:
+        - PilotKeyHeader: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VkkCheckRequest"
+      responses:
+        "200":
+          description: Результат проверки ВКК
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VkkCheckResponse"
+        "400":
+          description: Некорректный запрос или неизвестный profile_id
+        "401":
+          description: Требуется ключ доступа пилота
+  /api/v1/semd/preflight:
+    post:
+      summary: Предпроверка СЭМД (CDA R2 XML) до подписи УКЭП и отправки в РЭМД ЕГИСЗ
+      security:
+        - PilotKeyHeader: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SemdPreflightRequest"
+      responses:
+        "200":
+          description: Результат структурной и ВКК-предпроверки СЭМД
+        "400":
+          description: Некорректный XML, XXE или неизвестный profile_id
+        "401":
+          description: Требуется ключ доступа пилота
+  /api/v1/audit-log:
+    get:
+      summary: Выгрузка обезличенного hash-chain журнала проверок ВКК
+      security:
+        - PilotKeyHeader: []
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+        - in: query
+          name: profile_id
+          schema: { type: string }
+        - in: query
+          name: verify
+          schema: { type: boolean, default: false }
+          description: При true/1 дополнительно проверяется целостность SHA-256 цепочки.
+      responses:
+        "200":
+          description: Записи журнала и опциональный статус цепочки
+        "401":
+          description: Требуется ключ доступа пилота
