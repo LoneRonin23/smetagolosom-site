@@ -57,7 +57,17 @@ body {
   font-family: "Onest", -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   line-height: 1.6;
+  caret-color: var(--green);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--green-deep);
+}
+
+a[style*="underline"] {
+  text-underline-offset: 0.22em;
 }
 
 a {
@@ -88,21 +98,12 @@ summary:focus-visible {
 }
 
 .section {
-  padding: 105px 0;
-}
-
-.eyebrow {
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-weight: 700;
-  margin-bottom: 18px;
+  padding: 96px 0;
 }
 
 h1, h2, h3 {
-  line-height: 1.12;
-  letter-spacing: -.045em;
+  line-height: 1.13;
+  letter-spacing: -.028em;
 }
 
 h1 {
@@ -199,19 +200,18 @@ p {
 }
 
 .logo-mark {
-  width: 37px;
-  height: 37px;
-  display: grid;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
   place-items: center;
-  border-radius: 11px;
-  background: var(--green);
-  color: white;
+  color: var(--green);
   flex-shrink: 0;
 }
 
 .logo-mark svg {
-  width: 25px;
-  height: 25px;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 header {
@@ -273,22 +273,13 @@ html, body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr .95fr;
   align-items: center;
-  gap: 65px;
+  gap: 48px;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--mint);
-  color: var(--green);
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 50px;
-  margin-bottom: 18px;
+.hero-grid > * {
+  min-width: 0;
 }
 
 .dot {
@@ -347,9 +338,8 @@ html, body {
 }
 
 .window-header .logo-mark {
-  width: 29px;
-  height: 29px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
 }
 
 .local-status {
@@ -431,8 +421,8 @@ html, body {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  font-size: 11px;
-  padding: 4px 9px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 7px;
   background: var(--mint);
   color: var(--green);
@@ -465,7 +455,7 @@ html, body {
 
 .field-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-bottom: 4px;
 }
@@ -502,7 +492,7 @@ html, body {
 
 .demo-caption {
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 14px;
   color: var(--muted);
 }
@@ -545,44 +535,50 @@ html, body {
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
-  margin-top: 48px;
+  margin-top: 44px;
 }
 
 .feature-card {
   background: white;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  padding: 32px;
-  transition: .25s;
+  padding: 28px 30px;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow);
   border-color: #c3d7cc;
 }
 
+.feature-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
 .feature-icon {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   color: var(--green);
-  background: var(--mint);
-  margin-bottom: 26px;
+  flex-shrink: 0;
 }
 
 .feature-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
 }
 
 .feature-card h3 {
-  font-size: 21px;
-  margin-bottom: 12px;
+  font-size: 20px;
+  margin-bottom: 0;
 }
 
 .feature-card p {
@@ -796,7 +792,8 @@ input[type="range"] {
   font-size: clamp(54px,6vw,83px);
   font-weight: 650;
   line-height: 1.1;
-  letter-spacing: -3px;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
   margin-top: 17px;
 }
 
@@ -827,13 +824,15 @@ input[type="range"] {
   font-size: 17px;
   text-align: right;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .calc-net {
   font-size: 35px;
-  letter-spacing: -1px;
+  letter-spacing: -.025em;
   font-weight: 650;
   color: #b9f9cd;
+  font-variant-numeric: tabular-nums;
   margin: 5px 0 8px;
 }
 
@@ -853,7 +852,7 @@ input[type="range"] {
 
 .calc-kpi span {
   display: block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: #c6ddd3;
   margin-bottom: 4px;
 }
@@ -882,7 +881,7 @@ input[type="range"] {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -891,8 +890,8 @@ input[type="range"] {
   background: white;
   color: var(--green);
   border-radius: 7px;
-  padding: 3px 9px;
-  font-size: 11.5px;
+  padding: 4px 10px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -907,8 +906,9 @@ input[type="range"] {
 }
 
 .flow-step {
-  font-size: 11.5px;
-  padding: 4px 8px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 9px;
   border-radius: 7px;
   background: white;
   border: 1px solid var(--border);
@@ -950,20 +950,23 @@ input[type="range"] {
 .role-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   margin-bottom: 14px;
 }
 
-.role-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--mint);
+.role-icon {
+  width: 22px;
+  height: 22px;
   color: var(--green);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+
+.role-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .role-card ul {
@@ -993,6 +996,7 @@ input[type="range"] {
   background: white;
   border: 1px solid var(--border);
   border-radius: 20px;
+  padding: 12px 16px;
   overflow: hidden;
   box-shadow: 0 12px 34px rgba(20, 83, 68, .05);
 }
@@ -1006,7 +1010,7 @@ input[type="range"] {
 .deploy-table th,
 .deploy-table td {
   text-align: left;
-  padding: 16px 22px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1021,6 +1025,14 @@ input[type="range"] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .04em;
+}
+
+.deploy-table th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.deploy-table th:last-child {
+  border-radius: 0 10px 10px 0;
 }
 
 /* LIGHTBOX & TECH DETAILS */
@@ -1043,7 +1055,7 @@ input[type="range"] {
   right: 12px;
   background: rgba(9, 44, 36, .84);
   color: white;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px;
@@ -1379,10 +1391,6 @@ details p {
   align-items: center;
 }
 
-.contact-box .eyebrow {
-  color: #a5e5c7;
-}
-
 .contact-box p {
   color: #c4ded2;
   margin-top: 20px;
@@ -1535,7 +1543,7 @@ footer {
 
 .audit-quote {
   display: block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 3px;
 }
@@ -1796,10 +1804,6 @@ footer {
     width: 100%;
   }
 
-  .pill {
-    font-size: 12px;
-  }
-
   .product-window {
     padding: 15px;
     border-radius: 18px;
@@ -1929,10 +1933,23 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wave span {
+    animation: none;
+  }
+
+  .button:hover,
+  .feature-card:hover,
+  .screen-card:hover {
+    transform: none;
+  }
+
+  .reveal {
+    transition: opacity .15s ease;
+    transform: none;
   }
 }
 </style>
@@ -1943,12 +1960,11 @@ footer {
 <header>
   <div class="container nav">
     <a href="#home" class="logo">
-      <span class="logo-mark">
-        <svg viewBox="0 0 32 32" fill="none"
-             stroke="currentColor" stroke-width="2.5"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M26 14a11 11 0 1 1-5-8"/>
-          <path d="m11 15 5 5L28 7"/>
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="currentColor"/>
+          <path d="M26.5 16.5a9.5 9.5 0 1 1-4.3-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m13.5 17.5 4.2 4.2L28 11.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span>
       Ординатор
@@ -1980,11 +1996,6 @@ footer {
   <div class="container hero-grid">
 
     <div>
-      <div class="pill">
-        <span class="dot"></span>
-        ИИ-ассистент для стоматологических клиник
-      </div>
-
       <h1>
         Врач лечит.<br>
         <span class="accent">
@@ -1993,7 +2004,7 @@ footer {
       </h1>
 
       <p class="hero-description">
-        «Ординатор» превращает речь стоматолога в&nbsp;черновик медицинской
+        ИИ-ассистент для стоматологических клиник: превращает речь стоматолога в&nbsp;черновик медицинской
         записи, проверяет полноту документации по&nbsp;13 критериям и&nbsp;помогает
         сформировать наряд по&nbsp;прайсу клиники.
       </p>
@@ -2015,7 +2026,13 @@ footer {
     <div class="product-window">
       <div class="window-header">
         <div class="logo">
-          <span class="logo-mark">✓</span>
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="10" fill="currentColor"/>
+              <path d="M26.5 16.5a9.5 9.5 0 1 1-4.3-7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m13.5 17.5 4.2 4.2L28 11.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
           Ординатор
         </div>
         <div class="local-status">
@@ -2117,8 +2134,6 @@ footer {
 <section class="section" id="features">
   <div class="container reveal">
 
-    <div class="eyebrow">Возможности</div>
-
     <h2>
       Приём закончился.<br>
       <span class="accent">Работа врача — нет.</span>
@@ -2133,15 +2148,17 @@ footer {
     <div class="feature-grid">
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round">
-            <rect x="9" y="2" width="6" height="12" rx="3"/>
-            <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
+            </svg>
+          </span>
+          <h3>Голосовое оформление</h3>
         </div>
-        <h3>Голосовое оформление</h3>
         <p>
           Продиктуйте результаты приёма привычным
           медицинским языком. Программа подготовит
@@ -2150,15 +2167,17 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="3" width="14" height="18" rx="2"/>
-            <path d="m8 10 3 3 5-5M8 17h8"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="3" width="14" height="18" rx="2"/>
+              <path d="m8 10 3 3 5-5M8 17h8"/>
+            </svg>
+          </span>
+          <h3>Проверка документации</h3>
         </div>
-        <h3>Проверка документации</h3>
         <p>
           Берёт на себя предварительную проверку по
           13 критериям и выделяет сведения,
@@ -2167,14 +2186,16 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round">
-            <path d="M3 7h18M17 3l4 4-4 4M21 17H3M7 13l-4 4 4 4"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round">
+              <path d="M3 7h18M17 3l4 4-4 4M21 17H3M7 13l-4 4 4 4"/>
+            </svg>
+          </span>
+          <h3>Сверка карты и наряда</h3>
         </div>
-        <h3>Сверка карты и наряда</h3>
         <p>
           Помогает находить различия между
           описанными манипуляциями и позициями
@@ -2183,15 +2204,17 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round">
-            <rect x="5" y="2" width="14" height="20" rx="2"/>
-            <path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>
+            </svg>
+          </span>
+          <h3>Расчёт наряда</h3>
         </div>
-        <h3>Расчёт наряда</h3>
         <p>
           Использует ваш прайс-лист, рассчитывает
           стоимость и позволяет проверить состав
@@ -2200,14 +2223,16 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round">
-            <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round">
+              <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>
+            </svg>
+          </span>
+          <h3>Памятка пациенту</h3>
         </div>
-        <h3>Памятка пациенту</h3>
         <p>
           Подготовка печатного бланка с реквизитами
           клиники и рекомендациями, которые
@@ -2216,14 +2241,16 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round">
-            <path d="M3 3v18h18M8 16v-5M13 16V6M18 16V9"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round">
+              <path d="M3 3v18h18M8 16v-5M13 16V6M18 16V9"/>
+            </svg>
+          </span>
+          <h3>Контроль за смену</h3>
         </div>
-        <h3>Контроль за смену</h3>
         <p>
           Очередь нарядов, статусы расчётов,
           статистика найденных пропусков
@@ -2232,17 +2259,19 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="8" y1="13" x2="16" y2="13"/>
-            <line x1="8" y1="17" x2="13" y2="17"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          <h3>План лечения и памятка</h3>
         </div>
-        <h3>План лечения и памятка</h3>
         <p>
           Формирует 3 варианта плана (Базовый,
           Оптимальный, Премиум) по прайсу клиники,
@@ -2251,14 +2280,16 @@ footer {
       </article>
 
       <article class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.7"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <h3>Аудит звонков администраторов</h3>
         </div>
-        <h3>Аудит звонков администраторов</h3>
         <p>
           Разбирает входящие звонки по 10 критериям продаж:
           дословные цитаты, причина потери лида, скрипт-подсказка
@@ -2276,7 +2307,6 @@ footer {
 <section class="section roles-section" id="roles">
   <div class="container reveal">
     <div class="center">
-      <div class="eyebrow">Для всей клиники</div>
       <h2>Один «Ординатор» — для всей клиники</h2>
       <p class="section-intro">
         Каждый сотрудник получает поддержку в своей части рабочего процесса.
@@ -2286,7 +2316,13 @@ footer {
     <div class="roles-grid">
       <article class="role-card">
         <div class="role-head">
-          <span class="role-badge" aria-hidden="true">🩺</span>
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+              <circle cx="20" cy="10" r="2"/>
+            </svg>
+          </span>
           <h3>Стоматолог</h3>
         </div>
         <ul>
@@ -2299,7 +2335,13 @@ footer {
 
       <article class="role-card">
         <div class="role-head">
-          <span class="role-badge" aria-hidden="true">📋</span>
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <path d="m9 14 2 2 4-4"/>
+            </svg>
+          </span>
           <h3>Главный врач</h3>
         </div>
         <ul>
@@ -2312,7 +2354,12 @@ footer {
 
       <article class="role-card">
         <div class="role-head">
-          <span class="role-badge" aria-hidden="true">🖥️</span>
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </span>
           <h3>Администратор</h3>
         </div>
         <ul>
@@ -2325,7 +2372,12 @@ footer {
 
       <article class="role-card">
         <div class="role-head">
-          <span class="role-badge" aria-hidden="true">📈</span>
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="m7 14 4-4 3 3 6-6"/>
+            </svg>
+          </span>
           <h3>Собственник</h3>
         </div>
         <ul>
@@ -2347,7 +2399,6 @@ footer {
   <div class="container reveal">
 
     <div class="center">
-      <div class="eyebrow">Интерактивная демонстрация</div>
       <h2>Попробуйте «Ординатор» прямо сейчас</h2>
       <p class="section-intro">
         Выберите один из шести сценариев и посмотрите, как программа помогает
@@ -2417,7 +2468,6 @@ footer {
   <div class="container reveal">
 
     <div class="center">
-      <div class="eyebrow">Живой интерфейс «Ординатора»</div>
       <h2>Реальные экраны рабочей версии</h2>
       <p class="section-intro">
         Это настоящие экраны работающей версии «Ординатора». Все примеры
@@ -2432,7 +2482,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-voice.png"
              alt="Экран голосовой диктовки и формирования карты 043/у"
-             width="1440" height="900">
+             width="1440" height="900" decoding="async">
         <figcaption class="screen-caption">
           <strong>Голос + прайс клиники</strong>
           <span>Офлайн-диктовка, черновик записи 043/у, подсказки о недостающих данных и расчёт наряда.</span>
@@ -2444,7 +2494,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-audit.png"
              alt="Экран аудита карты 043/у по 13 критериям"
-             width="1440" height="900">
+             width="1440" height="900" decoding="async">
         <figcaption class="screen-caption">
           <strong>Аудит карты 043/у</strong>
           <span>13 критериев, цитаты из текста карты, приоритет ручной проверки и безопасный черновик доработки.</span>
@@ -2456,7 +2506,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-receipt.png"
              alt="Экран сверки медицинской карты и предварительного наряда"
-             width="1440" height="900">
+             width="1440" height="900" decoding="async">
         <figcaption class="screen-caption">
           <strong>Сверка Карта ↔ Наряд</strong>
           <span>Сопоставление описанных манипуляций со строками предварительного наряда.</span>
@@ -2468,7 +2518,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-reception.png"
              alt="Экран ресепшена и сводной панели ВКК"
-             width="1440" height="900">
+             width="1440" height="900" decoding="async">
         <figcaption class="screen-caption">
           <strong>Ресепшен и панель ВКК</strong>
           <span>Единая очередь нарядов для администратора и сводка замечаний для главного врача.</span>
@@ -2480,7 +2530,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-plan.png"
              alt="Экран формирования плана лечения в 3 вариантах и памятки пациенту"
-             width="1440" height="1000">
+             width="1440" height="1000" decoding="async">
         <figcaption class="screen-caption">
           <strong>План лечения и памятка</strong>
           <span>3 варианта (Базовый, Оптимальный, Премиум) по прайсу клиники, печать A4 PDF и текст для WhatsApp.</span>
@@ -2492,7 +2542,7 @@ footer {
         <span class="screen-zoom-hint">⤢ Увеличить</span>
         <img src="./assets/screen-calls.png"
              alt="Экран речевой аналитики входящих звонков администраторов"
-             width="1440" height="1000">
+             width="1440" height="1000" decoding="async">
         <figcaption class="screen-caption">
           <strong>Ординатор · Звонки</strong>
           <span>10 критериев продаж с цитатами из звонка, причина потери лида, скрипт-подсказка и ориентир потерь.</span>
@@ -2517,8 +2567,6 @@ footer {
 
 <section class="section" id="calculator">
   <div class="container reveal">
-
-    <div class="eyebrow">Экономический эффект</div>
 
     <h2>
       Сколько времени может<br>
@@ -2673,7 +2721,6 @@ footer {
   <div class="container security-grid reveal">
 
     <div>
-      <div class="eyebrow">Размещение и безопасность</div>
       <h2>Локальная версия: данные остаются внутри клиники</h2>
 
       <p class="section-intro">
@@ -2775,7 +2822,6 @@ footer {
   <div class="container reveal">
 
     <div class="center">
-      <div class="eyebrow">Условия использования</div>
       <h2>Начните с бесплатного пилота</h2>
       <p class="section-intro">
         Проверьте возможности программы до принятия
@@ -2872,7 +2918,6 @@ footer {
   <div class="container faq-grid reveal">
 
     <div>
-      <div class="eyebrow">Вопросы и ответы</div>
       <h2>Что важно знать перед внедрением</h2>
       <p class="section-intro">
         Отвечаем на основные вопросы руководителей
@@ -2985,8 +3030,6 @@ footer {
     <div class="contact-box reveal">
 
       <div>
-        <div class="eyebrow">Пилотное внедрение</div>
-
         <h2>Станьте одной из первых клиник-партнёров «Ординатора»</h2>
 
         <p>
@@ -3067,7 +3110,7 @@ footer {
       </div>
     </div>
     <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="">
+      <img id="lightboxImg" src="./assets/screen-voice.png" alt="Экран голосовой диктовки и формирования карты 043/у" loading="lazy">
     </div>
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
@@ -3078,7 +3121,13 @@ footer {
     <div class="footer-top">
 
       <a href="#home" class="logo">
-        <span class="logo-mark">✓</span>
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <path d="M26.5 16.5a9.5 9.5 0 1 1-4.3-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m13.5 17.5 4.2 4.2L28 11.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         Ординатор
       </a>
 
